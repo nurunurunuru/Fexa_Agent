@@ -316,18 +316,19 @@ function startBridge(browserWs, opts) {
   // Gemini transcript ছোট ছোট টুকরো (chunk) করে পাঠায়, তাই একই role এর
   // পরপর chunk গুলো একটা entry তেই জোড়া লাগানো হয় (আলাদা আলাদা না রেখে)
   function pushTranscriptChunk(role, chunk) {
-    const text = String(chunk || "").trim();
-    if (!text) return;
+    const raw = String(chunk || "");
+    if (!raw.trim()) return;
 
     const last = transcriptLog[transcriptLog.length - 1];
 
     if (last && last.role === role) {
-      last.text += text;
+      // chunk এর শুরুর/শেষের space রেখে দেওয়া হয়, নইলে শব্দ গুলো জোড়া লেগে যায়
+      last.text += raw;
       last.at = new Date().toISOString();
     } else {
       transcriptLog.push({
         role,
-        text,
+        text: raw.trimStart(),
         at: new Date().toISOString(),
       });
     }
