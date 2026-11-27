@@ -49,6 +49,12 @@ async function sendTelegramNotification(text) {
   }
 }
 
+// Render/Vercel এর মতো proxy র পিছনে req.protocol "http" দেখায়; asol scheme নিতে x-forwarded-proto
+function baseUrl(req) {
+  const proto = String(req.get("x-forwarded-proto") || req.protocol || "http").split(",")[0].trim();
+  return `${proto}://${req.get("host")}`;
+}
+
 function escapeHtml(v) {
   return String(v == null ? "" : v)
     .replace(/&/g, "&amp;")
@@ -62,7 +68,7 @@ billing.setNotifier(async ({ agentId, level, remaining, quota, total }) => {
   const name = escapeHtml((store && store.siteName) || agentId);
   const head =
     level === "exhausted"
-      ? "🔴 <b>Lead quota শেষ</b>"
+      ? "🔴 <b>Lead quota শেষ — agent বন্ধ হয়ে গেছে</b>"
       : level === "critical"
       ? "🟠 <b>Lead quota প্রায় শেষ</b>"
       : "🟡 <b>Lead quota কমে আসছে</b>";
@@ -206,10 +212,9 @@ app.post("/api/train", async (req, res) => {
 
     console.log(`[train] ✅ শেষ। agentId=${agentId}`);
 
-    const host = req.get("host");
-    const protocol = req.protocol;
-    const embedSnippet = `<script src="${protocol}://${host}/widget.js" data-agent-id="${agentId}" data-server="${protocol}://${host}" async></script>`;
-    const adminUrl = `${protocol}://${host}/admin.html?agentId=${agentId}&key=${adminKey}`;
+    const base = baseUrl(req);
+    const embedSnippet = `<script src="${base}/widget.js" data-agent-id="${agentId}" data-server="${base}" async></script>`;
+    const adminUrl = `${base}/admin.html?agentId=${agentId}&key=${adminKey}`;
 
     res.json({
       agentId,
@@ -282,6 +287,18 @@ app.get("/api/agent/:agentId/leads", async (req, res) => {
       error: "Failed to load leads",
     });
   }
+});
+
+/**
+ * GET /api/agent/:agentId/status
+ * widget.js এটা দেখে: lead শেষ হয়ে গেলে widget নিজেকে লুকিয়ে ফেলে।
+ */
+app.get("/api/agent/:agentId/status", async (req, res) => {
+  res.set("Cache-Control", "no-store");
+  if (!vectorStore.agentExists(req.params.agentId)) {
+    return res.status(404).json({ error: "agent পাওয়া যায়নি" });
+  }
+  res.json({ active: await billing.isAgentActive(req.params.agentId) });
 });
 
 /**
@@ -389,7 +406,24 @@ app.post(
 );
 
 const server = http.createServer(app);
-const wss = new WebSocketServer({ server, path: "/ws/voice" });
+const wss = new WebSocketServer({
+  server,
+  path: "/ws/voice",
+  // Lead শেষ হয়ে গেলে নতুন voice call শুরুই হতে দেওয়া হয় না (চলমান call এর resume ছাড়া)
+  verifyClient: (info, cb) => {
+    try {
+      const u = new URL(info.req.url, "http://localhost");
+      const id = u.searchParams.get("agentId");
+      if (u.searchParams.get("resume") === "1") return cb(true);
+      billing
+        .isAgentActive(id)
+        .then((ok) => (ok ? cb(true) : cb(false, 403, "agent_inactive")))
+        .catch(() => cb(true));
+    } catch (_e) {
+      cb(true);
+    }
+  },
+});
 
 wss.on("connection", (ws, req) => {
   const url = new URL(req.url, `http://${req.headers.host}`);

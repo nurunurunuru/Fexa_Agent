@@ -30,6 +30,39 @@ const TRIAL_LEADS = Number.isFinite(parsedTrial) && parsedTrial >= 0 ? parsedTri
 
 const METHODS = ["bkash", "nagad", "rocket"];
 
+// Lead শেষ হলে agent বন্ধ হবে কিনা। টেস্টের সময় AUTO_SHUTOFF=false দিয়ে বন্ধ রাখা যায়।
+const AUTO_SHUTOFF = String(process.env.AUTO_SHUTOFF || "true").toLowerCase() !== "false";
+
+// প্রতিটি widget load / call এ DB hit এড়াতে ছোট cache
+const activeCache = new Map(); // agentId -> { active, at }
+const ACTIVE_TTL_MS = 15 * 1000;
+
+function invalidate(agentId) {
+  activeCache.delete(agentId);
+}
+
+/**
+ * Agent চালু আছে কিনা: যতগুলো lead কেনা আছে (quota) তার চেয়ে কম lead পেলে চালু।
+ * DB error হলে চালু ধরা হয় (সাময়িক সমস্যায় customer এর সার্ভিস যেন বন্ধ না হয়)।
+ */
+async function isAgentActive(agentId) {
+  if (!AUTO_SHUTOFF || !agentId) return true;
+
+  const hit = activeCache.get(agentId);
+  if (hit && Date.now() - hit.at < ACTIVE_TTL_MS) return hit.active;
+
+  try {
+    const total = await getDB().collection(LEADS_COLLECTION).countDocuments({ agentId });
+    const { quota } = await getQuota(agentId);
+    const active = total < quota;
+    activeCache.set(agentId, { active, at: Date.now() });
+    return active;
+  } catch (err) {
+    console.error("[billing] active check failed:", err.message);
+    return true;
+  }
+}
+
 function payTo() {
   return {
     bkash: process.env.BKASH_NUMBER || "",
@@ -115,6 +148,7 @@ function applyLock(leadsNewestFirst, quota) {
 /* ---------- alerts to the seller (Telegram) ---------- */
 
 async function checkAfterLead(agentId) {
+  invalidate(agentId); // নতুন lead এলে সাথে সাথে active/inactive আবার হিসাব হবে
   try {
     const db = getDB();
     const total = await db.collection(LEADS_COLLECTION).countDocuments({ agentId });
@@ -319,6 +353,7 @@ async function rejectPayment(id, note) {
 }
 
 async function addQuota(agentId, leadsToAdd, planId) {
+  invalidate(agentId); // payment approve হলেই agent আবার চালু
   const { quota } = await getQuota(agentId);
   // আগের quota (trial হলে TRIAL_LEADS) এর উপর যোগ হবে
   await getDB().collection(BILLING_COLLECTION).updateOne(
@@ -338,6 +373,7 @@ async function grantLeads(agentId, n) {
   const agent = await getDB().collection("agents").findOne({ agentId }, { projection: { agentId: 1 } });
   if (!agent) throw httpError(404, "Agent পাওয়া যায়নি।");
 
+  invalidate(agentId);
   const { quota } = await getQuota(agentId);
   const next = Math.max(0, quota + count);
   await getDB().collection(BILLING_COLLECTION).updateOne(
@@ -360,6 +396,8 @@ module.exports = {
   initBilling,
   setNotifier,
   summarize,
+  isAgentActive,
+  AUTO_SHUTOFF,
   applyLock,
   checkAfterLead,
   createPayment,

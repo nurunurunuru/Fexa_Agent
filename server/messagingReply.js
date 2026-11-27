@@ -17,6 +17,7 @@
 const vectorStore = require("./vectorStore");
 const { embedText } = require("./embeddings");
 const leads = require("./leads");
+const billing = require("./billing");
 
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
 const GEMINI_TEXT_MODEL =
@@ -145,13 +146,31 @@ async function handleManyChatRequest(req, res) {
       });
     }
 
+    // Lead শেষ হয়ে গেলে agent বন্ধ: AI reply/লিড কিছুই হবে না
+    if (!(await billing.isAgentActive(agentId))) {
+      return res.json({
+        version: "v2",
+        content: {
+          messages: [
+            {
+              type: "text",
+              text: "This assistant is temporarily unavailable. Please contact the business directly.",
+            },
+          ],
+        },
+      });
+    }
+
     pushHistory(senderId, "user", userMessage);
 
-    // প্রথমবার মেসেজ করলে leads এ সেভ করি
-    leads.addLead(agentId, {
+    // একজন sender = একটা lead (আগে প্রতিটা মেসেজে নতুন lead হতো)
+    const mcSession = "mc-" + String(senderId).slice(0, 60);
+    await leads.addLead(agentId, {
       name: "Facebook/Instagram (ManyChat) user",
       phone: "",
       email: senderId,
+      sessionId: mcSession,
+      transcript: [{ role: "user", text: userMessage, at: new Date().toISOString() }],
     });
 
     const replyText = await generateReply({
@@ -161,6 +180,13 @@ async function handleManyChatRequest(req, res) {
     });
 
     pushHistory(senderId, "agent", replyText);
+
+    leads
+      .addLead(agentId, {
+        sessionId: mcSession,
+        transcript: [{ role: "assistant", text: replyText, at: new Date().toISOString() }],
+      })
+      .catch(() => {});
 
     return res.json({
       version: "v2",

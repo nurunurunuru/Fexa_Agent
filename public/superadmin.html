@@ -105,7 +105,7 @@
     return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
   }
   var METHOD = { bkash: "bKash", nagad: "Nagad", rocket: "Rocket" };
-  var LEVEL = { ok: "OK", low: "Low", critical: "Almost out", exhausted: "Exhausted" };
+  var LEVEL = { ok: "OK", low: "Low", critical: "Almost out", exhausted: "Agent OFF" };
 
   var KEY = "";
   try { KEY = sessionStorage.getItem("sk") || ""; } catch (e) {}
@@ -162,7 +162,7 @@
 
     h += '<div class="stats">' +
       '<div class="stat ' + (pending.length ? "hot" : "") + '"><b>' + pending.length + '</b><span>Payments to verify' + (pending.length ? " · " + money(pendingAmt) : "") + '</span></div>' +
-      '<div class="stat ' + (needAttn.length ? "hot" : "") + '"><b>' + needAttn.length + '</b><span>Agents low / out of leads</span></div>' +
+      '<div class="stat ' + (needAttn.length ? "hot" : "") + '"><b>' + needAttn.length + '</b><span>Low / OFF agents</span></div>' +
       '<div class="stat"><b>' + d.agents.length + '</b><span>Total agents</span></div>' +
       '<div class="stat"><b>' + money(earned) + '</b><span>Approved so far \u00B7 ' + totalLeads.toLocaleString() + ' leads captured</span></div></div>';
 

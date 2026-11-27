@@ -262,6 +262,7 @@
   .b-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 9px; }
   .b-top b { font-size: 13px; font-weight: 800; letter-spacing: .01em; }
   .b-top span { font-size: 13px; font-weight: 800; }
+  .offtag { display: inline-block; margin-left: 8px; background: #e5484d; color: #fff; border-radius: 999px; padding: 2px 10px; font-size: 11px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; vertical-align: 1px; }
   .b-top span small { color: var(--ink-3); font-weight: 600; font-size: 12.5px; }
   .b-bar { height: 8px; border-radius: 99px; background: #e9f0ed; overflow: hidden; }
   .b-bar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #14d79b, #05a373); transition: width .8s cubic-bezier(.2,.8,.2,1); }
@@ -291,6 +292,7 @@
   .overlay { position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center; padding: 18px; background: rgba(13,27,42,.45); backdrop-filter: blur(3px); }
   .overlay.open { display: flex; }
   .modal { width: 100%; max-width: 720px; max-height: 92vh; overflow-y: auto; background: #fff; border-radius: 24px; box-shadow: 0 30px 80px -20px rgba(13,27,42,.45); padding: 26px; animation: rise .35s cubic-bezier(.2,.8,.2,1) both; }
+  .modal.still { animation: none; }
   .m-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
   .m-head h3 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -.01em; }
   .m-head p { margin: 4px 0 0; font-size: 13.5px; color: var(--ink-2); }
@@ -739,13 +741,12 @@
     var pct = b.quota > 0 ? Math.min(100, Math.round(b.total / b.quota * 100)) : 100;
     var msg;
     if (b.alert === "exhausted") {
-      msg = b.locked > 0
-        ? "Lead limit reached. " + plural(b.locked, "new lead") + " locked \u2014 buy a plan to unlock " + (b.locked === 1 ? "it" : "them") + " and keep every lead."
-        : "Lead limit reached. Buy a plan now \u2014 new leads will be locked until you do.";
+      msg = "Your agent is switched OFF \u2014 all your leads are used. Buy a plan and it turns back on right away." +
+        (b.locked > 0 ? " " + plural(b.locked, "locked lead") + " will unlock too." : "");
     } else if (b.alert === "critical") {
-      msg = "Almost out \u2014 only " + plural(b.remaining, "lead") + " left. Buy more now so you don\u2019t miss any.";
+      msg = "Almost out \u2014 only " + plural(b.remaining, "lead") + " left. Your agent switches off when they run out.";
     } else if (b.alert === "low") {
-      msg = "Running low \u2014 " + plural(b.remaining, "lead") + " left. Top up before you run out.";
+      msg = "Running low \u2014 " + plural(b.remaining, "lead") + " left. Your agent switches off when they run out.";
     } else {
       msg = plural(b.remaining, "lead") + " remaining.";
     }
@@ -756,7 +757,7 @@
     el.innerHTML =
       '<div class="billing ' + esc(b.alert) + '">' +
         '<div class="b-main">' +
-          '<div class="b-top"><b>Lead usage</b><span>' + b.used.toLocaleString() + ' <small>/ ' + b.quota.toLocaleString() + ' leads</small></span></div>' +
+          '<div class="b-top"><b>Lead usage' + (b.alert === "exhausted" ? ' <span class="offtag">Agent OFF</span>' : "") + '</b><span>' + b.used.toLocaleString() + ' <small>/ ' + b.quota.toLocaleString() + ' leads</small></span></div>' +
           '<div class="b-bar"><i style="width:' + pct + '%"></i></div>' +
           '<div class="b-msg">' + esc(msg) + pendHtml + '</div>' +
         '</div>' +
@@ -784,7 +785,7 @@
     var body = "";
     if (m.done) {
       body = '<div class="m-ok"><div class="ok-ico">' + ICON.okBig + '</div><h4>Request submitted</h4>' +
-        '<p>We received your payment details. As soon as the payment is verified, your leads will be unlocked automatically \u2014 you don\u2019t need to do anything else.</p></div>' +
+        '<p>We received your payment details. As soon as the payment is verified, your agent switches back on and any locked leads unlock automatically \u2014 you don\u2019t need to do anything else.</p></div>' +
         '<div class="m-foot"><button class="btn primary sm" data-close="1">Done</button></div>';
     } else {
       body = '<div class="plans">' + plans.map(function (p) {
@@ -825,12 +826,13 @@
         }).join("") + '</div>'
       : "";
 
+    var was = el.innerHTML !== "";
     var keep = { trx: "", snd: "" };
     var oldT = document.getElementById("trx"), oldS = document.getElementById("snd");
     if (oldT) keep.trx = oldT.value; if (oldS) keep.snd = oldS.value;
 
-    el.innerHTML = '<div class="modal">' +
-      '<div class="m-head"><div><h3>Buy more leads</h3><p>Pick a plan, pay with mobile banking, and your leads unlock after verification.</p></div>' +
+    el.innerHTML = '<div class="modal' + (was ? " still" : "") + '">' +
+      '<div class="m-head"><div><h3>Buy more leads</h3><p>Pick a plan, pay with mobile banking, and your agent is switched on after verification.</p></div>' +
       '<button class="m-x" data-close="1" aria-label="Close">\u00D7</button></div>' + body + hist + '</div>';
 
     var nt = document.getElementById("trx"), ns = document.getElementById("snd");

@@ -3631,6 +3631,26 @@ muteBtn.addEventListener(
 
 
   // ============================================================
+  // Lead শেষ হয়ে গেলে (payment হয়নি) widget নিজেকে লুকিয়ে ফেলে
+  // ============================================================
+  (function () {
+    try {
+      fetch(SERVER + "/api/agent/" + encodeURIComponent(AGENT_ID) + "/status", { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (st) {
+          if (!st || st.active !== false) return;
+          try { stopSession(); } catch (e) {}
+          ["va-launcher", "va-panel"].forEach(function (id) {
+            var el = document.getElementById(id);
+            if (el) el.style.display = "none";
+          });
+        })
+        .catch(function () {});
+    } catch (e) {}
+  })();
+
+
+  // ============================================================
   // END System
   // ============================================================
     
