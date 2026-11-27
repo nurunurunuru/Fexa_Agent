@@ -3,7 +3,12 @@ const path = require("path");
 
 const { connectMongoDB, getDB } = require("./mongodb");
 
+const billing = require("./billing");
+
 const LEADS_COLLECTION = "agent_leads";
+
+// প্রতি agent এ সর্বোচ্চ কয়টা lead রাখা হবে (Platinum = 1500 এর চেয়ে বেশি রাখতে হবে)।
+const MAX_LEADS_PER_AGENT = parseInt(process.env.MAX_LEADS_PER_AGENT, 10) || 5000;
 
 const LEADS_DIR = path.join(
   __dirname,
@@ -127,11 +132,11 @@ async function addLead(agentId, lead) {
     timestamp: new Date().toISOString(),
   });
 
-  // আগের implementation-এর মতো সর্বোচ্চ 500টি lead রাখা।
+  // সর্বোচ্চ MAX_LEADS_PER_AGENT টি lead রাখা।
   const oldLeads = await collection
     .find({ agentId })
     .sort({ timestamp: -1 })
-    .skip(500)
+    .skip(MAX_LEADS_PER_AGENT)
     .project({ _id: 1 })
     .toArray();
 
@@ -142,6 +147,9 @@ async function addLead(agentId, lead) {
       },
     });
   }
+
+  // quota প্রায় শেষ হলে seller কে alert (background এ, lead save আটকাবে না)
+  billing.checkAfterLead(agentId).catch(() => {});
 }
 
 async function getLeads(agentId) {
@@ -150,7 +158,7 @@ async function getLeads(agentId) {
   const documents = await collection
     .find({ agentId })
     .sort({ timestamp: -1 })
-    .limit(500)
+    .limit(MAX_LEADS_PER_AGENT)
     .toArray();
 
   return documents.map(({ _id, agentId: storedAgentId, ...lead }) => lead);

@@ -251,6 +251,97 @@
     .reveal, .bubble, .bar i, .live i { animation: none !important; opacity: 1; transform: none; }
   }
 
+
+  /* ---------- billing banner ---------- */
+  .billing {
+    display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 16px 20px; margin-bottom: 18px;
+  }
+  .billing .b-main { flex: 1 1 320px; min-width: 0; }
+  .b-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 9px; }
+  .b-top b { font-size: 13px; font-weight: 800; letter-spacing: .01em; }
+  .b-top span { font-size: 13px; font-weight: 800; }
+  .b-top span small { color: var(--ink-3); font-weight: 600; font-size: 12.5px; }
+  .b-bar { height: 8px; border-radius: 99px; background: #e9f0ed; overflow: hidden; }
+  .b-bar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #14d79b, #05a373); transition: width .8s cubic-bezier(.2,.8,.2,1); }
+  .b-msg { margin-top: 9px; font-size: 13px; font-weight: 600; color: var(--ink-2); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .billing.low .b-bar i { background: linear-gradient(90deg, #f6c54a, #e5a100); }
+  .billing.low { border-color: #f4dfa8; background: linear-gradient(180deg, #fffbf0, #fff); }
+  .billing.low .b-msg { color: #8a5a00; }
+  .billing.critical .b-bar i, .billing.exhausted .b-bar i { background: linear-gradient(90deg, #f58a5c, #e5484d); }
+  .billing.critical { border-color: #f6cdbd; background: linear-gradient(180deg, #fff6f2, #fff); }
+  .billing.critical .b-msg { color: #a33a12; }
+  .billing.exhausted { border-color: #f3c3c3; background: linear-gradient(180deg, #fff3f3, #fff); }
+  .billing.exhausted .b-msg { color: #b42318; }
+  .pend { display: inline-flex; align-items: center; gap: 6px; background: var(--sky-bg); color: var(--sky); border-radius: 999px; padding: 3px 11px; font-size: 12px; font-weight: 800; }
+  .b-cta { flex: none; }
+  .btn.sm { padding: 11px 20px; }
+
+  /* locked rows / detail */
+  .row.locked .who-t b, .row.locked .who-t span { filter: blur(4px); user-select: none; }
+  .row.locked .avatar { background: #cfd8dc !important; font-size: 15px; }
+  .pill.locked { background: #eceff1; color: #66757f; }
+  .locked-detail { text-align: center; padding: 26px 8px 8px; }
+  .lock-ico { width: 62px; height: 62px; border-radius: 20px; margin: 0 auto 16px; display: grid; place-items: center; background: #eceff1; color: #66757f; }
+  .locked-detail h3 { margin: 0 0 8px; font-size: 18px; font-weight: 800; }
+  .locked-detail p { margin: 0 auto 18px; max-width: 300px; font-size: 13.5px; line-height: 1.55; color: var(--ink-2); }
+
+  /* modal */
+  .overlay { position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center; padding: 18px; background: rgba(13,27,42,.45); backdrop-filter: blur(3px); }
+  .overlay.open { display: flex; }
+  .modal { width: 100%; max-width: 720px; max-height: 92vh; overflow-y: auto; background: #fff; border-radius: 24px; box-shadow: 0 30px 80px -20px rgba(13,27,42,.45); padding: 26px; animation: rise .35s cubic-bezier(.2,.8,.2,1) both; }
+  .m-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+  .m-head h3 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -.01em; }
+  .m-head p { margin: 4px 0 0; font-size: 13.5px; color: var(--ink-2); }
+  .m-x { border: 0; background: #f1f4f5; width: 34px; height: 34px; border-radius: 50%; cursor: pointer; font-size: 18px; color: var(--ink-2); flex: none; }
+  .m-x:hover { background: #e4eaec; }
+  .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .plan {
+    text-align: left; cursor: pointer; background: #fff; border: 1.5px solid var(--line); border-radius: 18px; padding: 18px 16px;
+    transition: border-color .15s, box-shadow .15s, transform .15s; font-family: inherit;
+  }
+  .plan:hover { transform: translateY(-2px); border-color: var(--mint-line); }
+  .plan.sel { border-color: var(--mint); box-shadow: 0 0 0 4px rgba(16,201,143,.14); background: #f6fdf9; }
+  .plan .pn { font-size: 13px; font-weight: 800; color: var(--mint-dd); letter-spacing: .04em; text-transform: uppercase; }
+  .plan .pp { font-size: 28px; font-weight: 800; letter-spacing: -.03em; margin: 8px 0 2px; color: var(--ink); }
+  .plan .pl { font-size: 14px; font-weight: 700; color: var(--ink); }
+  .plan .pd { font-size: 12px; color: var(--ink-3); margin-top: 4px; font-weight: 500; }
+  .pay-box { margin-top: 18px; border: 1px solid var(--mint-line); background: linear-gradient(160deg, #f1fbf6, #e8f8f0); border-radius: 18px; padding: 18px; }
+  .methods { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .mth { cursor: pointer; border: 1.5px solid var(--line); background: #fff; border-radius: 999px; padding: 8px 16px; font-size: 13px; font-weight: 800; color: var(--ink-2); font-family: inherit; }
+  .mth.sel { border-color: var(--mint); color: var(--mint-dd); background: var(--mint-bg); }
+  .pay-to { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; background: #fff; border: 1px dashed var(--mint-line); border-radius: 14px; padding: 12px 14px; margin-bottom: 12px; }
+  .pay-to .num { font-size: 20px; font-weight: 800; letter-spacing: .02em; }
+  .pay-to .amt { font-size: 13px; color: var(--ink-2); font-weight: 600; }
+  .copy { cursor: pointer; border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 7px 13px; font-size: 12.5px; font-weight: 800; color: var(--mint-dd); font-family: inherit; }
+  .steps { margin: 0 0 14px; padding-left: 18px; font-size: 13px; color: var(--ink-2); line-height: 1.65; font-weight: 500; }
+  .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .fields label { display: block; font-size: 12px; font-weight: 800; color: var(--ink-2); margin-bottom: 6px; }
+  .fields input { width: 100%; border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 14px; font-family: inherit; font-size: 14px; font-weight: 600; outline: 0; background: #fff; color: var(--ink); }
+  .fields input:focus { border-color: var(--mint); box-shadow: 0 0 0 4px rgba(16,201,143,.14); }
+  .m-err { margin-top: 12px; color: #b42318; font-size: 13px; font-weight: 700; }
+  .m-ok { margin-top: 18px; text-align: center; padding: 22px 12px; }
+  .m-ok .ok-ico { width: 56px; height: 56px; border-radius: 50%; background: var(--mint-bg); color: var(--mint-d); margin: 0 auto 14px; display: grid; place-items: center; }
+  .m-ok h4 { margin: 0 0 6px; font-size: 18px; font-weight: 800; }
+  .m-ok p { margin: 0 auto; max-width: 380px; color: var(--ink-2); font-size: 13.5px; line-height: 1.55; }
+  .m-foot { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+  .hist { margin-top: 20px; border-top: 1px solid var(--line); padding-top: 14px; }
+  .hist h5 { margin: 0 0 8px; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); font-weight: 800; }
+  .hist-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; font-size: 13px; border-bottom: 1px solid #f0f5f3; }
+  .hist-row:last-child { border-bottom: 0; }
+  .hist-row small { color: var(--ink-3); font-weight: 500; }
+  .pill.pending { background: var(--sky-bg); color: var(--sky); }
+  .pill.approved { background: #d9f5ea; color: var(--mint-dd); }
+  .pill.rejected { background: #fdecea; color: #b42318; }
+  button.btn { font-family: inherit; }
+  button.btn[disabled] { opacity: .6; cursor: wait; }
+  @media (max-width: 640px) {
+    .plans { grid-template-columns: 1fr; }
+    .fields { grid-template-columns: 1fr; }
+    .modal { padding: 20px 16px; }
+  }
+
   /* ---------- responsive ---------- */
   @media (max-width: 1080px) {
     .kpis { grid-template-columns: repeat(2, 1fr); }
@@ -294,6 +385,8 @@
     </div>
   </header>
 
+  <section id="billing" class="reveal" style="--i:1"></section>
+
   <section class="kpis" id="kpis"></section>
 
   <section class="main">
@@ -319,6 +412,8 @@
 
 </div>
 
+<div class="overlay" id="modal" role="dialog" aria-modal="true" aria-label="Buy more leads"></div>
+
 <script>
 (function () {
   "use strict";
@@ -329,7 +424,8 @@
   var key = params.get("key");
 
   var $ = function (id) { return document.getElementById(id); };
-  var state = { leads: [], filter: "all", q: "", selected: null, siteName: "", sig: "", anim: true };
+  var state = { leads: [], filter: "all", q: "", selected: null, siteName: "", sig: "", anim: true,
+    billing: null, payments: [], config: null, modal: { open: false, plan: null, method: null, done: false, busy: false, err: "" } };
 
   function esc(s) {
     return String(s == null ? "" : s)
@@ -351,6 +447,9 @@
     phone: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>',
     sparkle: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.7 1.8L21.5 17.5l-1.8.7L19 20l-.7-1.8-1.8-.7 1.8-.7z"/></svg>',
     wa: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 9.5c.3 2 2.5 4.2 4.5 4.5l1.2-1.1-1.8-1.2-.8.6c-.6-.3-1.3-1-1.6-1.6l.6-.8L10 8.7z"/></svg>',
+    lock: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+    bolt: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>',
+    okBig: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
     check: '<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><path d="m7.8 12.3 3 3 5.6-6" stroke="#fff" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     at: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg>'
   };
@@ -363,9 +462,10 @@
     return (l.transcript || []).filter(function (m) { return m.role === "user"; });
   }
   function hasContact(l) {
-    return !isSocial(l) && !!((l.phone || "").trim() || (l.email || "").trim());
+    return !l.locked && !isSocial(l) && !!((l.phone || "").trim() || (l.email || "").trim());
   }
   function score(l) {
+    if (l.locked) return 0;
     var s = 18;
     if (!isSocial(l)) {
       if ((l.name || "").trim()) s += 10;
@@ -376,22 +476,26 @@
     return Math.min(99, s);
   }
   function status(l) {
+    if (l.locked) return "locked";
     var u = userMsgs(l).length;
     if (u >= 5 || (u >= 3 && hasContact(l))) return "qualified";
     if (u >= 2) return "engaged";
     return "new";
   }
-  var STATUS_LABEL = { new: "New", engaged: "Engaged", qualified: "Qualified" };
+  var STATUS_LABEL = { new: "New", engaged: "Engaged", qualified: "Qualified", locked: "Locked" };
 
   function displayName(l) {
+    if (l.locked) return "Locked lead";
     if (isSocial(l)) return "Social visitor";
     return (l.name || "").trim() || "Anonymous visitor";
   }
   function subLine(l) {
+    if (l.locked) return "Buy a plan to unlock";
     if (isSocial(l)) return "via Messenger / Instagram";
     return (l.email || "").trim() || (l.phone || "").trim() || "No contact shared";
   }
   function initials(l) {
+    if (l.locked) return "\uD83D\uDD12";
     var n = displayName(l).replace(/[^\p{L}\s]/gu, "").trim();
     var p = n.split(/\s+/).filter(Boolean);
     if (!p.length) return "?";
@@ -405,6 +509,7 @@
     "linear-gradient(135deg,#f27b8a,#d6455d)"
   ];
   function grad(l) {
+    if (l.locked) return "#cfd8dc";
     var s = (l.phone || l.email || l.name || l.sessionId || "x"), h = 0;
     for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
     return GRADS[h % GRADS.length];
@@ -450,26 +555,21 @@
   /* ---------- KPIs ---------- */
   var DAY = 86400000;
   function metrics() {
-    var L = state.leads, now = Date.now();
-    function inRange(a, b) { // days ago [a, b)
-      return L.filter(function (l) {
+    var ALL = state.leads, now = Date.now();
+    var OPEN = ALL.filter(function (l) { return !l.locked; });
+    function within(pool, a, b) { // days ago [a, b)
+      return pool.filter(function (l) {
         var t = new Date(l.timestamp).getTime();
         return t >= now - b * DAY && t < now - a * DAY;
       });
     }
     // sparkline spans the real lifetime of the data (min 14 days), split into 14 buckets
-    var oldest = L.reduce(function (m, l) { var t = new Date(l.timestamp).getTime(); return t < m ? t : m; }, now);
+    var oldest = ALL.reduce(function (m, l) { var t = new Date(l.timestamp).getTime(); return t < m ? t : m; }, now);
     var spanDays = Math.max(14, Math.ceil((now - oldest) / DAY));
     var bucket = spanDays / 14;
-    function series(fn) {
+    function series(pool, fn) {
       var out = [];
-      for (var i = 13; i >= 0; i--) {
-        var a = i * bucket, b = (i + 1) * bucket;
-        out.push(fn(L.filter(function (l) {
-          var t = new Date(l.timestamp).getTime();
-          return t >= now - b * DAY && t < now - a * DAY;
-        })));
-      }
+      for (var i = 13; i >= 0; i--) out.push(fn(within(pool, i * bucket, (i + 1) * bucket)));
       return out;
     }
     var avgLen = function (a) {
@@ -477,19 +577,17 @@
       return a.reduce(function (s, l) { return s + (l.transcript || []).length; }, 0) / a.length;
     };
     var defs = [
-      { icon: ICON.users, label: "Leads captured", fn: function (a) { return a.length; }, fmt: function (v) { return v.toLocaleString(); }, total: L.length },
-      { icon: ICON.trend, label: "Contact capture rate", fn: function (a) { return a.length ? a.filter(hasContact).length / a.length * 100 : 0; }, fmt: function (v) { return v.toFixed(1) + "%"; },
-        total: L.length ? L.filter(hasContact).length / L.length * 100 : 0 },
-      { icon: ICON.chat, label: "Avg. messages per chat", fn: avgLen, fmt: function (v) { return v.toFixed(1); }, total: avgLen(L) },
-      { icon: ICON.star, label: "Qualified leads", fn: function (a) { return a.filter(function (l) { return status(l) === "qualified"; }).length; }, fmt: function (v) { return v.toLocaleString(); },
-        total: L.filter(function (l) { return status(l) === "qualified"; }).length }
+      { pool: ALL, icon: ICON.users, label: "Leads captured", fn: function (a) { return a.length; }, fmt: function (v) { return v.toLocaleString(); } },
+      { pool: OPEN, icon: ICON.trend, label: "Contact capture rate", fn: function (a) { return a.length ? a.filter(hasContact).length / a.length * 100 : 0; }, fmt: function (v) { return v.toFixed(1) + "%"; } },
+      { pool: OPEN, icon: ICON.chat, label: "Avg. messages per chat", fn: avgLen, fmt: function (v) { return v.toFixed(1); } },
+      { pool: OPEN, icon: ICON.star, label: "Qualified leads", fn: function (a) { return a.filter(function (l) { return status(l) === "qualified"; }).length; }, fmt: function (v) { return v.toLocaleString(); } }
     ];
     return defs.map(function (d) {
-      var cur = d.fn(inRange(0, 7)), prev = d.fn(inRange(7, 14));
+      var cur = d.fn(within(d.pool, 0, 7)), prev = d.fn(within(d.pool, 7, 14));
       var delta = null;
       if (prev > 0) delta = (cur - prev) / prev * 100;
       else if (cur > 0) delta = 100;
-      return { icon: d.icon, label: d.label, value: d.fmt(d.total), delta: delta, series: series(d.fn) };
+      return { icon: d.icon, label: d.label, value: d.fmt(d.fn(d.pool)), delta: delta, series: series(d.pool, d.fn) };
     });
   }
   function sparkSvg(vals) {
@@ -534,15 +632,18 @@
     return state.leads.filter(function (l) {
       if (state.filter !== "all" && status(l) !== state.filter) return false;
       if (!q) return true;
+      if (l.locked) return false;
       var hay = [l.name, l.email, l.phone].join(" ").toLowerCase();
       if (hay.indexOf(q) > -1) return true;
       return (l.transcript || []).some(function (m) { return (m.text || "").toLowerCase().indexOf(q) > -1; });
     });
   }
   function renderTabs() {
-    var counts = { all: state.leads.length, new: 0, engaged: 0, qualified: 0 };
+    var counts = { all: state.leads.length, new: 0, engaged: 0, qualified: 0, locked: 0 };
     state.leads.forEach(function (l) { counts[status(l)]++; });
     var defs = [["all", "All"], ["new", "New"], ["engaged", "Engaged"], ["qualified", "Qualified"]];
+    if (counts.locked) defs.push(["locked", "Locked"]);
+    if (state.filter === "locked" && !counts.locked) state.filter = "all";
     $("tabs").innerHTML = defs.map(function (d) {
       return '<button class="tab' + (state.filter === d[0] ? " active" : "") + '" data-f="' + d[0] + '">' +
         d[1] + ' <span class="n">' + counts[d[0]] + '</span></button>';
@@ -559,15 +660,19 @@
       return;
     }
     $("rows").innerHTML = list.map(function (l, i) {
-      var st = status(l), sc = score(l), social = isSocial(l);
+      var st = status(l), sc = score(l), social = isSocial(l), locked = !!l.locked;
       var id = l._key;
-      return '<div class="row' + (state.selected === id ? " sel" : "") + '" data-id="' + esc(id) + '" tabindex="0" role="button" ' +
+      var srcCell = locked ? '<span style="color:var(--ink-3)">—</span>'
+        : (social ? ICON.msg + "Messenger/IG" : ICON.mic + "AI Voice");
+      var scoreCell = locked ? '<span style="color:var(--ink-3)">—</span>'
+        : '<div class="bar"><i style="width:' + sc + '%"></i></div><em>' + sc + '</em>';
+      return '<div class="row' + (state.selected === id ? " sel" : "") + (locked ? " locked" : "") + '" data-id="' + esc(id) + '" tabindex="0" role="button" ' +
         (state.anim ? 'style="animation: rise .45s ease both; animation-delay:' + Math.min(i, 12) * 45 + 'ms"' : '') + '>' +
         '<div class="who"><div class="avatar" style="background:' + grad(l) + '">' + esc(initials(l)) + '</div>' +
           '<div class="who-t"><b>' + esc(displayName(l)) + '</b><span>' + esc(subLine(l)) + '</span></div></div>' +
-        '<div class="src c-src ' + (social ? "social" : "") + '">' + (social ? ICON.msg + "Messenger/IG" : ICON.mic + "AI Voice") + '</div>' +
+        '<div class="src c-src ' + (social ? "social" : "") + '">' + srcCell + '</div>' +
         '<div class="c-st"><span class="pill ' + st + '">' + STATUS_LABEL[st] + '</span></div>' +
-        '<div class="score c-score"><div class="bar"><i style="width:' + sc + '%"></i></div><em>' + sc + '</em></div>' +
+        '<div class="score c-score">' + scoreCell + '</div>' +
         '<div class="when">' + ICON.clock + rel(lastActive(l)) + '</div></div>';
     }).join("");
     state.anim = false;
@@ -578,6 +683,16 @@
     var l = state.leads.filter(function (x) { return x._key === state.selected; })[0];
     var el = $("detail");
     if (!l) { el.innerHTML = '<div class="state">Select a lead to see the details</div>'; return; }
+
+    if (l.locked) {
+      el.innerHTML =
+        '<div class="locked-detail"><div class="lock-ico">' + ICON.lock + '</div>' +
+        '<h3>This lead is locked</h3>' +
+        '<p>Your lead limit is reached. This conversation was captured and saved safely — buy a plan to unlock the name, contact details and full chat.</p>' +
+        '<button class="btn primary sm" data-buy="1">' + ICON.bolt + 'Unlock leads</button>' +
+        '<div class="saved" style="margin-top:18px">Captured · ' + esc(new Date(l.timestamp).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })) + '</div></div>';
+      return;
+    }
 
     var st = status(l), sm = summary(l), social = isSocial(l);
     var phone = (l.phone || "").trim(), email = (l.email || "").trim();
@@ -614,6 +729,142 @@
     var c = $("chat"); if (c) c.scrollTop = c.scrollHeight;
   }
 
+  /* ---------- billing banner ---------- */
+  function money(n) { return "\u09F3" + Number(n).toLocaleString(); }
+  function plural(n, w) { return n + " " + w + (n === 1 ? "" : "s"); }
+
+  function renderBilling() {
+    var b = state.billing, el = $("billing");
+    if (!b) { el.innerHTML = ""; return; }
+    var pct = b.quota > 0 ? Math.min(100, Math.round(b.total / b.quota * 100)) : 100;
+    var msg;
+    if (b.alert === "exhausted") {
+      msg = b.locked > 0
+        ? "Lead limit reached. " + plural(b.locked, "new lead") + " locked \u2014 buy a plan to unlock " + (b.locked === 1 ? "it" : "them") + " and keep every lead."
+        : "Lead limit reached. Buy a plan now \u2014 new leads will be locked until you do.";
+    } else if (b.alert === "critical") {
+      msg = "Almost out \u2014 only " + plural(b.remaining, "lead") + " left. Buy more now so you don\u2019t miss any.";
+    } else if (b.alert === "low") {
+      msg = "Running low \u2014 " + plural(b.remaining, "lead") + " left. Top up before you run out.";
+    } else {
+      msg = plural(b.remaining, "lead") + " remaining.";
+    }
+    var pend = state.payments.filter(function (p) { return p.status === "pending"; });
+    var pendHtml = pend.length
+      ? '<span class="pend">' + ICON.clock + ' Payment of ' + money(pend[0].amount) + ' (' + esc(pend[0].planName) + ') is waiting for verification</span>'
+      : "";
+    el.innerHTML =
+      '<div class="billing ' + esc(b.alert) + '">' +
+        '<div class="b-main">' +
+          '<div class="b-top"><b>Lead usage</b><span>' + b.used.toLocaleString() + ' <small>/ ' + b.quota.toLocaleString() + ' leads</small></span></div>' +
+          '<div class="b-bar"><i style="width:' + pct + '%"></i></div>' +
+          '<div class="b-msg">' + esc(msg) + pendHtml + '</div>' +
+        '</div>' +
+        '<div class="b-cta"><button class="btn ' + (b.alert === "ok" ? "" : "primary ") + 'sm" data-buy="1">' + ICON.bolt + 'Buy more leads</button></div>' +
+      '</div>';
+  }
+
+  /* ---------- purchase modal ---------- */
+  function availableMethods() {
+    var pt = (state.config && state.config.payTo) || {};
+    return ["bkash", "nagad", "rocket"].filter(function (m) { return pt[m]; });
+  }
+  var METHOD_NAME = { bkash: "bKash", nagad: "Nagad", rocket: "Rocket" };
+
+  function renderModal() {
+    var m = state.modal, el = $("modal"), cfg = state.config;
+    el.classList.toggle("open", m.open);
+    if (!m.open) { el.innerHTML = ""; return; }
+
+    var plans = (cfg && cfg.plans) || [];
+    var plan = plans.filter(function (p) { return p.id === m.plan; })[0];
+    var methods = availableMethods();
+    if (plan && !m.method && methods.length) m.method = methods[0];
+
+    var body = "";
+    if (m.done) {
+      body = '<div class="m-ok"><div class="ok-ico">' + ICON.okBig + '</div><h4>Request submitted</h4>' +
+        '<p>We received your payment details. As soon as the payment is verified, your leads will be unlocked automatically \u2014 you don\u2019t need to do anything else.</p></div>' +
+        '<div class="m-foot"><button class="btn primary sm" data-close="1">Done</button></div>';
+    } else {
+      body = '<div class="plans">' + plans.map(function (p) {
+        return '<button type="button" class="plan' + (m.plan === p.id ? " sel" : "") + '" data-plan="' + esc(p.id) + '">' +
+          '<div class="pn">' + esc(p.name) + '</div>' +
+          '<div class="pp">' + money(p.price) + '</div>' +
+          '<div class="pl">' + p.leads.toLocaleString() + ' leads</div>' +
+          '<div class="pd">' + money(p.price / p.leads) + ' per lead</div></button>';
+      }).join("") + '</div>';
+
+      if (plan) {
+        if (!methods.length) {
+          body += '<div class="pay-box"><div class="steps" style="margin:0;padding:0;list-style:none">Online payment number is not set up yet. Please contact the service owner to buy this plan.</div></div>';
+        } else {
+          var num = state.config.payTo[m.method];
+          body += '<div class="pay-box">' +
+            '<div class="methods">' + methods.map(function (x) {
+              return '<button type="button" class="mth' + (m.method === x ? " sel" : "") + '" data-method="' + x + '">' + METHOD_NAME[x] + '</button>';
+            }).join("") + '</div>' +
+            '<div class="pay-to"><div><div class="amt">Send Money ' + money(plan.price) + ' to</div><div class="num">' + esc(num) + '</div></div>' +
+              '<button type="button" class="copy" data-copy="' + esc(num) + '">Copy number</button></div>' +
+            '<ol class="steps"><li>Open ' + METHOD_NAME[m.method] + ' and use <b>Send Money</b> for exactly ' + money(plan.price) + '.</li>' +
+              '<li>Enter the <b>TrxID</b> from the confirmation message and the number you paid from.</li></ol>' +
+            '<div class="fields"><div><label for="trx">TrxID</label><input id="trx" autocomplete="off" placeholder="e.g. 8N7A6D5EF3" maxlength="20" /></div>' +
+              '<div><label for="snd">Paid from (your number)</label><input id="snd" inputmode="tel" autocomplete="off" placeholder="01XXXXXXXXX" maxlength="16" /></div></div>' +
+            (m.err ? '<div class="m-err">' + esc(m.err) + '</div>' : '') +
+            '<div class="m-foot"><button type="button" class="btn sm" data-close="1">Cancel</button>' +
+              '<button type="button" class="btn primary sm" data-submit="1"' + (m.busy ? " disabled" : "") + '>' + (m.busy ? "Submitting\u2026" : "Submit payment") + '</button></div>' +
+          '</div>';
+        }
+      }
+    }
+
+    var hist = state.payments.length
+      ? '<div class="hist"><h5>Your payments</h5>' + state.payments.map(function (p) {
+          return '<div class="hist-row"><div><b>' + esc(p.planName) + '</b> \u00B7 ' + money(p.amount) + '<br><small>' + esc(METHOD_NAME[p.method] || p.method) + ' \u00B7 ' + esc(p.trxId) + ' \u00B7 ' + rel(p.createdAt) + '</small></div>' +
+            '<span class="pill ' + esc(p.status) + '">' + esc(p.status.charAt(0).toUpperCase() + p.status.slice(1)) + '</span></div>';
+        }).join("") + '</div>'
+      : "";
+
+    var keep = { trx: "", snd: "" };
+    var oldT = document.getElementById("trx"), oldS = document.getElementById("snd");
+    if (oldT) keep.trx = oldT.value; if (oldS) keep.snd = oldS.value;
+
+    el.innerHTML = '<div class="modal">' +
+      '<div class="m-head"><div><h3>Buy more leads</h3><p>Pick a plan, pay with mobile banking, and your leads unlock after verification.</p></div>' +
+      '<button class="m-x" data-close="1" aria-label="Close">\u00D7</button></div>' + body + hist + '</div>';
+
+    var nt = document.getElementById("trx"), ns = document.getElementById("snd");
+    if (nt) nt.value = keep.trx; if (ns) ns.value = keep.snd;
+  }
+
+  function openModal() { state.modal = { open: true, plan: null, method: null, done: false, busy: false, err: "" }; renderModal(); }
+  function closeModal() { state.modal.open = false; renderModal(); }
+
+  function submitPayment() {
+    var m = state.modal;
+    if (m.busy) return;
+    var trx = ($("trx") || {}).value || "", snd = ($("snd") || {}).value || "";
+    m.err = "";
+    if (!m.plan) { m.err = "Please choose a plan."; return renderModal(); }
+    if (!trx.trim() || !snd.trim()) { m.err = "Please enter both the TrxID and your number."; renderModal(); var a = $("trx"); if (a) a.value = trx; var b2 = $("snd"); if (b2) b2.value = snd; return; }
+    m.busy = true; renderModal();
+    $("trx").value = trx; $("snd").value = snd;
+    fetch("/api/agent/" + encodeURIComponent(agentId) + "/payment", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ key: key, planId: m.plan, method: m.method, trxId: trx, senderNumber: snd })
+    }).then(function (res) {
+      return res.json().then(function (d) { return { ok: res.ok, d: d }; });
+    }).then(function (r) {
+      m.busy = false;
+      if (!r.ok) { m.err = (r.d && r.d.error) || "Could not submit. Please try again."; renderModal(); $("trx").value = trx; $("snd").value = snd; return; }
+      state.payments = r.d.payments || state.payments;
+      m.done = true; renderModal(); renderBilling();
+    }).catch(function () {
+      m.busy = false; m.err = "Network problem. Please try again."; renderModal(); $("trx").value = trx; $("snd").value = snd;
+    });
+  }
+
   /* ---------- events ---------- */
   $("tabs").addEventListener("click", function (e) {
     var b = e.target.closest(".tab"); if (!b) return;
@@ -629,6 +880,26 @@
   $("rows").addEventListener("keydown", function (e) {
     if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(e); }
   });
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    if (t.closest("[data-buy]")) { openModal(); return; }
+    if (t.id === "modal") { closeModal(); return; }           // click on dim background
+    if (t.closest("[data-close]")) { closeModal(); return; }
+    var pl = t.closest("[data-plan]");
+    if (pl) { state.modal.plan = pl.getAttribute("data-plan"); state.modal.err = ""; renderModal(); return; }
+    var me = t.closest("[data-method]");
+    if (me) { state.modal.method = me.getAttribute("data-method"); renderModal(); return; }
+    var cp = t.closest("[data-copy]");
+    if (cp) {
+      var v = cp.getAttribute("data-copy");
+      try { navigator.clipboard.writeText(v); cp.textContent = "Copied"; setTimeout(function () { cp.textContent = "Copy number"; }, 1400); } catch (x) {}
+      return;
+    }
+    if (t.closest("[data-submit]")) { submitPayment(); }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && state.modal.open) closeModal();
+  });
   $("q").addEventListener("input", function (e) {
     state.q = e.target.value; renderRows();
   });
@@ -640,6 +911,7 @@
   }
   function fatal(msg) {
     $("kpis").innerHTML = "";
+    $("billing").innerHTML = "";
     $("tabs").innerHTML = "";
     $("rows").innerHTML = '<div class="state error">' + esc(msg) + '</div>';
     $("detail").innerHTML = "";
@@ -661,6 +933,9 @@
           $("pageTitle").innerHTML = esc(data.siteName) + ' <span>· Leads</span>';
           document.title = data.siteName + " · Leads";
         }
+        state.billing = data.billing || null;
+        state.payments = data.payments || [];
+        state.config = data.config || null;
         state.leads = (data.leads || []).map(function (l, i) {
           l._key = (l.sessionId || "") + "|" + l.timestamp + "|" + i;
           return l;
@@ -671,13 +946,17 @@
           // try matching ignoring the index (list shifts when a new lead arrives)
           var old = state.selected ? state.selected.split("|").slice(0, 2).join("|") : null;
           var m = old && state.leads.filter(function (l) { return l._key.split("|").slice(0, 2).join("|") === old; })[0];
-          state.selected = m ? m._key : (state.leads[0] && state.leads[0]._key) || null;
+          var firstOpen = state.leads.filter(function (l) { return !l.locked; })[0] || state.leads[0];
+          state.selected = m ? m._key : (firstOpen && firstOpen._key) || null;
         }
         var sig = state.leads.length + "|" + (state.leads[0] ? state.leads[0].timestamp : "") + "|" +
+          (state.billing ? state.billing.quota + ":" + state.billing.locked : "") + "|" +
+          state.payments.map(function (p) { return p.id + p.status; }).join(",") + "|" +
           state.leads.reduce(function (n, l) { return n + (l.transcript || []).length; }, 0);
         if (sig !== state.sig) {
           state.sig = sig;
-          renderKpis(); renderTabs(); renderRows(); renderDetail();
+          renderBilling(); renderKpis(); renderTabs(); renderRows(); renderDetail();
+          if (state.modal.open && !state.modal.busy) renderModal();
         }
       })
       .catch(function (err) {

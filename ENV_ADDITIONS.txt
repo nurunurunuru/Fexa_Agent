@@ -1,0 +1,19 @@
+# ===== Render -> Environment e ei variable gulo add korun =====
+
+# Apnar (seller) panel er password. Lomba, random kichu din. /superadmin.html e lagbe.
+SUPER_ADMIN_KEY=ekta-lomba-random-secret-din
+
+# Customer ra ei number e taka pathabe (je gulo dibena seta faka rakhun)
+BKASH_NUMBER=01XXXXXXXXX
+NAGAD_NUMBER=01XXXXXXXXX
+ROCKET_NUMBER=
+
+# Notun agent ke koyta free lead dekhabe (0 dile free trial thakbe na). Default 10
+TRIAL_LEADS=10
+
+# (optional) prottek agent e max koyta lead rakha hobe. Default 5000
+# MAX_LEADS_PER_AGENT=5000
+
+# Reminder pete (age theke thakle kichu korte hobe na):
+# TELEGRAM_BOT_TOKEN=...
+# TELEGRAM_CHAT_ID=...

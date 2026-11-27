@@ -12,6 +12,7 @@ const { embedBatch } = require("./embeddings");
 const vectorStore = require("./vectorStore");
 const { startBridge } = require("./liveSession");
 const leads = require("./leads");
+const billing = require("./billing");
 const crypto = require("crypto");
 const messagingReply = require("./messagingReply");
 
@@ -47,6 +48,28 @@ async function sendTelegramNotification(text) {
     console.error("[telegram] notification পাঠাতে ব্যর্থ:", err.message);
   }
 }
+
+function escapeHtml(v) {
+  return String(v == null ? "" : v)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+// Lead quota প্রায় শেষ হলে আপনাকে Telegram এ reminder
+billing.setNotifier(async ({ agentId, level, remaining, quota, total }) => {
+  const store = vectorStore.loadStore(agentId);
+  const name = escapeHtml((store && store.siteName) || agentId);
+  const head =
+    level === "exhausted"
+      ? "🔴 <b>Lead quota শেষ</b>"
+      : level === "critical"
+      ? "🟠 <b>Lead quota প্রায় শেষ</b>"
+      : "🟡 <b>Lead quota কমে আসছে</b>";
+  await sendTelegramNotification(
+    `${head}\nSite: ${name}\nব্যবহার: ${total}/${quota} · বাকি: ${remaining}\n\nCustomer কে purchase করতে মনে করিয়ে দিন।`
+  );
+});
 
 if (!API_KEY) {
   console.warn("⚠️  GEMINI_API_KEY সেট করা নেই। .env ফাইলে সেট করুন।");
@@ -240,12 +263,17 @@ app.get("/api/agent/:agentId/leads", async (req, res) => {
       });
     }
 
-    const leadList = await leads.getLeads(store.agentId);
+    const allLeads = await leads.getLeads(store.agentId);
+    const info = await billing.summarize(store.agentId, allLeads.length);
 
     res.json({
       agentId: store.agentId,
       siteName: store.siteName,
-      leads: leadList,
+      // quota ছাড়ানো lead এর ব্যক্তিগত তথ্য এখানেই কেটে দেওয়া হয়
+      leads: billing.applyLock(allLeads, info.quota),
+      billing: info,
+      payments: await billing.listPayments(store.agentId),
+      config: billing.publicConfig(),
     });
   } catch (error) {
     console.error("Leads fetch error:", error);
@@ -255,6 +283,110 @@ app.get("/api/agent/:agentId/leads", async (req, res) => {
     });
   }
 });
+
+/**
+ * POST /api/agent/:agentId/payment
+ * body: { key, planId, method, trxId, senderNumber }
+ * Customer টাকা পাঠিয়ে TrxID জমা দেয় -> "pending" request তৈরি হয়।
+ */
+app.post("/api/agent/:agentId/payment", async (req, res) => {
+  try {
+    const store = vectorStore.loadStore(req.params.agentId);
+    if (!store) return res.status(404).json({ error: "agent পাওয়া যায়নি" });
+
+    const body = req.body || {};
+    if (!body.key || body.key !== store.adminKey) {
+      return res.status(401).json({ error: "ভুল বা মিসিং admin key" });
+    }
+
+    const payment = await billing.createPayment(store.agentId, body);
+
+    sendTelegramNotification(
+      `💳 <b>নতুন payment request</b>\n` +
+        `Site: ${escapeHtml(store.siteName || store.agentId)}\n` +
+        `Plan: ${escapeHtml(payment.planName)} (${payment.leads} lead) — ৳${payment.amount}\n` +
+        `${escapeHtml(payment.method)} · TrxID: <code>${escapeHtml(payment.trxId)}</code>\n` +
+        `Sender: ${escapeHtml(payment.senderNumber)}\n\n` +
+        `Super admin panel থেকে যাচাই করে Approve করুন।`
+    );
+
+    res.json({ ok: true, payments: await billing.listPayments(store.agentId) });
+  } catch (error) {
+    if (error.status) return res.status(error.status).json({ error: error.message });
+    console.error("Payment submit error:", error);
+    res.status(500).json({ error: "Request জমা দেওয়া যায়নি" });
+  }
+});
+
+// ---------------- Super admin (শুধু আপনি, SUPER_ADMIN_KEY দিয়ে) ----------------
+const superFails = new Map(); // ip -> { n, until }
+
+function superAuth(req, res, next) {
+  const expected = process.env.SUPER_ADMIN_KEY;
+  if (!expected) {
+    return res.status(503).json({ error: "SUPER_ADMIN_KEY সার্ভারে সেট করা নেই" });
+  }
+
+  const ip = req.ip || "unknown";
+  const rec = superFails.get(ip);
+  if (rec && rec.n >= 10 && Date.now() < rec.until) {
+    return res.status(429).json({ error: "অনেকবার ভুল হয়েছে, কিছুক্ষণ পরে চেষ্টা করুন" });
+  }
+
+  const given = Buffer.from(String(req.get("x-super-key") || ""));
+  const want = Buffer.from(expected);
+  const ok = given.length === want.length && crypto.timingSafeEqual(given, want);
+
+  if (!ok) {
+    const n = rec && Date.now() < rec.until ? rec.n + 1 : 1;
+    superFails.set(ip, { n, until: Date.now() + 15 * 60 * 1000 });
+    return res.status(401).json({ error: "ভুল super admin key" });
+  }
+
+  superFails.delete(ip);
+  next();
+}
+
+function superHandler(fn) {
+  return async (req, res) => {
+    try {
+      res.json(await fn(req));
+    } catch (error) {
+      if (error.status) return res.status(error.status).json({ error: error.message });
+      console.error("Super admin error:", error);
+      res.status(500).json({ error: "Something went wrong" });
+    }
+  };
+}
+
+app.get("/api/superadmin/overview", superAuth, superHandler(() => billing.overview()));
+
+app.post(
+  "/api/superadmin/payments/:id/approve",
+  superAuth,
+  superHandler(async (req) => {
+    const p = await billing.approvePayment(req.params.id);
+    return { ok: true, payment: p.id };
+  })
+);
+
+app.post(
+  "/api/superadmin/payments/:id/reject",
+  superAuth,
+  superHandler(async (req) => {
+    const p = await billing.rejectPayment(req.params.id, (req.body || {}).note);
+    return { ok: true, payment: p.id };
+  })
+);
+
+app.post(
+  "/api/superadmin/agents/:agentId/grant",
+  superAuth,
+  superHandler(async (req) => {
+    const quota = await billing.grantLeads(req.params.agentId, (req.body || {}).leads);
+    return { ok: true, quota };
+  })
+);
 
 const server = http.createServer(app);
 const wss = new WebSocketServer({ server, path: "/ws/voice" });
@@ -330,6 +462,7 @@ async function startServer() {
   try {
     await vectorStore.initVectorStore();
     await leads.initLeads();
+    await billing.initBilling();
 
     server.listen(PORT, "0.0.0.0", () => {
       console.log(`🚀 Server চলছে: http://localhost:${PORT}`);

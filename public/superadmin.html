@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex,nofollow" />
+<title>Super Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg:#f3f8f6; --surface:#fff; --ink:#0d1b2a; --ink-2:#5b6b78; --ink-3:#8b9aa6; --line:#e4eeea;
+    --mint:#10c98f; --mint-d:#05a373; --mint-dd:#047857; --mint-bg:#e6f8f0; --mint-line:#bfeedd;
+    --shadow:0 1px 2px rgba(13,27,42,.04), 0 8px 24px -12px rgba(13,27,42,.10);
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; font-family:"Plus Jakarta Sans","Noto Sans Bengali",-apple-system,"Segoe UI",sans-serif; color:var(--ink);
+    background: radial-gradient(900px 500px at 0% -10%, rgba(16,201,143,.14), transparent 60%), var(--bg); background-attachment: fixed; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width:1180px; margin:0 auto; padding:22px 22px 60px; }
+  button, input { font-family: inherit; }
+  header { display:flex; align-items:center; justify-content:space-between; gap:14px; margin-bottom:20px; flex-wrap:wrap; }
+  .brand { display:flex; align-items:center; gap:12px; }
+  .mark { width:38px; height:38px; border-radius:12px; background:linear-gradient(135deg,#12d9a0,#05a373); display:grid; place-items:center; color:#fff; box-shadow:0 6px 16px -6px rgba(5,163,115,.6); }
+  h1 { margin:0; font-size:17px; font-weight:800; letter-spacing:-.01em; }
+  h1 span { color:var(--mint-d); }
+  .sub { font-size:12px; color:var(--ink-3); font-weight:500; }
+  .right { display:flex; align-items:center; gap:12px; }
+  .live { display:flex; align-items:center; gap:7px; font-size:13px; font-weight:700; color:var(--mint-dd); }
+  .live i { width:8px; height:8px; border-radius:50%; background:var(--mint); }
+  .live.off { color:#b42318; } .live.off i { background:#e5484d; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:9px 16px; border-radius:11px; font-size:13px; font-weight:700; border:1px solid var(--line); background:#fff; color:var(--ink); cursor:pointer; transition:transform .15s, box-shadow .15s; }
+  .btn:hover { transform:translateY(-1px); box-shadow:0 8px 18px -10px rgba(5,163,115,.5); }
+  .btn.primary { background:linear-gradient(135deg,#14d79b,#05a373); color:#fff; border-color:transparent; }
+  .btn.danger { color:#b42318; border-color:#f3c3c3; background:#fff6f6; }
+  .btn[disabled] { opacity:.55; cursor:wait; transform:none; }
+
+  .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:18px; }
+  .stat { background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:16px 18px; box-shadow:var(--shadow); }
+  .stat b { display:block; font-size:28px; font-weight:800; letter-spacing:-.03em; }
+  .stat span { font-size:12.5px; color:var(--ink-3); font-weight:600; }
+  .stat.hot b { color:#b42318; }
+
+  .card { background:var(--surface); border:1px solid var(--line); border-radius:20px; box-shadow:var(--shadow); margin-bottom:18px; overflow:hidden; }
+  .card h2 { margin:0; padding:16px 20px; font-size:14px; font-weight:800; display:flex; align-items:center; gap:10px; border-bottom:1px solid var(--line); }
+  .count { font-size:11.5px; font-weight:800; padding:2px 9px; border-radius:999px; background:#eef2f4; color:var(--ink-2); }
+  .count.hot { background:#fdecea; color:#b42318; }
+  .scroll { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; min-width:720px; }
+  th { text-align:left; font-size:11px; font-weight:800; letter-spacing:.09em; text-transform:uppercase; color:var(--ink-3); padding:11px 20px; border-bottom:1px solid var(--line); white-space:nowrap; }
+  td { padding:13px 20px; font-size:13.5px; border-bottom:1px solid #eef4f1; vertical-align:middle; }
+  tr:last-child td { border-bottom:0; }
+  td small { display:block; color:var(--ink-3); font-weight:500; font-size:12px; margin-top:2px; }
+  .mono { font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace; font-weight:700; letter-spacing:.02em; }
+  .empty { padding:34px 20px; text-align:center; color:var(--ink-3); font-size:14px; }
+
+  .pill { display:inline-block; padding:4px 12px; border-radius:999px; font-size:12px; font-weight:800; white-space:nowrap; }
+  .pill.ok { background:#d9f5ea; color:var(--mint-dd); }
+  .pill.low { background:#fdf0dc; color:#a15c07; }
+  .pill.critical { background:#fde5da; color:#a33a12; }
+  .pill.exhausted { background:#fdecea; color:#b42318; }
+  .pill.pending { background:#dff3fb; color:#0b6a8d; }
+  .pill.approved { background:#d9f5ea; color:var(--mint-dd); }
+  .pill.rejected { background:#fdecea; color:#b42318; }
+
+  .bar { width:130px; height:6px; border-radius:99px; background:#e9f0ed; overflow:hidden; display:inline-block; vertical-align:middle; margin-right:8px; }
+  .bar i { display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,#14d79b,#05a373); }
+  .bar.low i { background:#e5a100; } .bar.critical i, .bar.exhausted i { background:#e5484d; }
+
+  .acts { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .grant { display:flex; gap:6px; align-items:center; }
+  .grant input { width:78px; padding:8px 10px; border:1.5px solid var(--line); border-radius:10px; font-size:13px; font-weight:700; outline:0; }
+  .grant input:focus { border-color:var(--mint); }
+
+  /* login */
+  .gate { max-width:380px; margin:14vh auto 0; background:#fff; border:1px solid var(--line); border-radius:24px; padding:28px; box-shadow:var(--shadow); text-align:center; }
+  .gate h2 { margin:14px 0 4px; font-size:20px; font-weight:800; }
+  .gate p { margin:0 0 18px; color:var(--ink-2); font-size:13.5px; }
+  .gate input { width:100%; padding:13px 15px; border:1.5px solid var(--line); border-radius:13px; font-size:14px; outline:0; margin-bottom:12px; }
+  .gate input:focus { border-color:var(--mint); box-shadow:0 0 0 4px rgba(16,201,143,.14); }
+  .gate .btn { width:100%; padding:13px; }
+  .err { color:#b42318; font-size:13px; font-weight:700; margin-top:12px; min-height:18px; }
+  .toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:#0d1b2a; color:#fff; padding:11px 20px; border-radius:999px; font-size:13px; font-weight:700; box-shadow:0 14px 30px -10px rgba(13,27,42,.5); opacity:0; pointer-events:none; transition:opacity .2s; z-index:60; }
+  .toast.show { opacity:1; }
+  @media (max-width:800px) { .stats { grid-template-columns:repeat(2,1fr); } }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function money(n) { return "\u09F3" + Number(n).toLocaleString(); }
+  function rel(iso) {
+    var d = new Date(iso).getTime(); if (isNaN(d)) return "—";
+    var s = Math.max(0, (Date.now() - d) / 1000);
+    if (s < 60) return "Just now"; if (s < 3600) return Math.floor(s / 60) + "m ago";
+    if (s < 86400) return Math.floor(s / 3600) + "h ago"; if (s < 604800) return Math.floor(s / 86400) + "d ago";
+    return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+  }
+  var METHOD = { bkash: "bKash", nagad: "Nagad", rocket: "Rocket" };
+  var LEVEL = { ok: "OK", low: "Low", critical: "Almost out", exhausted: "Exhausted" };
+
+  var KEY = "";
+  try { KEY = sessionStorage.getItem("sk") || ""; } catch (e) {}
+  var data = null, timer = null, busy = {};
+
+  function toast(msg) {
+    var t = $("toast"); t.textContent = msg; t.classList.add("show");
+    setTimeout(function () { t.classList.remove("show"); }, 2200);
+  }
+
+  function api(method, url, body) {
+    return fetch(url, {
+      method: method,
+      headers: { "Content-Type": "application/json", "x-super-key": KEY },
+      body: body ? JSON.stringify(body) : undefined
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (d) {
+        if (!res.ok) { var e = new Error(d.error || "Request failed"); e.status = res.status; throw e; }
+        return d;
+      });
+    });
+  }
+
+  /* ---------- login ---------- */
+  function showGate(msg) {
+    clearInterval(timer);
+    $("app").innerHTML =
+      '<div class="gate"><div class="mark" style="margin:0 auto"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>' +
+      '<h2>Super Admin</h2><p>Enter your super admin key to continue.</p>' +
+      '<input id="k" type="password" placeholder="SUPER_ADMIN_KEY" autocomplete="current-password" />' +
+      '<button class="btn primary" id="go">Sign in</button><div class="err" id="err">' + esc(msg || "") + '</div></div>';
+    var go = function () {
+      KEY = $("k").value.trim(); if (!KEY) return;
+      try { sessionStorage.setItem("sk", KEY); } catch (e) {}
+      load(true);
+    };
+    $("go").onclick = go;
+    $("k").addEventListener("keydown", function (e) { if (e.key === "Enter") go(); });
+    $("k").focus();
+  }
+
+  /* ---------- render ---------- */
+  function render() {
+    var d = data;
+    var pending = d.payments.filter(function (p) { return p.status === "pending"; });
+    var needAttn = d.agents.filter(function (a) { return a.alert !== "ok"; });
+    var totalLeads = d.agents.reduce(function (n, a) { return n + a.total; }, 0);
+    var pendingAmt = pending.reduce(function (n, p) { return n + p.amount; }, 0);
+    var earned = d.payments.filter(function (p) { return p.status === "approved"; }).reduce(function (n, p) { return n + p.amount; }, 0);
+
+    var h = '<header><div class="brand"><div class="mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M19 11a7 7 0 0 1-14 0M12 18v3"/></svg></div>' +
+      '<div><h1>Super Admin <span>· Sales</span></h1><div class="sub">Verify payments and manage lead quotas</div></div></div>' +
+      '<div class="right"><div class="live" id="live"><i></i>Live</div><button class="btn" id="out">Sign out</button></div></header>';
+
+    h += '<div class="stats">' +
+      '<div class="stat ' + (pending.length ? "hot" : "") + '"><b>' + pending.length + '</b><span>Payments to verify' + (pending.length ? " · " + money(pendingAmt) : "") + '</span></div>' +
+      '<div class="stat ' + (needAttn.length ? "hot" : "") + '"><b>' + needAttn.length + '</b><span>Agents low / out of leads</span></div>' +
+      '<div class="stat"><b>' + d.agents.length + '</b><span>Total agents</span></div>' +
+      '<div class="stat"><b>' + money(earned) + '</b><span>Approved so far \u00B7 ' + totalLeads.toLocaleString() + ' leads captured</span></div></div>';
+
+    // pending
+    h += '<div class="card"><h2>Payments to verify <span class="count ' + (pending.length ? "hot" : "") + '">' + pending.length + '</span></h2>';
+    if (!pending.length) h += '<div class="empty">No pending payments. 🎉</div>';
+    else {
+      h += '<div class="scroll"><table><thead><tr><th>Site</th><th>Plan</th><th>Method</th><th>TrxID</th><th>Sender</th><th>When</th><th></th></tr></thead><tbody>' +
+        pending.map(function (p) {
+          return '<tr><td><b>' + esc(p.siteName) + '</b></td>' +
+            '<td>' + esc(p.planName) + '<small>' + p.leads.toLocaleString() + ' leads \u00B7 ' + money(p.amount) + '</small></td>' +
+            '<td>' + esc(METHOD[p.method] || p.method) + '</td>' +
+            '<td class="mono">' + esc(p.trxId) + '</td><td class="mono">' + esc(p.senderNumber) + '</td><td>' + rel(p.createdAt) + '</td>' +
+            '<td><div class="acts"><button class="btn primary" data-approve="' + esc(p.id) + '"' + (busy[p.id] ? " disabled" : "") + '>Approve</button>' +
+            '<button class="btn danger" data-reject="' + esc(p.id) + '"' + (busy[p.id] ? " disabled" : "") + '>Reject</button></div></td></tr>';
+        }).join("") + '</tbody></table></div>';
+    }
+    h += '</div>';
+
+    // agents
+    h += '<div class="card"><h2>Agents <span class="count">' + d.agents.length + '</span></h2>';
+    if (!d.agents.length) h += '<div class="empty">No agents yet.</div>';
+    else {
+      h += '<div class="scroll"><table><thead><tr><th>Site</th><th>Usage</th><th>Status</th><th>Locked</th><th>Add / remove leads</th></tr></thead><tbody>' +
+        d.agents.map(function (a) {
+          var pct = a.quota > 0 ? Math.min(100, Math.round(a.total / a.quota * 100)) : 100;
+          return '<tr><td><b>' + esc(a.siteName) + '</b><small class="mono">' + esc(a.agentId.slice(0, 8)) + '\u2026</small></td>' +
+            '<td><span class="bar ' + esc(a.alert) + '"><i style="width:' + pct + '%"></i></span>' + a.total.toLocaleString() + ' / ' + a.quota.toLocaleString() + '</td>' +
+            '<td><span class="pill ' + esc(a.alert) + '">' + LEVEL[a.alert] + '</span></td>' +
+            '<td>' + (a.locked ? '<b style="color:#b42318">' + a.locked + '</b>' : "—") + '</td>' +
+            '<td><div class="grant"><input type="number" data-n="' + esc(a.agentId) + '" placeholder="+100" /><button class="btn" data-grant="' + esc(a.agentId) + '">Apply</button></div></td></tr>';
+        }).join("") + '</tbody></table></div>';
+    }
+    h += '</div>';
+
+    // history
+    var hist = d.payments.filter(function (p) { return p.status !== "pending"; }).slice(0, 30);
+    h += '<div class="card"><h2>Payment history <span class="count">' + hist.length + '</span></h2>';
+    if (!hist.length) h += '<div class="empty">Nothing yet.</div>';
+    else {
+      h += '<div class="scroll"><table><thead><tr><th>Site</th><th>Plan</th><th>TrxID</th><th>Status</th><th>When</th></tr></thead><tbody>' +
+        hist.map(function (p) {
+          return '<tr><td>' + esc(p.siteName) + '</td><td>' + esc(p.planName) + '<small>' + money(p.amount) + ' \u00B7 ' + esc(METHOD[p.method] || p.method) + '</small></td>' +
+            '<td class="mono">' + esc(p.trxId) + '</td><td><span class="pill ' + esc(p.status) + '">' + esc(p.status) + '</span>' + (p.note ? '<small>' + esc(p.note) + '</small>' : '') + '</td><td>' + rel(p.reviewedAt || p.createdAt) + '</td></tr>';
+        }).join("") + '</tbody></table></div>';
+    }
+    h += '</div>';
+
+    // keep typed grant values across refreshes
+    var typed = {};
+    document.querySelectorAll("[data-n]").forEach(function (i) { if (i.value) typed[i.getAttribute("data-n")] = i.value; });
+    $("app").innerHTML = h;
+    document.querySelectorAll("[data-n]").forEach(function (i) { var v = typed[i.getAttribute("data-n")]; if (v) i.value = v; });
+    $("out").onclick = function () { try { sessionStorage.removeItem("sk"); } catch (e) {} KEY = ""; showGate(); };
+  }
+
+  /* ---------- actions ---------- */
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest("button"); if (!t) return;
+    var id;
+    if ((id = t.getAttribute("data-approve"))) {
+      var p = data.payments.filter(function (x) { return x.id === id; })[0];
+      if (!confirm("Approve " + p.planName + " (" + money(p.amount) + ") for " + p.siteName + "?\n\nTrxID " + p.trxId + " — make sure you received this payment first.")) return;
+      act(id, function () { return api("POST", "/api/superadmin/payments/" + encodeURIComponent(id) + "/approve"); }, "Approved \u2014 leads unlocked");
+    } else if ((id = t.getAttribute("data-reject"))) {
+      var note = prompt("Reason (optional, shown in history):", "TrxID not found");
+      if (note === null) return;
+      act(id, function () { return api("POST", "/api/superadmin/payments/" + encodeURIComponent(id) + "/reject", { note: note }); }, "Rejected");
+    } else if ((id = t.getAttribute("data-grant"))) {
+      var inp = document.querySelector('[data-n="' + id + '"]');
+      var n = parseInt(inp.value, 10);
+      if (!n) { toast("Enter a number like 100 or -50"); return; }
+      act(id, function () { return api("POST", "/api/superadmin/agents/" + encodeURIComponent(id) + "/grant", { leads: n }); }, "Quota updated");
+    }
+  });
+
+  function act(id, fn, okMsg) {
+    if (busy[id]) return; busy[id] = true; render();
+    fn().then(function () { toast(okMsg); }).catch(function (e) { toast(e.message); })
+      .then(function () { busy[id] = false; return load(false); });
+  }
+
+  /* ---------- data ---------- */
+  function load(first) {
+    return api("GET", "/api/superadmin/overview").then(function (d) {
+      data = d; render();
+      if (first || !timer) { clearInterval(timer); timer = setInterval(function () { if (!document.hidden) load(false); }, 20000); }
+    }).catch(function (e) {
+      if (e.status === 401) { try { sessionStorage.removeItem("sk"); } catch (x) {} KEY = ""; return showGate(e.message); }
+      if (e.status === 503 || e.status === 429) return showGate(e.message);
+      var l = $("live"); if (l) { l.classList.add("off"); l.lastChild.textContent = "Offline"; }
+      if (first) showGate(e.message);
+    });
+  }
+
+  if (KEY) load(true); else showGate();
+})();
+</script>
+</body>
+</html>
