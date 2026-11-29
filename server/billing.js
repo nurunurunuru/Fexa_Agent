@@ -136,6 +136,7 @@ function applyLock(leadsNewestFirst, quota) {
     if (rankFromOldest < quota) return lead;
     return {
       locked: true,
+      deleted: !!lead.deleted,
       timestamp: lead.timestamp,
       name: "",
       phone: "",
@@ -232,7 +233,7 @@ async function createPayment(agentId, input) {
   return doc;
 }
 
-async function listPayments(agentId, limit = 10) {
+async function listPayments(agentId, limit = 50) {
   const docs = await getDB()
     .collection(PAYMENTS_COLLECTION)
     .find({ agentId })
@@ -249,24 +250,30 @@ async function listPayments(agentId, limit = 10) {
     trxId: d.trxId,
     status: d.status,
     createdAt: d.createdAt,
+    reviewedAt: d.reviewedAt || null,
   }));
 }
 
 /* ---------- super admin ---------- */
 
-async function overview() {
+const DHAKA_MS = 6 * 3600 * 1000; // Bangladesh = UTC+6
+
+function dayKey(iso) {
+  return new Date(new Date(iso).getTime() + DHAKA_MS).toISOString().slice(0, 10);
+}
+
+/**
+ * agentsMeta: [{ agentId, siteName, siteUrl, contactInfo, createdAt, adminKey }]
+ * baseUrl: customer dashboard link বানানোর জন্য (https://your-app.onrender.com)
+ */
+async function overview(agentsMeta, baseUrl) {
   const db = getDB();
 
-  const agents = await db
-    .collection("agents")
-    .find({}, { projection: { agentId: 1, siteName: 1, websiteUrl: 1, _id: 0 } })
-    .toArray();
-
-  const counts = await db
+  const leadAgg = await db
     .collection(LEADS_COLLECTION)
-    .aggregate([{ $group: { _id: "$agentId", n: { $sum: 1 } } }])
+    .aggregate([{ $group: { _id: "$agentId", n: { $sum: 1 }, last: { $max: "$timestamp" } } }])
     .toArray();
-  const countMap = new Map(counts.map((c) => [c._id, c.n]));
+  const leadMap = new Map(leadAgg.map((c) => [c._id, c]));
 
   const billingDocs = await db.collection(BILLING_COLLECTION).find({}).toArray();
   const billingMap = new Map(billingDocs.map((b) => [b.agentId, b]));
@@ -275,48 +282,130 @@ async function overview() {
     .collection(PAYMENTS_COLLECTION)
     .find({})
     .sort({ createdAt: -1 })
-    .limit(200)
+    .limit(2000)
     .toArray();
 
-  const siteNames = new Map(agents.map((a) => [a.agentId, a.siteName || a.websiteUrl || a.agentId]));
+  const metaMap = new Map(agentsMeta.map((a) => [a.agentId, a]));
+  const nameOf = (id) => {
+    const a = metaMap.get(id);
+    return (a && (a.siteName || a.siteUrl)) || id;
+  };
 
-  const rows = agents.map((a) => {
-    const total = countMap.get(a.agentId) || 0;
+  // ---- প্রতিটি agent এর মোট টাকা ----
+  const paidMap = new Map();
+  for (const p of payments) {
+    if (p.status !== "approved") continue;
+    const r = paidMap.get(p.agentId) || { total: 0, count: 0, last: null };
+    r.total += p.amount || 0;
+    r.count += 1;
+    const when = p.reviewedAt || p.createdAt;
+    if (!r.last || when > r.last) r.last = when;
+    paidMap.set(p.agentId, r);
+  }
+
+  const rows = agentsMeta.map((a) => {
+    const lead = leadMap.get(a.agentId);
+    const total = lead ? lead.n : 0;
     const b = billingMap.get(a.agentId);
     const quota = b && Number.isFinite(b.quota) ? b.quota : TRIAL_LEADS;
+    const alert = alertLevel(quota - total, quota);
+    const paid = paidMap.get(a.agentId);
+    const off = AUTO_SHUTOFF && alert === "exhausted";
+    const contact = a.contactInfo || {};
     return {
       agentId: a.agentId,
-      siteName: a.siteName || a.websiteUrl || a.agentId,
+      siteName: a.siteName || a.siteUrl || a.agentId,
+      siteUrl: a.siteUrl || "",
+      phone: contact.phone || "",
+      email: contact.email || "",
+      createdAt: a.createdAt || null,
       total,
       quota,
       remaining: Math.max(0, quota - total),
       locked: Math.max(0, total - quota),
       planId: b ? b.planId || null : null,
-      alert: alertLevel(quota - total, quota),
+      alert,
+      status: off ? "off" : alert === "low" || alert === "critical" || alert === "exhausted" ? "low" : "on",
+      paidTotal: paid ? paid.total : 0,
+      paidCount: paid ? paid.count : 0,
+      lastPaymentAt: paid ? paid.last : null,
+      lastLeadAt: lead ? lead.last : null,
+      note: (b && b.note) || "",
+      dashboardUrl: baseUrl && a.adminKey ? `${baseUrl}/admin.html?agentId=${a.agentId}&key=${a.adminKey}` : "",
     };
   });
 
-  const order = { exhausted: 0, critical: 1, low: 2, ok: 3 };
-  rows.sort((x, y) => order[x.alert] - order[y.alert] || y.total - x.total);
+  // ---- revenue ----
+  const approved = payments.filter((p) => p.status === "approved");
+  const pending = payments.filter((p) => p.status === "pending");
+  const todayKey = dayKey(new Date().toISOString());
+  const monthKeyNow = todayKey.slice(0, 7);
+  const prevBase = new Date(Date.now() + DHAKA_MS);
+  const prevMonthKey = new Date(Date.UTC(prevBase.getUTCFullYear(), prevBase.getUTCMonth() - 1, 1))
+    .toISOString()
+    .slice(0, 7);
+
+  const sum = (list) => list.reduce((n, p) => n + (p.amount || 0), 0);
+  const when = (p) => dayKey(p.reviewedAt || p.createdAt);
+
+  const dailyMap = new Map();
+  const monthMap = new Map();
+  for (const p of approved) {
+    const d = when(p);
+    dailyMap.set(d, (dailyMap.get(d) || 0) + (p.amount || 0));
+    const m = d.slice(0, 7);
+    monthMap.set(m, (monthMap.get(m) || 0) + (p.amount || 0));
+  }
+
+  const daily = [];
+  for (let i = 29; i >= 0; i--) {
+    const d = dayKey(new Date(Date.now() - i * 86400000).toISOString());
+    daily.push({ d, v: dailyMap.get(d) || 0 });
+  }
+  const monthly = [];
+  for (let k = 5; k >= 0; k--) {
+    const m = new Date(Date.UTC(prevBase.getUTCFullYear(), prevBase.getUTCMonth() - k, 1)).toISOString().slice(0, 7);
+    monthly.push({ m, v: monthMap.get(m) || 0 });
+  }
+
+  const byPlan = {};
+  for (const plan of Object.values(PLANS)) {
+    const list = approved.filter((p) => p.planId === plan.id);
+    byPlan[plan.id] = { name: plan.name, count: list.length, amount: sum(list) };
+  }
 
   return {
+    autoShutoff: AUTO_SHUTOFF,
+    trialLeads: TRIAL_LEADS,
+    plans: Object.values(PLANS),
     agents: rows,
+    revenue: {
+      total: sum(approved),
+      today: sum(approved.filter((p) => when(p) === todayKey)),
+      month: sum(approved.filter((p) => when(p).slice(0, 7) === monthKeyNow)),
+      lastMonth: sum(approved.filter((p) => when(p).slice(0, 7) === prevMonthKey)),
+      pendingCount: pending.length,
+      pendingAmount: sum(pending),
+      daily,
+      monthly,
+      byPlan,
+    },
     payments: payments.map((p) => ({
       id: p.id,
       agentId: p.agentId,
-      siteName: siteNames.get(p.agentId) || p.agentId,
+      siteName: nameOf(p.agentId),
+      planId: p.planId,
       planName: p.planName,
       leads: p.leads,
       amount: p.amount,
       method: p.method,
       trxId: p.trxId,
-      senderNumber: p.senderNumber,
+      senderNumber: p.senderNumber || "",
       status: p.status,
       note: p.note || "",
       createdAt: p.createdAt,
       reviewedAt: p.reviewedAt || null,
     })),
-    trialLeads: TRIAL_LEADS,
   };
 }
 
@@ -384,6 +473,51 @@ async function grantLeads(agentId, n) {
   return next;
 }
 
+/**
+ * Cash / অন্য উপায়ে পাওয়া টাকার entry: হিসাবেও ওঠে, quotaও বাড়ে।
+ */
+async function createManualPayment(agentId, input) {
+  const plan = PLANS[String(input.planId || "")];
+  if (!plan) throw httpError(400, "Plan বেছে নিন।");
+
+  const agent = await getDB().collection("agents").findOne({ agentId }, { projection: { agentId: 1 } });
+  if (!agent) throw httpError(404, "Agent পাওয়া যায়নি।");
+
+  const amount = input.amount === undefined || input.amount === "" ? plan.price : Number(input.amount);
+  if (!Number.isFinite(amount) || amount < 0 || amount > 1000000) throw httpError(400, "টাকার পরিমাণ ঠিক নেই।");
+
+  const now = new Date().toISOString();
+  const doc = {
+    id: crypto.randomUUID(),
+    agentId,
+    planId: plan.id,
+    planName: plan.name,
+    leads: plan.leads,
+    amount,
+    currency: CURRENCY,
+    method: "manual",
+    trxId: "MANUAL-" + crypto.randomBytes(4).toString("hex").toUpperCase(),
+    senderNumber: "",
+    status: "approved",
+    note: String(input.note || "").slice(0, 200),
+    createdAt: now,
+    reviewedAt: now,
+  };
+  await getDB().collection(PAYMENTS_COLLECTION).insertOne(doc);
+  await addQuota(agentId, plan.leads, plan.id);
+  return doc;
+}
+
+async function setNote(agentId, text) {
+  const agent = await getDB().collection("agents").findOne({ agentId }, { projection: { agentId: 1 } });
+  if (!agent) throw httpError(404, "Agent পাওয়া যায়নি।");
+  await getDB().collection(BILLING_COLLECTION).updateOne(
+    { agentId },
+    { $set: { note: String(text || "").slice(0, 300) } },
+    { upsert: true }
+  );
+}
+
 function httpError(status, message) {
   const err = new Error(message);
   err.status = status;
@@ -406,4 +540,6 @@ module.exports = {
   approvePayment,
   rejectPayment,
   grantLeads,
+  createManualPayment,
+  setNote,
 };

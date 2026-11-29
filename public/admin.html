@@ -344,6 +344,224 @@
     .modal { padding: 20px 16px; }
   }
 
+
+  [hidden] { display: none !important; }
+  /* view switch */
+  .seg { display: flex; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 4px; box-shadow: var(--shadow); }
+  .seg-b { border: 0; background: transparent; cursor: pointer; padding: 8px 18px; border-radius: 999px; font-size: 13px; font-weight: 700; color: var(--ink-2); display: flex; align-items: center; gap: 7px; transition: background .15s, color .15s; }
+  .seg-b:hover { background: #f1f7f4; }
+  .seg-b.on { background: var(--mint-bg); color: var(--mint-dd); }
+  .who-t b .xn, .ib-row b .xn { display: inline-block; margin-top: 0; font-size: 11px; font-weight: 800; color: var(--amber); }
+  .xn { display: inline-block; margin-left: 7px; font-size: 11px; font-weight: 800; padding: 1px 7px; border-radius: 99px; background: var(--amber-bg); color: var(--amber); vertical-align: 1px; }
+
+  /* engaged summary timeline */
+  .tl { margin-top: 14px; max-height: 270px; overflow-y: auto; padding-right: 4px; display: flex; flex-direction: column; gap: 12px; }
+  .tl-i { border-left: 3px solid var(--mint-line); padding: 2px 0 2px 14px; }
+  .tl-d { font-size: 12.5px; font-weight: 800; color: var(--ink); }
+  .tl-d small { color: var(--ink-3); font-weight: 600; margin-left: 6px; }
+  .tl-i ul { margin: 6px 0 0; padding-left: 18px; font-size: 13px; line-height: 1.55; color: var(--ink-2); font-weight: 500; }
+  .tl-i ul li { margin-bottom: 3px; } .tl-i .none { color: var(--ink-3); font-style: italic; list-style: none; margin-left: -18px; }
+  .link-row { margin-top: 12px; }
+  .btn.ghost { width: 100%; background: #f6faf8; }
+
+  /* inbox */
+  .inbox { display: grid; grid-template-columns: minmax(300px, 380px) minmax(0, 1fr); gap: 18px; align-items: start; }
+  .ib-list { max-height: 680px; overflow-y: auto; }
+  .ib-head-t { padding: 16px 20px; font-size: 14px; font-weight: 800; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 10px; }
+  .ib-item { display: flex; gap: 12px; padding: 14px 18px; border-bottom: 1px solid #eef4f1; cursor: pointer; position: relative; transition: background .15s; }
+  .ib-item:hover { background: #f7fbf9; } .ib-item.sel { background: #eaf8f2; }
+  .ib-item.sel::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--mint); border-radius: 0 3px 3px 0; }
+  .ib-item:focus-visible { outline: 2px solid var(--mint); outline-offset: -2px; }
+  .ib-main { min-width: 0; flex: 1; }
+  .ib-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .ib-row b { font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ib-row span { font-size: 11.5px; color: var(--ink-3); font-weight: 600; white-space: nowrap; }
+  .ib-prev { margin-top: 3px; font-size: 12.8px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ib-prev i { font-style: normal; color: var(--ink-3); font-weight: 600; }
+  .ib-lock { padding: 14px 18px; background: #fbfdfc; font-size: 12.8px; color: var(--ink-2); font-weight: 600; display: flex; align-items: center; gap: 10px; justify-content: space-between; flex-wrap: wrap; }
+  .ib-thread { display: flex; flex-direction: column; height: 680px; }
+  .ib-head { display: flex; align-items: center; gap: 14px; padding: 16px 20px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  .ib-head h3 { margin: 0; font-size: 16px; font-weight: 800; }
+  .ib-head p { margin: 2px 0 0; font-size: 12.5px; color: var(--mint-d); font-weight: 700; }
+  .ib-head .sp { flex: 1; }
+  .ib-head .btn { padding: 8px 13px; font-size: 12.5px; }
+  .ib-body { flex: 1; overflow-y: auto; padding: 18px 22px 24px; display: flex; flex-direction: column; gap: 8px; background: #fbfdfc; }
+  .ib-body .bubble { animation: none; max-width: 72%; }
+  .convo-div { align-self: center; font-size: 11.5px; font-weight: 800; color: var(--ink-3); background: #eaf1ee; border-radius: 999px; padding: 4px 14px; margin: 14px 0 6px; }
+  .convo-div:first-child { margin-top: 0; }
+  @media (max-width: 1080px) { .inbox { grid-template-columns: 1fr; } .ib-list { max-height: 360px; } .ib-thread { height: 560px; } }
+  @media (max-width: 720px) { .seg-b { padding: 8px 14px; } }
+
+
+  /* ====== SIDEBAR SHELL ====== */
+  .shell { display: grid; grid-template-columns: 268px minmax(0, 1fr); min-height: 100vh; }
+  .side {
+    position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; gap: 6px;
+    padding: 22px 16px 18px; background: rgba(255,255,255,.72); backdrop-filter: blur(10px);
+    border-right: 1px solid var(--line); z-index: 30;
+  }
+  .side-brand { display: flex; align-items: center; gap: 12px; padding: 4px 8px 20px; }
+  .side-brand .brand-mark { width: 42px; height: 42px; }
+  .side-brand b { display: block; font-size: 15.5px; font-weight: 800; letter-spacing: -.01em; max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .side-brand small { display: block; font-size: 11.5px; color: var(--ink-3); font-weight: 600; margin-top: 1px; }
+  .nav { display: flex; flex-direction: column; gap: 4px; }
+  .nav-i {
+    display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; cursor: pointer;
+    border: 0; background: transparent; padding: 11px 14px; border-radius: 14px;
+    font-size: 14px; font-weight: 700; color: var(--ink-2); transition: background .15s, color .15s;
+  }
+  .nav-i svg { flex: none; opacity: .85; }
+  .nav-i:hover { background: #eef6f2; color: var(--ink); }
+  .nav-i.on { background: var(--mint-bg); color: var(--mint-dd); box-shadow: inset 0 0 0 1px var(--mint-line); }
+  .nav-i .sp { flex: 1; }
+  .nav-n { font-size: 11px; font-weight: 800; padding: 1px 8px; border-radius: 999px; background: #eef2f4; color: var(--ink-2); }
+  .nav-i.on .nav-n { background: var(--mint-d); color: #fff; }
+  .nav-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--rose); box-shadow: 0 0 0 3px rgba(229,72,77,.18); }
+  .nav-dot.low { background: #e5a100; box-shadow: 0 0 0 3px rgba(229,161,0,.2); }
+  .side-foot { margin-top: auto; }
+  .su { background: linear-gradient(170deg, #f4fcf8, #e9f8f1); border: 1px solid var(--mint-line); border-radius: 18px; padding: 15px 15px 14px; }
+  .su.low { background: linear-gradient(170deg, #fffbf0, #fff6e0); border-color: #f4dfa8; }
+  .su.critical, .su.exhausted { background: linear-gradient(170deg, #fff6f2, #ffecec); border-color: #f6cdbd; }
+  .su-t { display: flex; justify-content: space-between; align-items: baseline; font-size: 12px; font-weight: 800; color: var(--ink-2); }
+  .su-t b { font-size: 15px; color: var(--ink); letter-spacing: -.01em; }
+  .su .b-bar { margin: 9px 0 8px; height: 7px; }
+  .su.low .b-bar i { background: linear-gradient(90deg, #f6c54a, #e5a100); }
+  .su.critical .b-bar i, .su.exhausted .b-bar i { background: linear-gradient(90deg, #f58a5c, #e5484d); }
+  .su p { margin: 0 0 11px; font-size: 12.3px; font-weight: 600; color: var(--ink-2); line-height: 1.45; }
+  .su .btn { width: 100%; padding: 10px 12px; font-size: 13px; }
+
+  .content { padding: 22px 30px 64px; min-width: 0; max-width: 1320px; width: 100%; }
+  .top { display: flex; align-items: center; gap: 16px; margin-bottom: 22px; flex-wrap: wrap; }
+  .top .ttl { flex: 1 1 220px; min-width: 0; }
+  .top h1 { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -.02em; }
+  .top p { margin: 3px 0 0; font-size: 13.5px; color: var(--ink-2); font-weight: 500; }
+  .burger { display: none; width: 42px; height: 42px; border-radius: 13px; border: 1px solid var(--line); background: #fff; cursor: pointer; place-items: center; color: var(--ink); box-shadow: var(--shadow); }
+  .scrim { position: fixed; inset: 0; background: rgba(13,27,42,.4); z-index: 25; display: none; }
+  .page[hidden] { display: none !important; }
+  .toast { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%); background: #0d1b2a; color: #fff; padding: 11px 22px; border-radius: 999px; font-size: 13px; font-weight: 700; box-shadow: 0 14px 30px -10px rgba(13,27,42,.5); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 90; }
+  .toast.show { opacity: 1; }
+
+  /* alert banner */
+  .alertbar { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; border-radius: 16px; padding: 13px 18px; margin-bottom: 18px; border: 1px solid; font-size: 13.5px; font-weight: 700; }
+  .alertbar .ab-t { flex: 1 1 260px; }
+  .alertbar.low { background: #fffbf0; border-color: #f4dfa8; color: #8a5a00; }
+  .alertbar.critical { background: #fff6f2; border-color: #f6cdbd; color: #a33a12; }
+  .alertbar.exhausted { background: #fff3f3; border-color: #f3c3c3; color: #b42318; }
+
+  /* overview */
+  .ov-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 18px; margin-bottom: 18px; }
+  .ov-grid .card { margin: 0; }
+  .card-h { padding: 16px 20px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 800; }
+  .card-h .sp { flex: 1; }
+  .card-h a, .card-h button.lnk { border: 0; background: none; cursor: pointer; font-size: 12.5px; font-weight: 800; color: var(--mint-d); text-decoration: none; }
+  .card-b { padding: 18px 20px; }
+  .cs { display: flex; gap: 28px; flex-wrap: wrap; margin-bottom: 12px; }
+  .cs b { display: block; font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
+  .cs span { font-size: 12px; color: var(--ink-3); font-weight: 600; }
+  .chart { width: 100%; height: auto; }
+  .mix { margin-bottom: 14px; } .mix:last-child { margin-bottom: 0; }
+  .mix .t { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 6px; align-items: center; }
+  .mix .t span { display: flex; align-items: center; gap: 8px; } .mix .t small { color: var(--ink-3); font-weight: 600; }
+  .mix .pb { height: 8px; border-radius: 99px; background: #e9f0ed; overflow: hidden; } .mix .pb i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #14d79b, #05a373); }
+  .mix .pb i.v { background: linear-gradient(90deg, #a68bf7, #7c5cf0); } .mix .pb i.am { background: linear-gradient(90deg, #f6c54a, #e5a100); }
+  .sec-t { font-size: 11px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: var(--ink-3); margin: 20px 0 12px; }
+  .rc { display: flex; align-items: center; gap: 12px; padding: 12px 20px; border-bottom: 1px solid #eef4f1; cursor: pointer; transition: background .15s; }
+  .rc:last-child { border-bottom: 0; } .rc:hover { background: #f7fbf9; }
+  .rc .avatar { width: 38px; height: 38px; font-size: 12px; }
+  .rc .m { flex: 1; min-width: 0; } .rc .m b { display: block; font-size: 13.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rc .m span { display: block; font-size: 12.3px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+  .rc .m b .xn { display: inline-block; margin-top: 0; font-size: 11px; font-weight: 800; color: var(--amber); white-space: nowrap; }
+  .rc .w { font-size: 11.5px; color: var(--ink-3); font-weight: 600; white-space: nowrap; }
+  .pk-line { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .pk-line b { font-size: 26px; font-weight: 800; letter-spacing: -.02em; }
+  .pk-sub { font-size: 12.5px; color: var(--ink-2); font-weight: 600; margin: 3px 0 14px; }
+
+  /* billing page */
+  .bp-top { display: grid; grid-template-columns: 1.5fr 1fr; gap: 18px; margin-bottom: 18px; }
+  .bp-top .card { margin: 0; }
+  .cur { padding: 22px 24px; position: relative; overflow: hidden; }
+  .cur::after { content: ""; position: absolute; right: -60px; top: -60px; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, rgba(16,201,143,.16), transparent 70%); pointer-events: none; }
+  .cur-h { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; flex-wrap: wrap; }
+  .cur-h .lbl { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+  .cur h2 { margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -.03em; }
+  .cur .since { font-size: 13px; color: var(--ink-2); font-weight: 600; margin: 4px 0 18px; }
+  .stat3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0 18px; }
+  .stat3 div { background: #f6faf8; border: 1px solid var(--line); border-radius: 15px; padding: 13px 15px; }
+  .stat3 small { display: block; font-size: 11.5px; color: var(--ink-3); font-weight: 700; }
+  .stat3 b { display: block; font-size: 22px; font-weight: 800; letter-spacing: -.02em; margin-top: 3px; }
+  .stat3 .rem.off b { color: var(--rose-d, #b42318); }
+  .cur .b-bar { height: 10px; }
+  .cur.low .b-bar i { background: linear-gradient(90deg, #f6c54a, #e5a100); }
+  .cur.critical .b-bar i, .cur.exhausted .b-bar i { background: linear-gradient(90deg, #f58a5c, #e5484d); }
+  .onoff { display: inline-flex; align-items: center; gap: 7px; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 800; }
+  .onoff::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  .onoff.on { background: #d9f5ea; color: var(--mint-dd); } .onoff.low { background: var(--amber-bg); color: var(--amber); } .onoff.off { background: #fdecea; color: #b42318; }
+  .bd-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid #f0f5f3; font-size: 13px; font-weight: 600; }
+  .bd-row:last-child { border-bottom: 0; } .bd-row small { display: block; color: var(--ink-3); font-weight: 500; font-size: 12px; } .bd-row b { font-weight: 800; }
+  .bd-tot { display: flex; justify-content: space-between; padding-top: 12px; margin-top: 4px; border-top: 2px solid var(--line); font-size: 14px; font-weight: 800; }
+  .pk-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 20px; }
+  .pk { position: relative; border: 1.5px solid var(--line); border-radius: 20px; padding: 22px 20px 20px; background: #fff; display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s, border-color .2s; }
+  .pk:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); border-color: var(--mint-line); }
+  .pk.cur-pk { border-color: var(--mint); background: linear-gradient(180deg, #f6fdf9, #fff); box-shadow: 0 0 0 4px rgba(16,201,143,.12); }
+  .pk .tagx { position: absolute; top: 14px; right: 14px; font-size: 10.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; background: var(--mint-d); color: #fff; border-radius: 999px; padding: 3px 10px; }
+  .pk .n { font-size: 12.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--mint-dd); }
+  .pk .p { font-size: 36px; font-weight: 800; letter-spacing: -.03em; margin: 10px 0 2px; }
+  .pk .l { font-size: 15px; font-weight: 800; } .pk .per { font-size: 12.5px; color: var(--ink-3); font-weight: 600; margin: 4px 0 18px; }
+  .pk ul { list-style: none; margin: 0 0 20px; padding: 0; font-size: 13px; font-weight: 600; color: var(--ink-2); display: grid; gap: 8px; }
+  .pk ul li::before { content: "\2713"; color: var(--mint-d); font-weight: 800; margin-right: 9px; }
+  .pk .btn { margin-top: auto; width: 100%; padding: 12px; }
+  .note-s { padding: 0 20px 18px; font-size: 12.5px; color: var(--ink-3); font-weight: 500; }
+  .tbl { width: 100%; border-collapse: collapse; min-width: 640px; }
+  .tbl th { text-align: left; font-size: 11px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: var(--ink-3); padding: 11px 20px; border-bottom: 1px solid var(--line); background: #fbfdfc; }
+  .tbl td { padding: 13px 20px; font-size: 13.5px; border-bottom: 1px solid #eef4f1; }
+  .tbl tr:last-child td { border-bottom: 0; } .tbl td small { display: block; color: var(--ink-3); font-size: 12px; font-weight: 500; }
+  .tbl .mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-weight: 700; font-size: 12.5px; }
+  .empty-s { padding: 34px 20px; text-align: center; color: var(--ink-3); font-size: 14px; }
+
+  /* leads table: delete column */
+  .thead, .row { grid-template-columns: minmax(180px, 1.6fr) 1.05fr .95fr 1.05fr .9fr 38px; }
+  .trash { width: 32px; height: 32px; border-radius: 10px; border: 0; background: transparent; color: var(--ink-3); cursor: pointer; display: grid; place-items: center; opacity: 0; transition: opacity .15s, background .15s, color .15s; }
+  .row:hover .trash, .trash:focus-visible { opacity: 1; }
+  .trash:hover { background: #fdecea; color: #b42318; }
+  .btn.del { color: #b42318; border-color: #f3c3c3; background: #fff6f6; }
+  .d-actions { display: flex; gap: 8px; margin-left: auto; }
+
+  /* AI summary */
+  .summary.ai { background: linear-gradient(160deg, #f3f0ff, #ecf9f3); border-color: #d9d2fb; }
+  .summary.ai h4 { color: #5b3cc4; }
+  .ai-tag { margin-left: auto; font-size: 10px; letter-spacing: .06em; background: #fff; border: 1px solid #d9d2fb; color: #5b3cc4; border-radius: 999px; padding: 2px 9px; }
+  .ai-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .ai-chip { font-size: 12px; font-weight: 800; border-radius: 999px; padding: 4px 12px; }
+  .ai-chip.high { background: #d9f5ea; color: var(--mint-dd); } .ai-chip.medium { background: var(--amber-bg); color: var(--amber); } .ai-chip.low { background: #eceff1; color: #66757f; }
+  .ai-chip.positive { background: #d9f5ea; color: var(--mint-dd); } .ai-chip.neutral { background: #eceff1; color: #66757f; } .ai-chip.negative { background: #fdecea; color: #b42318; }
+  .ai-q { margin: 12px 0 0; padding-left: 18px; font-size: 13px; line-height: 1.55; color: #26414a; font-weight: 500; }
+  .ai-q li { margin-bottom: 3px; }
+  .ai-lbl { margin: 14px 0 6px; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #6b5cc0; }
+  .ai-load .sk { height: 11px; border-radius: 6px; margin: 9px 0; } .ai-load .sk:nth-child(2) { width: 88%; } .ai-load .sk:nth-child(3) { width: 62%; }
+  .ai-note { margin-top: 12px; font-size: 12px; color: var(--ink-3); font-weight: 600; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .ai-note button { border: 0; background: none; cursor: pointer; color: var(--mint-d); font-weight: 800; font-size: 12px; padding: 0; }
+  .ib-sum { padding: 12px 20px; border-bottom: 1px solid var(--line); background: linear-gradient(160deg, #f6f3ff, #f1faf6); font-size: 13px; line-height: 1.5; color: #26414a; font-weight: 500; }
+  .ib-sum .row-s { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .ib-sum b.l { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: #5b3cc4; font-weight: 800; margin-right: 6px; }
+
+  /* confirm dialog */
+  .modal.sm { max-width: 440px; }
+  .dlg-ico { width: 52px; height: 52px; border-radius: 16px; background: #fdecea; color: #b42318; display: grid; place-items: center; margin-bottom: 14px; }
+  .dlg-t { margin: 0 0 8px; font-size: 19px; font-weight: 800; } .dlg-p { margin: 0 0 20px; font-size: 14px; line-height: 1.6; color: var(--ink-2); }
+  .btn.dgr { background: #e5484d; color: #fff; border-color: transparent; box-shadow: 0 10px 20px -10px rgba(229,72,77,.7); }
+
+  @media (max-width: 1100px) { .ov-grid, .bp-top { grid-template-columns: 1fr; } .pk-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 900px) {
+    .shell { grid-template-columns: 1fr; }
+    .side { position: fixed; left: 0; top: 0; bottom: 0; width: 280px; transform: translateX(-102%); transition: transform .25s cubic-bezier(.2,.8,.2,1); background: #fff; box-shadow: 20px 0 50px -20px rgba(13,27,42,.4); }
+    .side.open { transform: none; } .scrim.open { display: block; }
+    .burger { display: grid; }
+    .content { padding: 18px 16px 56px; }
+    .top h1 { font-size: 21px; }
+    .stat3 { grid-template-columns: 1fr; }
+    .row .c-act { display: none; }
+  }
+
   /* ---------- responsive ---------- */
   @media (max-width: 1080px) {
     .kpis { grid-template-columns: repeat(2, 1fr); }
@@ -366,53 +584,86 @@
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="shell">
+  <div class="scrim" id="scrim"></div>
 
-  <header class="topbar reveal" style="--i:0">
-    <div class="brand">
+  <aside class="side" id="side">
+    <div class="side-brand">
       <div class="brand-mark">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M19 11a7 7 0 0 1-14 0M12 18v3"/></svg>
       </div>
-      <div style="min-width:0">
-        <h1 id="pageTitle">Voice Agent <span>· Leads</span></h1>
-        <small id="subTitle">Every conversation, captured in order</small>
-      </div>
+      <div style="min-width:0"><b id="sideName">Voice Agent</b><small>AI agent dashboard</small></div>
     </div>
-    <div class="top-right">
-      <label class="search">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8b9aa6" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="q" type="search" placeholder="Search leads…" autocomplete="off" />
-      </label>
-      <div class="live" id="live"><i></i><span id="liveTxt">Live</span></div>
-    </div>
-  </header>
+    <nav class="nav" id="nav">
+      <button class="nav-i on" data-page="overview" type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>Overview</button>
+      <button class="nav-i" data-page="leads" type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>Leads<span class="sp"></span><span class="nav-n" id="navLeads"></span></button>
+      <button class="nav-i" data-page="inbox" type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Inbox</button>
+      <button class="nav-i" data-page="billing" type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg>Plan &amp; Billing<span class="sp"></span><span class="nav-dot" id="navBill" hidden></span></button>
+    </nav>
+    <div class="side-foot" id="sideUsage"></div>
+  </aside>
 
-  <section id="billing" class="reveal" style="--i:1"></section>
-
-  <section class="kpis" id="kpis"></section>
-
-  <section class="main">
-    <div class="card reveal" style="--i:5" id="listCard">
-      <div class="tabs" id="tabs"></div>
-      <div class="thead">
-        <div>Lead</div><div>Source</div><div>Status</div><div>Score</div><div>Active</div>
+  <div class="content">
+    <header class="top">
+      <button class="burger" id="burger" type="button" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <div class="ttl"><h1 id="pageTitle">Overview</h1><p id="pageSub"></p></div>
+      <div class="top-right">
+        <label class="search" id="searchBox" hidden>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8b9aa6" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" type="search" placeholder="Search leads…" autocomplete="off" />
+        </label>
+        <div class="live" id="live"><i></i><span id="liveTxt">Live</span></div>
       </div>
-      <div class="rows" id="rows">
-        <div style="padding:16px 20px;display:grid;gap:12px">
-          <div class="skeleton" style="height:48px"></div>
-          <div class="skeleton" style="height:48px"></div>
-          <div class="skeleton" style="height:48px"></div>
-          <div class="skeleton" style="height:48px"></div>
+    </header>
+
+    <section id="billing"></section>
+
+    <section class="page" id="page-overview">
+      <section class="kpis" id="kpis"></section>
+      <div id="ovBody"></div>
+    </section>
+
+    <section class="page" id="page-leads" hidden>
+      <section class="main" id="leadsMain">
+        <div class="card" id="listCard">
+          <div class="tabs" id="tabs"></div>
+          <div class="thead">
+            <div>Lead</div><div>Source</div><div>Status</div><div>Score</div><div>Active</div><div></div>
+          </div>
+          <div class="rows" id="rows">
+            <div style="padding:16px 20px;display:grid;gap:12px">
+              <div class="skeleton" style="height:48px"></div>
+              <div class="skeleton" style="height:48px"></div>
+              <div class="skeleton" style="height:48px"></div>
+            </div>
+          </div>
         </div>
-      </div>
-    </div>
+        <aside class="card detail" id="detail">
+          <div class="state">Select a lead to see the details</div>
+        </aside>
+      </section>
+    </section>
 
-    <aside class="card detail reveal" style="--i:6" id="detail">
-      <div class="state">Select a lead to see the details</div>
-    </aside>
-  </section>
+    <section class="page" id="page-inbox" hidden>
+      <section class="inbox" id="inboxMain">
+        <div class="card ib-list">
+          <div class="ib-head-t">Conversations <span class="count" id="ibCount"></span></div>
+          <div id="ibList"></div>
+        </div>
+        <div class="card ib-thread" id="ibThread">
+          <div class="state">Select a chat to read it</div>
+        </div>
+      </section>
+    </section>
 
+    <section class="page" id="page-billing" hidden>
+      <div id="billPage"></div>
+    </section>
+  </div>
 </div>
+
+<div class="toast" id="toast"></div>
+<div class="overlay" id="dlg" role="dialog" aria-modal="true"></div>
 
 <div class="overlay" id="modal" role="dialog" aria-modal="true" aria-label="Buy more leads"></div>
 
@@ -426,7 +677,7 @@
   var key = params.get("key");
 
   var $ = function (id) { return document.getElementById(id); };
-  var state = { leads: [], filter: "all", q: "", selected: null, siteName: "", sig: "", anim: true,
+  var state = { leads: [], contacts: [], view: "overview", page: "overview", loaded: false, sumCache: {}, sumLoading: {}, dlg: null, inboxSel: null, filter: "all", q: "", selected: null, siteName: "", sig: "", anim: true,
     billing: null, payments: [], config: null, modal: { open: false, plan: null, method: null, done: false, busy: false, err: "" } };
 
   function esc(s) {
@@ -449,6 +700,7 @@
     phone: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>',
     sparkle: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.7 1.8L21.5 17.5l-1.8.7L19 20l-.7-1.8-1.8-.7 1.8-.7z"/></svg>',
     wa: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 9.5c.3 2 2.5 4.2 4.5 4.5l1.2-1.1-1.8-1.2-.8.6c-.6-.3-1.3-1-1.6-1.6l.6-.8L10 8.7z"/></svg>',
+    trash: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"/></svg>',
     lock: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
     bolt: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>',
     okBig: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
@@ -475,14 +727,13 @@
       if ((l.email || "").trim()) s += 15;
     } else { s += 12; }
     s += Math.min(35, userMsgs(l).length * 7);
+    s += Math.min(20, ((l.convos || []).length - 1) * 10); // বারবার ফিরে এলে score বাড়ে
     return Math.min(99, s);
   }
+  // New = একবারই কথা বলেছে, Engaged = একই customer একাধিকবার এসেছে
   function status(l) {
     if (l.locked) return "locked";
-    var u = userMsgs(l).length;
-    if (u >= 5 || (u >= 3 && hasContact(l))) return "qualified";
-    if (u >= 2) return "engaged";
-    return "new";
+    return (l.convos && l.convos.length >= 2) ? "engaged" : "new";
   }
   var STATUS_LABEL = { new: "New", engaged: "Engaged", qualified: "Qualified", locked: "Locked" };
 
@@ -533,6 +784,82 @@
     return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
   }
 
+  function fdt(iso) {
+    var d = new Date(iso);
+    return isNaN(d) ? "\u2014" : d.toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  }
+
+  /* ---------- group conversations into customers ---------- */
+  function digitsKey(p) { var d = String(p || "").replace(/\D/g, ""); return d.length >= 7 ? "p|" + d.slice(-10) : ""; }
+  function mailKey(e) { e = String(e || "").trim().toLowerCase(); return e ? "e|" + e : ""; }
+
+  function makeContact(convos) {
+    var asc = convos.slice().sort(function (a, b) { return new Date(a.timestamp) - new Date(b.timestamp); });
+    var latest = asc[asc.length - 1];
+    if (latest.locked) {
+      var lc = {}; for (var k in latest) lc[k] = latest[k];
+      lc.convos = [latest]; lc._key = "locked|" + latest._key; return lc;
+    }
+    asc.forEach(function (cv, i) { cv._repeat = i > 0; });
+    function pick(f) {
+      for (var i = asc.length - 1; i >= 0; i--) { var v = String(asc[i][f] || "").trim(); if (v) return v; }
+      return "";
+    }
+    var tr = [];
+    asc.forEach(function (cv) { (cv.transcript || []).forEach(function (m) { tr.push(m); }); });
+    return {
+      _key: "c|" + (asc[0].sessionId || asc[0].timestamp),
+      name: pick("name"), phone: pick("phone"), email: pick("email"),
+      timestamp: asc[0].timestamp, updatedAt: latest.updatedAt,
+      transcript: tr, convos: asc, sessionId: asc[0].sessionId
+    };
+  }
+
+  function buildContacts(leads) {
+    var parent = leads.map(function (_, i) { return i; });
+    function find(i) { while (parent[i] !== i) { parent[i] = parent[parent[i]]; i = parent[i]; } return i; }
+    function union(a, b) { a = find(a); b = find(b); if (a !== b) parent[b] = a; }
+    var seen = {};
+    leads.forEach(function (l, i) {
+      l._repeat = false;
+      if (l.locked) return;
+      [digitsKey(l.phone), mailKey(l.email)].filter(Boolean).forEach(function (k) {
+        if (seen[k] !== undefined) union(seen[k], i); else seen[k] = i;
+      });
+    });
+    var groups = {}, order = [];
+    leads.forEach(function (l, i) {
+      var r = find(i);
+      if (!groups[r]) { groups[r] = []; order.push(r); }
+      groups[r].push(l);
+    });
+    return order.map(function (r) { return makeContact(groups[r]); })
+      .sort(function (a, b) { return new Date(lastActive(b)) - new Date(lastActive(a)); });
+  }
+
+  // Engaged customer এর সব কথার সারাংশ: কোন দিন কী কী জানতে চেয়েছে
+  function asksOf(cv) {
+    var seen = {}, out = [];
+    userMsgs(cv).forEach(function (m) {
+      var t = String(m.text || "").trim();
+      if (t.length < 10) return;
+      var k = t.toLowerCase(); if (seen[k]) return; seen[k] = 1;
+      out.push(t.length > 95 ? t.slice(0, 92) + "\u2026" : t);
+    });
+    return out.slice(0, 3);
+  }
+  function engagedSummary(c) {
+    var n = c.convos.length, first = c.convos[0].timestamp, last = c.convos[n - 1].timestamp;
+    var days = Math.round((new Date(last) - new Date(first)) / 86400000);
+    var msgs = userMsgs(c).length;
+    var span = days < 1 ? "on the same day" : "over " + days + " day" + (days === 1 ? "" : "s");
+    var text = "Came back " + n + " times " + span + " and sent " + msgs + " message" + (msgs === 1 ? "" : "s") + " in total. First seen " + fdt(first) + ".";
+    var tags = [n + " conversations", isSocial(c) ? "Messenger / Instagram" : "Voice call"];
+    if ((c.phone || "").trim()) tags.push("Phone shared");
+    if ((c.email || "").trim() && !isSocial(c)) tags.push("Email shared");
+    return { text: text, tags: tags };
+  }
+
   function summary(l) {
     var u = userMsgs(l);
     if (!u.length) return { text: "This visitor opened the agent but has not asked anything yet.", tags: [] };
@@ -549,7 +876,7 @@
   }
   function nextStep(l) {
     if (isSocial(l)) return "Reply on Messenger / Instagram";
-    if ((l.phone || "").trim()) return status(l) === "qualified" ? "Call back to close" : "Follow up by phone";
+    if ((l.phone || "").trim()) return status(l) === "engaged" ? "Call back \u2014 they keep returning" : "Follow up by phone";
     if ((l.email || "").trim()) return "Send a follow-up email";
     return "Ask for a phone number";
   }
@@ -582,7 +909,7 @@
       { pool: ALL, icon: ICON.users, label: "Leads captured", fn: function (a) { return a.length; }, fmt: function (v) { return v.toLocaleString(); } },
       { pool: OPEN, icon: ICON.trend, label: "Contact capture rate", fn: function (a) { return a.length ? a.filter(hasContact).length / a.length * 100 : 0; }, fmt: function (v) { return v.toFixed(1) + "%"; } },
       { pool: OPEN, icon: ICON.chat, label: "Avg. messages per chat", fn: avgLen, fmt: function (v) { return v.toFixed(1); } },
-      { pool: OPEN, icon: ICON.star, label: "Qualified leads", fn: function (a) { return a.filter(function (l) { return status(l) === "qualified"; }).length; }, fmt: function (v) { return v.toLocaleString(); } }
+      { pool: OPEN, icon: ICON.star, label: "Repeat conversations", fn: function (a) { return a.filter(function (l) { return l._repeat; }).length; }, fmt: function (v) { return v.toLocaleString(); } }
     ];
     return defs.map(function (d) {
       var cur = d.fn(within(d.pool, 0, 7)), prev = d.fn(within(d.pool, 7, 14));
@@ -629,21 +956,24 @@
   }
 
   /* ---------- list ---------- */
-  function filtered() {
+  function matchQ(c) {
     var q = state.q.trim().toLowerCase();
-    return state.leads.filter(function (l) {
-      if (state.filter !== "all" && status(l) !== state.filter) return false;
-      if (!q) return true;
-      if (l.locked) return false;
-      var hay = [l.name, l.email, l.phone].join(" ").toLowerCase();
-      if (hay.indexOf(q) > -1) return true;
-      return (l.transcript || []).some(function (m) { return (m.text || "").toLowerCase().indexOf(q) > -1; });
+    if (!q) return true;
+    if (c.locked) return false;
+    var hay = [c.name, c.email, c.phone].join(" ").toLowerCase();
+    if (hay.indexOf(q) > -1) return true;
+    return (c.transcript || []).some(function (m) { return (m.text || "").toLowerCase().indexOf(q) > -1; });
+  }
+  function filtered() {
+    return state.contacts.filter(function (c) {
+      if (state.filter !== "all" && status(c) !== state.filter) return false;
+      return matchQ(c);
     });
   }
   function renderTabs() {
-    var counts = { all: state.leads.length, new: 0, engaged: 0, qualified: 0, locked: 0 };
-    state.leads.forEach(function (l) { counts[status(l)]++; });
-    var defs = [["all", "All"], ["new", "New"], ["engaged", "Engaged"], ["qualified", "Qualified"]];
+    var counts = { all: state.contacts.length, new: 0, engaged: 0, locked: 0 };
+    state.contacts.forEach(function (c) { counts[status(c)]++; });
+    var defs = [["all", "All"], ["new", "New"], ["engaged", "Engaged"]];
     if (counts.locked) defs.push(["locked", "Locked"]);
     if (state.filter === "locked" && !counts.locked) state.filter = "all";
     $("tabs").innerHTML = defs.map(function (d) {
@@ -653,36 +983,59 @@
   }
   function renderRows() {
     var list = filtered();
-    if (!state.leads.length) {
+    if (!state.contacts.length) {
       $("rows").innerHTML = '<div class="state">No one has spoken to the agent yet. New leads will show up here the moment a call ends.</div>';
       return;
     }
     if (!list.length) {
-      $("rows").innerHTML = '<div class="state">No leads match your search.</div>';
+      $("rows").innerHTML = '<div class="state">' + (state.filter === "engaged" ? "No returning customers yet. Customers who come back more than once will appear here." : "No leads match.") + '</div>';
       return;
     }
     $("rows").innerHTML = list.map(function (l, i) {
       var st = status(l), sc = score(l), social = isSocial(l), locked = !!l.locked;
       var id = l._key;
-      var srcCell = locked ? '<span style="color:var(--ink-3)">—</span>'
+      var srcCell = locked ? '<span style="color:var(--ink-3)">\u2014</span>'
         : (social ? ICON.msg + "Messenger/IG" : ICON.mic + "AI Voice");
-      var scoreCell = locked ? '<span style="color:var(--ink-3)">—</span>'
+      var scoreCell = locked ? '<span style="color:var(--ink-3)">\u2014</span>'
         : '<div class="bar"><i style="width:' + sc + '%"></i></div><em>' + sc + '</em>';
+      var xn = st === "engaged" ? '<span class="xn">\u00D7' + l.convos.length + '</span>' : "";
       return '<div class="row' + (state.selected === id ? " sel" : "") + (locked ? " locked" : "") + '" data-id="' + esc(id) + '" tabindex="0" role="button" ' +
         (state.anim ? 'style="animation: rise .45s ease both; animation-delay:' + Math.min(i, 12) * 45 + 'ms"' : '') + '>' +
         '<div class="who"><div class="avatar" style="background:' + grad(l) + '">' + esc(initials(l)) + '</div>' +
-          '<div class="who-t"><b>' + esc(displayName(l)) + '</b><span>' + esc(subLine(l)) + '</span></div></div>' +
+          '<div class="who-t"><b>' + esc(displayName(l)) + xn + '</b><span>' + esc(subLine(l)) + '</span></div></div>' +
         '<div class="src c-src ' + (social ? "social" : "") + '">' + srcCell + '</div>' +
         '<div class="c-st"><span class="pill ' + st + '">' + STATUS_LABEL[st] + '</span></div>' +
         '<div class="score c-score">' + scoreCell + '</div>' +
-        '<div class="when">' + ICON.clock + rel(lastActive(l)) + '</div></div>';
+        '<div class="when">' + ICON.clock + rel(lastActive(l)) + '</div>' +
+        '<div class="c-act">' + (locked ? "" : '<button class="trash" data-del="' + esc(id) + '" title="Delete" type="button">' + ICON.trash + '</button>') + '</div></div>';
     }).join("");
     state.anim = false;
   }
 
+  /* ---------- shared bits ---------- */
+  function contactLines(l, social) {
+    var phone = (l.phone || "").trim(), email = (l.email || "").trim();
+    return social
+      ? '<div>' + ICON.at + '<span>' + (email ? "ID " + esc(email) : '<span class="none">No ID</span>') + '</span></div>'
+      : '<div>' + ICON.mail + '<span class="' + (email ? "" : "none") + '">' + (email ? esc(email) : "No email shared") + '</span></div>' +
+        '<div>' + ICON.phone + '<span class="' + (phone ? "" : "none") + '">' + (phone ? esc(phone) : "No phone shared") + '</span></div>';
+  }
+  function actionBtns(l, social) {
+    var phone = (l.phone || "").trim(), email = (l.email || "").trim();
+    var waNum = phone.replace(/[^\d]/g, "");
+    return '<a class="btn primary' + (phone ? "" : " disabled") + '" href="' + (phone ? "tel:" + esc(phone.replace(/\s+/g, "")) : "#") + '">' + ICON.phone + 'Call</a>' +
+      '<a class="btn' + (email && !social ? "" : " disabled") + '" href="' + (email && !social ? "mailto:" + esc(email) : "#") + '">' + ICON.mail + 'Email</a>' +
+      '<a class="btn' + (waNum ? "" : " disabled") + '" target="_blank" rel="noopener" href="' + (waNum ? "https://wa.me/" + waNum : "#") + '">' + ICON.wa + 'WhatsApp</a>';
+  }
+  function bubbles(tr) {
+    return tr.map(function (m, i) {
+      return '<div class="bubble ' + (m.role === "user" ? "user" : "assistant") + '" style="animation-delay:' + Math.min(i, 10) * 40 + 'ms">' + esc(m.text) + '</div>';
+    }).join("");
+  }
+
   /* ---------- detail ---------- */
   function renderDetail() {
-    var l = state.leads.filter(function (x) { return x._key === state.selected; })[0];
+    var l = state.contacts.filter(function (x) { return x._key === state.selected; })[0];
     var el = $("detail");
     if (!l) { el.innerHTML = '<div class="state">Select a lead to see the details</div>'; return; }
 
@@ -690,79 +1043,387 @@
       el.innerHTML =
         '<div class="locked-detail"><div class="lock-ico">' + ICON.lock + '</div>' +
         '<h3>This lead is locked</h3>' +
-        '<p>Your lead limit is reached. This conversation was captured and saved safely — buy a plan to unlock the name, contact details and full chat.</p>' +
+        '<p>Your lead limit is reached. This conversation was captured and saved safely \u2014 buy a plan to unlock the name, contact details and full chat.</p>' +
         '<button class="btn primary sm" data-buy="1">' + ICON.bolt + 'Unlock leads</button>' +
-        '<div class="saved" style="margin-top:18px">Captured · ' + esc(new Date(l.timestamp).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })) + '</div></div>';
+        '<div class="saved" style="margin-top:18px">Captured \u00B7 ' + esc(fdt(l.timestamp)) + '</div></div>';
       return;
     }
 
-    var st = status(l), sm = summary(l), social = isSocial(l);
-    var phone = (l.phone || "").trim(), email = (l.email || "").trim();
-    var tr = l.transcript || [];
-    var waNum = phone.replace(/[^\d]/g, "");
+    var st = status(l), social = isSocial(l), engaged = st === "engaged";
+    var sm = engaged ? engagedSummary(l) : summary(l);
 
-    var contact = social
-      ? '<div>' + ICON.at + '<span>' + (email ? "ID " + esc(email) : '<span class="none">No ID</span>') + '</span></div>'
-      : '<div>' + ICON.mail + '<span class="' + (email ? "" : "none") + '">' + (email ? esc(email) : "No email shared") + '</span></div>' +
-        '<div>' + ICON.phone + '<span class="' + (phone ? "" : "none") + '">' + (phone ? esc(phone) : "No phone shared") + '</span></div>';
-
-    var chat = tr.length
-      ? tr.map(function (m, i) {
-          return '<div class="bubble ' + (m.role === "user" ? "user" : "assistant") + '" style="animation-delay:' + Math.min(i, 10) * 40 + 'ms">' + esc(m.text) + '</div>';
-        }).join("")
-      : '<div class="chat-empty">No conversation was recorded for this lead.</div>';
+    var box;
+    if (engaged) {
+      box = '<div class="tl" id="chat">' + l.convos.map(function (cv) {
+        var asks = asksOf(cv);
+        return '<div class="tl-i"><div class="tl-d">' + esc(fdt(cv.timestamp)) + '<small>' + rel(cv.timestamp) + '</small></div><ul>' +
+          (asks.length ? asks.map(function (a) { return "<li>" + esc(a) + "</li>"; }).join("") : '<li class="none">No clear question recorded</li>') + '</ul></div>';
+      }).join("") + '</div>';
+    } else {
+      var tr = l.transcript || [];
+      box = '<div class="chat" id="chat">' + (tr.length ? bubbles(tr) : '<div class="chat-empty">No conversation was recorded for this lead.</div>') + '</div>';
+    }
 
     el.innerHTML =
       '<div class="d-head"><div class="avatar" style="background:' + grad(l) + '">' + esc(initials(l)) + '</div>' +
-        '<div style="min-width:0"><h2>' + esc(displayName(l)) + '</h2><p>via ' + (social ? "Messenger / Instagram" : "AI Voice") + '</p></div>' +
+        '<div style="min-width:0"><h2>' + esc(displayName(l)) + '</h2><p>via ' + (social ? "Messenger / Instagram" : "AI Voice") + (engaged ? " \u00B7 " + l.convos.length + " conversations" : "") + '</p></div>' +
         '<span class="pill ' + st + '">' + STATUS_LABEL[st] + '</span></div>' +
-      '<div class="d-contact">' + contact + '</div>' +
-      '<div class="summary"><h4>' + ICON.sparkle + 'Conversation summary</h4><p>' + esc(sm.text) + '</p>' +
-        (sm.tags.length ? '<div class="tags">' + sm.tags.map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join("") + '</div>' : "") + '</div>' +
-      '<div class="chat" id="chat">' + chat + '</div>' +
-      '<div class="next"><small>Suggested next step</small><b>' + esc(nextStep(l)) + '</b></div>' +
-      '<div class="actions">' +
-        '<a class="btn primary' + (phone ? "" : " disabled") + '" href="' + (phone ? "tel:" + esc(phone.replace(/\s+/g, "")) : "#") + '">' + ICON.phone + 'Call</a>' +
-        '<a class="btn' + (email && !social ? "" : " disabled") + '" href="' + (email && !social ? "mailto:" + esc(email) : "#") + '">' + ICON.mail + 'Email</a>' +
-        '<a class="btn' + (waNum ? "" : " disabled") + '" target="_blank" rel="noopener" href="' + (waNum ? "https://wa.me/" + waNum : "#") + '">' + ICON.wa + 'WhatsApp</a>' +
-      '</div>' +
-      '<div class="saved"><span style="color:var(--mint)">' + ICON.check + '</span>Saved automatically · ' + esc(new Date(l.timestamp).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })) + '</div>';
+      '<div class="d-contact">' + contactLines(l, social) + '</div>' +
+      aiBlock(l, sm) +
+      box +
+      '<div class="link-row" style="display:flex;gap:8px"><button class="btn ghost" style="flex:1" data-inbox="' + esc(l._key) + '" type="button">' + ICON.msg + (engaged ? "Open full chat in Inbox" : "Open in Inbox") + '</button>' +
+        '<button class="btn del" data-del="' + esc(l._key) + '" type="button">' + ICON.trash + 'Delete</button></div>' +
+      '<div class="next"><small>Suggested next step</small><b>' + esc(nextStepAI(l)) + '</b></div>' +
+      '<div class="actions">' + actionBtns(l, social) + '</div>' +
+      '<div class="saved"><span style="color:var(--mint)">' + ICON.check + '</span>Saved automatically \u00B7 last chat ' + esc(fdt(lastActive(l))) + '</div>';
 
-    var c = $("chat"); if (c) c.scrollTop = c.scrollHeight;
+    var c = $("chat"); if (c && !engaged) c.scrollTop = c.scrollHeight;
+    ensureSummary(l);
   }
 
-  /* ---------- billing banner ---------- */
+  /* ---------- inbox ---------- */
+  function inboxList() {
+    return state.contacts.filter(function (c) { return !c.locked && matchQ(c); });
+  }
+  function renderInbox() {
+    var list = inboxList();
+    var lockedN = state.contacts.filter(function (c) { return c.locked; }).length;
+    $("ibCount").textContent = list.length;
+
+    if (!list.some(function (c) { return c._key === state.inboxSel; })) state.inboxSel = list[0] ? list[0]._key : null;
+
+    var items = list.map(function (c) {
+      var tr = c.transcript || [], last = tr[tr.length - 1];
+      var prev = last ? (last.role === "user" ? "" : "<i>Agent: </i>") + esc(String(last.text || "").slice(0, 80)) : "<i>No messages</i>";
+      var st = status(c);
+      return '<div class="ib-item' + (state.inboxSel === c._key ? " sel" : "") + '" data-ib="' + esc(c._key) + '" tabindex="0" role="button">' +
+        '<div class="avatar" style="background:' + grad(c) + '">' + esc(initials(c)) + '</div>' +
+        '<div class="ib-main"><div class="ib-row"><b>' + esc(displayName(c)) + (st === "engaged" ? '<span class="xn">\u00D7' + c.convos.length + '</span>' : "") + '</b><span>' + rel(lastActive(c)) + '</span></div>' +
+        '<div class="ib-prev">' + prev + '</div></div></div>';
+    }).join("");
+
+    var foot = lockedN ? '<div class="ib-lock"><span>' + ICON.lock.replace('width="26" height="26"', 'width="15" height="15"') + ' ' + lockedN + ' locked chat' + (lockedN === 1 ? "" : "s") + '</span><button class="btn primary sm" data-buy="1" type="button">Unlock</button></div>' : "";
+    $("ibList").innerHTML = (items || '<div class="state" style="padding:40px 20px">' + (state.q ? "No chats match." : "No chats yet.") + '</div>') + foot;
+    renderThread();
+  }
+  function renderThread() {
+    var c = state.contacts.filter(function (x) { return x._key === state.inboxSel && !x.locked; })[0];
+    var el = $("ibThread");
+    if (!c) { el.innerHTML = '<div class="state">Select a chat to read it</div>'; return; }
+    var st = status(c), social = isSocial(c);
+    el.innerHTML =
+      '<div class="ib-head"><div class="avatar" style="background:' + grad(c) + '">' + esc(initials(c)) + '</div>' +
+        '<div style="min-width:0"><h3>' + esc(displayName(c)) + '</h3><p>via ' + (social ? "Messenger / Instagram" : "AI Voice") + ' \u00B7 ' + c.convos.length + ' conversation' + (c.convos.length === 1 ? "" : "s") + '</p></div>' +
+        '<span class="pill ' + st + '">' + STATUS_LABEL[st] + '</span><div class="sp"></div>' +
+        '<div class="row2" style="display:flex;gap:8px;flex-wrap:wrap">' + actionBtns(c, social) +
+        '<button class="btn del" data-del="' + esc(c._key) + '" type="button" title="Delete">' + ICON.trash + '</button></div></div>' +
+      aiStrip(c) +
+      '<div class="ib-body" id="ibBody">' + c.convos.map(function (cv, i) {
+        var tr = cv.transcript || [];
+        return '<div class="convo-div">Conversation ' + (i + 1) + ' \u00B7 ' + esc(fdt(cv.timestamp)) + '</div>' +
+          (tr.length ? tr.map(function (m) { return '<div class="bubble ' + (m.role === "user" ? "user" : "assistant") + '">' + esc(m.text) + '</div>'; }).join("") : '<div class="chat-empty">No messages recorded</div>');
+      }).join("") + '</div>';
+    var b = $("ibBody"); if (b) b.scrollTop = b.scrollHeight;
+    ensureSummary(c);
+  }
+
+  /* ---------- helpers ---------- */
   function money(n) { return "\u09F3" + Number(n).toLocaleString(); }
   function plural(n, w) { return n + " " + w + (n === 1 ? "" : "s"); }
+  function cap(x) { x = String(x || ""); return x.charAt(0).toUpperCase() + x.slice(1); }
+  function fdate(iso) { var d = new Date(iso); return isNaN(d) ? "\u2014" : d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }); }
+  function contactByKey(k) { return state.contacts.filter(function (c) { return c._key === k; })[0]; }
+  function toast(msg) {
+    var t = $("toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove("show"); }, 2400);
+  }
 
-  function renderBilling() {
-    var b = state.billing, el = $("billing");
+  /* ---------- AI summary (Gemini via server) ---------- */
+  function sumKey(c) { return c.convos.map(function (cv) { return cv.id || ""; }).join(",") + "|" + (c.transcript || []).length; }
+  function hasUserMsg(c) { return userMsgs(c).length > 0; }
+  function ensureSummary(c) {
+    if (!c || c.locked || !hasUserMsg(c)) return;
+    var k = sumKey(c);
+    if (state.sumCache[k] || state.sumLoading[k]) return;
+    var ids = c.convos.map(function (cv) { return cv.id; }).filter(Boolean);
+    if (!ids.length) return;
+    state.sumLoading[k] = true;
+    fetch("/api/agent/" + encodeURIComponent(agentId) + "/summary", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ key: key, ids: ids })
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (j) { return { ok: res.ok, status: res.status, j: j }; });
+    }).then(function (r) {
+      state.sumCache[k] = (r.ok && r.j.summary) ? { data: r.j.summary } : { error: (r.j && r.j.error) || "unavailable", status: r.status };
+    }).catch(function () {
+      state.sumCache[k] = { error: "Network problem", status: 0 };
+    }).then(function () {
+      delete state.sumLoading[k];
+      var sel = contactByKey(state.selected), ib = contactByKey(state.inboxSel);
+      if (state.page === "leads" && sel && sumKey(sel) === k) renderDetail();
+      if (state.page === "inbox" && ib && sumKey(ib) === k) renderThread();
+    });
+  }
+  function nextStepAI(l) {
+    var e = state.sumCache[sumKey(l)];
+    return (e && e.data && e.data.nextStep) ? e.data.nextStep : nextStep(l);
+  }
+  function aiChips(d) {
+    return '<span class="ai-chip ' + esc(d.intent) + '">' + cap(d.intent) + ' buying intent</span><span class="ai-chip ' + esc(d.sentiment) + '">' + cap(d.sentiment) + ' mood</span>';
+  }
+  function plainSummary(sm, note) {
+    return '<div class="summary"><h4>' + ICON.sparkle + 'Conversation summary</h4><p>' + esc(sm.text) + '</p>' +
+      (sm.tags.length ? '<div class="tags">' + sm.tags.map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join("") + '</div>' : "") + (note || "") + '</div>';
+  }
+  function aiBlock(c, sm) {
+    if (!hasUserMsg(c)) return plainSummary(sm);
+    var k = sumKey(c), e = state.sumCache[k];
+    var head = '<h4>' + ICON.sparkle + 'AI summary<span class="ai-tag">GEMINI</span></h4>';
+    if (e && e.data) {
+      var d = e.data;
+      return '<div class="summary ai">' + head + '<p>' + esc(d.overview) + '</p><div class="ai-chips">' + aiChips(d) + '</div>' +
+        (d.interests && d.interests.length ? '<div class="ai-lbl">Interested in</div><div class="tags" style="margin-top:0">' + d.interests.map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join("") + '</div>' : "") +
+        (d.questions && d.questions.length ? '<div class="ai-lbl">Key questions</div><ul class="ai-q">' + d.questions.map(function (q) { return "<li>" + esc(q) + "</li>"; }).join("") + '</ul>' : "") +
+        '</div>';
+    }
+    if (e && e.error) {
+      var off = e.status === 503;
+      return plainSummary(sm, '<div class="ai-note">' + (off ? "AI summary isn\u2019t set up on the server yet." : "AI summary is unavailable right now.") +
+        (off ? "" : ' <button type="button" data-retry="1">Try again</button>') + '</div>');
+    }
+    return '<div class="summary ai ai-load">' + head + '<div class="sk skeleton"></div><div class="sk skeleton"></div><div class="sk skeleton"></div><div class="ai-note">Reading the conversation\u2026</div></div>';
+  }
+  function aiStrip(c) {
+    if (!hasUserMsg(c)) return "";
+    var e = state.sumCache[sumKey(c)];
+    if (e && e.data) return '<div class="ib-sum"><b class="l">AI summary</b>' + esc(e.data.overview) + '<div class="ai-chips" style="margin-top:8px">' + aiChips(e.data) + '</div></div>';
+    if (e && e.error) return "";
+    return '<div class="ib-sum"><b class="l">AI summary</b><span style="color:var(--ink-3)">Reading the conversation\u2026</span></div>';
+  }
+
+  /* ---------- pages ---------- */
+  var PAGES = {
+    overview: ["Overview", "How your AI agent is performing across your whole site."],
+    leads: ["Leads", "Every customer who has talked to your agent."],
+    inbox: ["Inbox", "Read every conversation in full."],
+    billing: ["Plan & Billing", "Your package, remaining leads and payments."]
+  };
+  function closeSide() { $("side").classList.remove("open"); $("scrim").classList.remove("open"); }
+  function setPage(p, noHash) {
+    if (!PAGES[p]) p = "overview";
+    state.page = state.view = p;
+    document.querySelectorAll(".nav-i").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-page") === p); });
+    ["overview", "leads", "inbox", "billing"].forEach(function (n) { $("page-" + n).hidden = n !== p; });
+    $("pageTitle").textContent = PAGES[p][0];
+    $("pageSub").textContent = PAGES[p][1];
+    $("searchBox").hidden = !(p === "leads" || p === "inbox");
+    $("q").placeholder = p === "inbox" ? "Search chats\u2026" : "Search leads\u2026";
+    closeSide();
+    if (!noHash) { try { history.replaceState(null, "", location.pathname + location.search + "#" + p); } catch (e) {} }
+    if (state.loaded) renderPage(p);
+  }
+  function setView(v) { setPage(v); }
+  function renderPage(p) {
+    if (p === "overview") renderOverview();
+    else if (p === "leads") { renderTabs(); renderRows(); renderDetail(); }
+    else if (p === "inbox") renderInbox();
+    else renderBillPage();
+  }
+  function renderAll() {
+    renderSide(); renderBilling(); renderKpis(); renderPage(state.page);
+  }
+
+  /* ---------- sidebar usage + alert ---------- */
+  function usageMsg(b) {
+    if (b.alert === "exhausted") return "Your agent is OFF. Buy a plan to switch it back on.";
+    if (b.alert === "critical" || b.alert === "low") return plural(b.remaining, "lead") + " left. Agent switches off at zero.";
+    return plural(b.remaining, "lead") + " remaining.";
+  }
+  function renderSide() {
+    var b = state.billing, el = $("sideUsage");
+    $("sideName").textContent = state.siteName || "Voice Agent";
+    var open = state.contacts.filter(function (c) { return !c.locked; }).length;
+    $("navLeads").textContent = open || "";
+    var dot = $("navBill");
+    dot.hidden = !b || b.alert === "ok";
+    if (b) dot.className = "nav-dot" + (b.alert === "low" ? " low" : "");
     if (!b) { el.innerHTML = ""; return; }
     var pct = b.quota > 0 ? Math.min(100, Math.round(b.total / b.quota * 100)) : 100;
+    el.innerHTML = '<div class="su ' + esc(b.alert) + '"><div class="su-t"><span>Leads used</span><b>' + b.used.toLocaleString() + ' / ' + b.quota.toLocaleString() + '</b></div>' +
+      '<div class="b-bar"><i style="width:' + pct + '%"></i></div><p>' + esc(usageMsg(b)) + '</p>' +
+      (b.alert === "ok"
+        ? '<button class="btn sm" data-page="billing" type="button">View plan</button>'
+        : '<button class="btn primary sm" data-buy="1" type="button">' + ICON.bolt + 'Buy more leads</button>') + '</div>';
+  }
+  function renderBilling() {
+    var b = state.billing, el = $("billing");
+    if (!b || b.alert === "ok") { el.innerHTML = ""; return; }
     var msg;
     if (b.alert === "exhausted") {
       msg = "Your agent is switched OFF \u2014 all your leads are used. Buy a plan and it turns back on right away." +
         (b.locked > 0 ? " " + plural(b.locked, "locked lead") + " will unlock too." : "");
     } else if (b.alert === "critical") {
       msg = "Almost out \u2014 only " + plural(b.remaining, "lead") + " left. Your agent switches off when they run out.";
-    } else if (b.alert === "low") {
-      msg = "Running low \u2014 " + plural(b.remaining, "lead") + " left. Your agent switches off when they run out.";
     } else {
-      msg = plural(b.remaining, "lead") + " remaining.";
+      msg = "Running low \u2014 " + plural(b.remaining, "lead") + " left. Your agent switches off when they run out.";
     }
-    var pend = state.payments.filter(function (p) { return p.status === "pending"; });
-    var pendHtml = pend.length
-      ? '<span class="pend">' + ICON.clock + ' Payment of ' + money(pend[0].amount) + ' (' + esc(pend[0].planName) + ') is waiting for verification</span>'
-      : "";
+    el.innerHTML = '<div class="alertbar ' + esc(b.alert) + '"><span class="ab-t">' + esc(msg) + '</span><button class="btn primary sm" data-buy="1" type="button">' + ICON.bolt + 'Buy more leads</button></div>';
+  }
+
+  /* ---------- overview ---------- */
+  function dayKeyLocal(t) { return t.getFullYear() + "-" + (t.getMonth() + 1) + "-" + t.getDate(); }
+  function leadsChart() {
+    var now = new Date(), days = [], map = {};
+    for (var i = 29; i >= 0; i--) {
+      var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+      var o = { d: d, v: 0 }; days.push(o); map[dayKeyLocal(d)] = o;
+    }
+    state.leads.forEach(function (l) { var t = new Date(l.timestamp); if (!isNaN(t) && map[dayKeyLocal(t)]) map[dayKeyLocal(t)].v++; });
+    var W = 640, H = 150, pad = 6, bw = (W - pad * 2) / 30, max = Math.max.apply(null, days.map(function (x) { return x.v; }).concat([1]));
+    var fmt = function (d) { return d.toLocaleDateString("en-GB", { day: "numeric", month: "short" }); };
+    var bars = days.map(function (x, i) {
+      var h = x.v ? Math.max(4, x.v / max * (H - 36)) : 2;
+      return '<rect x="' + (pad + i * bw + 2).toFixed(1) + '" y="' + (H - 20 - h).toFixed(1) + '" width="' + (bw - 4).toFixed(1) + '" height="' + h.toFixed(1) + '" rx="3" fill="' + (x.v ? "url(#lg)" : "#e3ece8") + '"><title>' + esc(fmt(x.d)) + ': ' + plural(x.v, "lead") + '</title></rect>';
+    }).join("");
+    var total = days.reduce(function (n, x) { return n + x.v; }, 0);
+    return { total: total, best: max === 1 && total === 0 ? 0 : max, svg: '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '"><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14d79b"/><stop offset="1" stop-color="#05a373"/></linearGradient></defs>' + bars +
+      '<text x="' + pad + '" y="' + (H - 4) + '" font-size="11" fill="#8b9aa6" font-weight="600">' + esc(fmt(days[0].d)) + '</text>' +
+      '<text x="' + (W / 2) + '" y="' + (H - 4) + '" font-size="11" fill="#8b9aa6" font-weight="600" text-anchor="middle">' + esc(fmt(days[14].d)) + '</text>' +
+      '<text x="' + (W - pad) + '" y="' + (H - 4) + '" font-size="11" fill="#8b9aa6" font-weight="600" text-anchor="end">' + esc(fmt(days[29].d)) + '</text></svg>' };
+  }
+  function renderOverview() {
+    var el = $("ovBody");
+    var open = state.contacts.filter(function (c) { return !c.locked; });
+    var newN = open.filter(function (c) { return status(c) === "new"; }).length;
+    var engN = open.filter(function (c) { return status(c) === "engaged"; }).length;
+    var voice = state.leads.filter(function (l) { return !l.locked && !isSocial(l); }).length;
+    var social = state.leads.filter(function (l) { return !l.locked && isSocial(l); }).length;
+    var chart = leadsChart();
+    var b = state.billing;
+    var mix = function (label, n, tot, cls, dotc) {
+      return '<div class="mix"><div class="t"><span>' + label + '</span><small>' + n + ' \u00B7 ' + (tot ? Math.round(n / tot * 100) : 0) + '%</small></div><div class="pb"><i class="' + cls + '" style="width:' + (tot ? n / tot * 100 : 0) + '%"></i></div></div>';
+    };
+    var recent = open.slice(0, 6).map(function (c) {
+      var tr = c.transcript || [], last = tr[tr.length - 1], st = status(c);
+      return '<div class="rc" data-goto="' + esc(c._key) + '"><div class="avatar" style="background:' + grad(c) + '">' + esc(initials(c)) + '</div>' +
+        '<div class="m"><b>' + esc(displayName(c)) + (st === "engaged" ? '<span class="xn">\u00D7' + c.convos.length + '</span>' : "") + '</b><span>' + (last ? esc(String(last.text || "").slice(0, 70)) : "No messages") + '</span></div>' +
+        '<span class="pill ' + st + '">' + STATUS_LABEL[st] + '</span><span class="w">' + rel(lastActive(c)) + '</span></div>';
+    }).join("");
+    var pct = b && b.quota > 0 ? Math.min(100, Math.round(b.total / b.quota * 100)) : 0;
+    var cp = currentPlan();
     el.innerHTML =
-      '<div class="billing ' + esc(b.alert) + '">' +
-        '<div class="b-main">' +
-          '<div class="b-top"><b>Lead usage' + (b.alert === "exhausted" ? ' <span class="offtag">Agent OFF</span>' : "") + '</b><span>' + b.used.toLocaleString() + ' <small>/ ' + b.quota.toLocaleString() + ' leads</small></span></div>' +
-          '<div class="b-bar"><i style="width:' + pct + '%"></i></div>' +
-          '<div class="b-msg">' + esc(msg) + pendHtml + '</div>' +
-        '</div>' +
-        '<div class="b-cta"><button class="btn ' + (b.alert === "ok" ? "" : "primary ") + 'sm" data-buy="1">' + ICON.bolt + 'Buy more leads</button></div>' +
+      '<div class="ov-grid">' +
+        '<div class="card"><div class="card-h">Leads \u00B7 last 30 days</div><div class="card-b"><div class="cs"><div><b>' + chart.total + '</b><span>new leads</span></div><div><b>' + open.length + '</b><span>customers</span></div><div><b>' + chart.best + '</b><span>best day</span></div></div>' + chart.svg + '</div></div>' +
+        '<div class="card"><div class="card-h">Where they come from</div><div class="card-b">' +
+          mix("Voice calls", voice, voice + social, "") + mix("Messenger / Instagram", social, voice + social, "v") +
+          '<div class="sec-t">Customer type</div>' +
+          mix("New (talked once)", newN, newN + engN, "") + mix("Engaged (came back)", engN, newN + engN, "am") + '</div></div>' +
+      '</div>' +
+      '<div class="ov-grid" style="grid-template-columns:1.6fr 1fr">' +
+        '<div class="card"><div class="card-h">Recent customers<span class="sp"></span><button class="lnk" data-page="leads" type="button">View all \u2192</button></div>' +
+          (recent || '<div class="empty-s">No customers yet. They will appear here as soon as someone talks to your agent.</div>') + '</div>' +
+        '<div class="card"><div class="card-h">Your package<span class="sp"></span><button class="lnk" data-page="billing" type="button">Manage \u2192</button></div><div class="card-b">' +
+          (b ? '<div class="pk-line"><b>' + esc(cp ? cp.planName : "Free trial") + '</b><span class="onoff ' + (b.alert === "exhausted" ? "off" : b.alert === "ok" ? "on" : "low") + '">' + (b.alert === "exhausted" ? "Agent OFF" : "Agent active") + '</span></div>' +
+          '<div class="pk-sub">' + b.used.toLocaleString() + ' of ' + b.quota.toLocaleString() + ' leads used</div>' +
+          '<div class="b-bar" style="height:9px"><i style="width:' + pct + '%"></i></div>' +
+          '<div class="pk-sub" style="margin:10px 0 16px">' + esc(usageMsg(b)) + '</div>' +
+          '<button class="btn primary sm" style="width:100%" data-buy="1" type="button">' + ICON.bolt + 'Buy more leads</button>' : '') +
+        '</div></div>' +
       '</div>';
+  }
+
+  /* ---------- billing page ---------- */
+  function approvedPayments() {
+    return state.payments.filter(function (p) { return p.status === "approved"; })
+      .sort(function (a, b) { return new Date(b.reviewedAt || b.createdAt) - new Date(a.reviewedAt || a.createdAt); });
+  }
+  function currentPlan() { return approvedPayments()[0] || null; }
+  function renderBillPage() {
+    var b = state.billing, cfg = state.config, el = $("billPage");
+    if (!b || !cfg) { el.innerHTML = '<div class="state">Loading\u2026</div>'; return; }
+    var ap = approvedPayments(), cur = ap[0] || null;
+    var purchased = ap.reduce(function (n, p) { return n + p.leads; }, 0);
+    var bonus = Math.max(0, b.quota - purchased);
+    var pct = b.quota > 0 ? Math.min(100, Math.round(b.total / b.quota * 100)) : 100;
+    var off = b.alert === "exhausted";
+    var pend = state.payments.filter(function (p) { return p.status === "pending"; });
+
+    var rows = "";
+    if (bonus > 0) rows += '<div class="bd-row"><div>Free trial &amp; bonus<small>Included with your account</small></div><b>+' + bonus.toLocaleString() + '</b></div>';
+    ap.slice().reverse().forEach(function (p) {
+      rows += '<div class="bd-row"><div>' + esc(p.planName) + ' package<small>' + esc(fdate(p.reviewedAt || p.createdAt)) + ' \u00B7 ' + money(p.amount) + '</small></div><b>+' + p.leads.toLocaleString() + '</b></div>';
+    });
+    if (!rows) rows = '<div class="bd-row"><div>Free trial<small>No package purchased yet</small></div><b>' + b.quota.toLocaleString() + '</b></div>';
+
+    var plans = cfg.plans.map(function (pl) {
+      var isCur = cur && cur.planName === pl.name;
+      return '<div class="pk' + (isCur ? " cur-pk" : "") + '">' + (isCur ? '<span class="tagx">Current</span>' : "") +
+        '<div class="n">' + esc(pl.name) + '</div><div class="p">' + money(pl.price) + '</div><div class="l">' + pl.leads.toLocaleString() + ' leads</div>' +
+        '<div class="per">' + money(pl.price / pl.leads) + ' per lead</div>' +
+        '<ul><li>Name, phone &amp; email capture</li><li>Full chat transcripts</li><li>AI summary of every customer</li><li>Switches on after payment is verified</li></ul>' +
+        '<button class="btn primary" data-buy="' + esc(pl.id) + '" type="button">' + ICON.bolt + 'Buy ' + esc(pl.name) + '</button></div>';
+    }).join("");
+
+    var hist = state.payments.length
+      ? '<div class="scroll" style="overflow-x:auto"><table class="tbl"><thead><tr><th>Date</th><th>Package</th><th>Amount</th><th>Method</th><th>TrxID</th><th>Status</th></tr></thead><tbody>' +
+        state.payments.map(function (p) {
+          return '<tr><td>' + esc(fdate(p.createdAt)) + '</td><td>' + esc(p.planName) + '<small>' + p.leads.toLocaleString() + ' leads</small></td><td><b>' + money(p.amount) + '</b></td>' +
+            '<td>' + esc(METHOD_NAME[p.method] || p.method) + '</td><td class="mono">' + esc(p.trxId) + '</td>' +
+            '<td><span class="pill ' + esc(p.status) + '">' + esc(cap(p.status)) + '</span></td></tr>';
+        }).join("") + '</tbody></table></div>'
+      : '<div class="empty-s">No payments yet. Your purchases will be listed here.</div>';
+
+    el.innerHTML =
+      '<div class="bp-top">' +
+        '<div class="card cur ' + esc(b.alert) + '"><div class="cur-h"><span class="lbl">Current package</span><span class="onoff ' + (off ? "off" : b.alert === "ok" ? "on" : "low") + '">' + (off ? "Agent OFF" : "Agent active") + '</span></div>' +
+          '<h2>' + esc(cur ? cur.planName : "Free trial") + '</h2>' +
+          '<div class="since">' + (cur ? "Last purchased on " + esc(fdate(cur.reviewedAt || cur.createdAt)) : "You haven\u2019t bought a package yet") + '</div>' +
+          '<div class="b-bar"><i style="width:' + pct + '%"></i></div>' +
+          '<div class="stat3"><div><small>Leads included</small><b>' + b.quota.toLocaleString() + '</b></div><div><small>Leads used</small><b>' + b.used.toLocaleString() + '</b></div><div class="rem ' + (off ? "off" : "") + '"><small>Remaining</small><b>' + b.remaining.toLocaleString() + '</b></div></div>' +
+          '<div style="font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:16px">' + esc(usageMsg(b)) + (b.locked ? " " + plural(b.locked, "locked lead") + " will unlock after you buy a package." : "") + '</div>' +
+          '<button class="btn primary" data-buy="1" type="button">' + ICON.bolt + 'Buy more leads</button></div>' +
+        '<div class="card"><div class="card-h">Where your leads come from</div><div class="card-b">' + rows +
+          '<div class="bd-tot"><span>Total leads included</span><span>' + b.quota.toLocaleString() + '</span></div></div></div>' +
+      '</div>' +
+      (pend.length ? '<div class="alertbar" style="background:var(--sky-bg);border-color:#bfe3f3;color:var(--sky)"><span class="ab-t">Your payment of ' + money(pend[0].amount) + ' (' + esc(pend[0].planName) + ') is waiting for verification. Your leads switch on as soon as it is approved.</span></div>' : "") +
+      '<div class="card"><div class="card-h">Buy more leads</div><div class="pk-grid">' + plans + '</div><div class="note-s">New leads are added on top of what you have left. Deleted leads still count toward your usage.</div></div>' +
+      '<div class="card"><div class="card-h">Payment history</div>' + hist + '</div>';
+  }
+
+  /* ---------- delete ---------- */
+  function askDelete(k) {
+    var c = contactByKey(k); if (!c || c.locked) return;
+    var n = c.convos.length;
+    state.dlg = { key: k, busy: false };
+    var d = $("dlg"); d.classList.add("open");
+    d.innerHTML = '<div class="modal sm"><div class="dlg-ico">' + ICON.trash.replace('width="16" height="16"', 'width="24" height="24"') + '</div>' +
+      '<h3 class="dlg-t">Delete ' + esc(displayName(c)) + '?</h3>' +
+      '<p class="dlg-p">This permanently removes their name, contact details and ' + plural(n, "conversation") + '. The lead will still count toward your package usage.</p>' +
+      '<div class="m-foot"><button class="btn sm" data-dclose="1" type="button">Cancel</button><button class="btn dgr sm" data-dconfirm="1" type="button">Delete</button></div></div>';
+  }
+  function closeDlg() { state.dlg = null; var d = $("dlg"); d.classList.remove("open"); d.innerHTML = ""; }
+  function fixSelection() {
+    var firstOpen = state.contacts.filter(function (c) { return !c.locked; })[0] || state.contacts[0];
+    if (!contactByKey(state.selected)) state.selected = firstOpen ? firstOpen._key : null;
+  }
+  function doDelete() {
+    var dl = state.dlg; if (!dl || dl.busy) return;
+    var c = contactByKey(dl.key); if (!c) return closeDlg();
+    var ids = c.convos.map(function (cv) { return cv.id; }).filter(Boolean);
+    if (!ids.length) { closeDlg(); toast("Could not delete this lead"); return; }
+    dl.busy = true;
+    var btn = document.querySelector("[data-dconfirm]"); if (btn) { btn.disabled = true; btn.textContent = "Deleting\u2026"; }
+    fetch("/api/agent/" + encodeURIComponent(agentId) + "/leads/delete", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key: key, ids: ids })
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (j) { if (!res.ok) throw new Error(j.error || "Could not delete"); return j; });
+    }).then(function () {
+      var gone = {}; ids.forEach(function (id) { gone[id] = 1; });
+      state.leads = state.leads.filter(function (l) { return !gone[l.id]; });
+      state.contacts = buildContacts(state.leads);
+      fixSelection(); state.sig = "";
+      closeDlg(); renderAll(); toast("Deleted");
+    }).catch(function (e) { closeDlg(); toast(e.message || "Could not delete"); });
   }
 
   /* ---------- purchase modal ---------- */
@@ -839,7 +1500,7 @@
     if (nt) nt.value = keep.trx; if (ns) ns.value = keep.snd;
   }
 
-  function openModal() { state.modal = { open: true, plan: null, method: null, done: false, busy: false, err: "" }; renderModal(); }
+  function openModal(pid) { var okp = pid && state.config && state.config.plans.some(function (p) { return p.id === pid; }); state.modal = { open: true, plan: okp ? pid : null, method: null, done: false, busy: false, err: "" }; renderModal(); }
   function closeModal() { state.modal.open = false; renderModal(); }
 
   function submitPayment() {
@@ -874,6 +1535,7 @@
     renderTabs(); renderRows();
   });
   function pick(e) {
+    if (e.target.closest("[data-del]")) return;
     var r = e.target.closest(".row"); if (!r) return;
     state.selected = r.getAttribute("data-id");
     renderRows(); renderDetail();
@@ -884,7 +1546,27 @@
   });
   document.addEventListener("click", function (e) {
     var t = e.target;
-    if (t.closest("[data-buy]")) { openModal(); return; }
+    var pg = t.closest("[data-page]");
+    if (pg) { setPage(pg.getAttribute("data-page")); return; }
+    var gt = t.closest("[data-goto]");
+    if (gt) { state.selected = gt.getAttribute("data-goto"); setPage("leads"); return; }
+    var dl = t.closest("[data-del]");
+    if (dl) { askDelete(dl.getAttribute("data-del")); return; }
+    if (t.id === "dlg" || t.closest("[data-dclose]")) { closeDlg(); return; }
+    if (t.closest("[data-dconfirm]")) { doDelete(); return; }
+    if (t.closest("[data-retry]")) {
+      var rc = state.page === "inbox" ? contactByKey(state.inboxSel) : contactByKey(state.selected);
+      if (rc) { delete state.sumCache[sumKey(rc)]; if (state.page === "inbox") renderThread(); else renderDetail(); }
+      return;
+    }
+    if (t.closest("#burger")) { $("side").classList.add("open"); $("scrim").classList.add("open"); return; }
+    if (t.id === "scrim") { closeSide(); return; }
+    var ob = t.closest("[data-inbox]");
+    if (ob) { state.inboxSel = ob.getAttribute("data-inbox"); setPage("inbox"); return; }
+    var ib = t.closest("[data-ib]");
+    if (ib) { state.inboxSel = ib.getAttribute("data-ib"); renderInbox(); return; }
+    var bb = t.closest("[data-buy]");
+    if (bb) { openModal(bb.getAttribute("data-buy")); return; }
     if (t.id === "modal") { closeModal(); return; }           // click on dim background
     if (t.closest("[data-close]")) { closeModal(); return; }
     var pl = t.closest("[data-plan]");
@@ -900,10 +1582,10 @@
     if (t.closest("[data-submit]")) { submitPayment(); }
   });
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && state.modal.open) closeModal();
+    if (e.key === "Escape") { if (state.dlg) closeDlg(); else if (state.modal.open) closeModal(); else closeSide(); }
   });
   $("q").addEventListener("input", function (e) {
-    state.q = e.target.value; renderRows();
+    state.q = e.target.value; renderRows(); if (state.view === "inbox") renderInbox();
   });
 
   /* ---------- data ---------- */
@@ -914,9 +1596,13 @@
   function fatal(msg) {
     $("kpis").innerHTML = "";
     $("billing").innerHTML = "";
+    $("sideUsage").innerHTML = "";
+    $("ovBody").innerHTML = '<div class="state error">' + esc(msg) + '</div>';
+    $("billPage").innerHTML = "";
     $("tabs").innerHTML = "";
     $("rows").innerHTML = '<div class="state error">' + esc(msg) + '</div>';
     $("detail").innerHTML = "";
+    $("ibList").innerHTML = '<div class="state error" style="padding:40px 20px">' + esc(msg) + '</div>';
     setLive(false);
   }
   function load(first) {
@@ -932,8 +1618,7 @@
         setLive(true);
         if (data.siteName) {
           state.siteName = data.siteName;
-          $("pageTitle").innerHTML = esc(data.siteName) + ' <span>· Leads</span>';
-          document.title = data.siteName + " · Leads";
+          document.title = data.siteName + " \u00B7 Dashboard";
         }
         state.billing = data.billing || null;
         state.payments = data.payments || [];
@@ -942,22 +1627,17 @@
           l._key = (l.sessionId || "") + "|" + l.timestamp + "|" + i;
           return l;
         });
-        // keep selection stable across refreshes; match by sessionId+timestamp
-        var still = state.leads.filter(function (l) { return l._key === state.selected; })[0];
-        if (!still) {
-          // try matching ignoring the index (list shifts when a new lead arrives)
-          var old = state.selected ? state.selected.split("|").slice(0, 2).join("|") : null;
-          var m = old && state.leads.filter(function (l) { return l._key.split("|").slice(0, 2).join("|") === old; })[0];
-          var firstOpen = state.leads.filter(function (l) { return !l.locked; })[0] || state.leads[0];
-          state.selected = m ? m._key : (firstOpen && firstOpen._key) || null;
-        }
+        state.contacts = buildContacts(state.leads);
+        // এক customer এর সব কথা একসাথে: selection এখন customer key দিয়ে ঠিক থাকে
+        fixSelection();
         var sig = state.leads.length + "|" + (state.leads[0] ? state.leads[0].timestamp : "") + "|" +
           (state.billing ? state.billing.quota + ":" + state.billing.locked : "") + "|" +
           state.payments.map(function (p) { return p.id + p.status; }).join(",") + "|" +
           state.leads.reduce(function (n, l) { return n + (l.transcript || []).length; }, 0);
         if (sig !== state.sig) {
           state.sig = sig;
-          renderBilling(); renderKpis(); renderTabs(); renderRows(); renderDetail();
+          state.loaded = true;
+          renderAll();
           if (state.modal.open && !state.modal.busy) renderModal();
         }
       })
@@ -966,6 +1646,9 @@
       });
   }
 
+  var p0 = location.hash.slice(1);
+  setPage(PAGES[p0] ? p0 : "overview", true);
+  window.addEventListener("hashchange", function () { var h = location.hash.slice(1); if (PAGES[h] && h !== state.page) setPage(h, true); });
   load(true);
   setInterval(function () { if (!document.hidden) load(false); }, 15000);
 })();

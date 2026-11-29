@@ -12,248 +12,524 @@
   :root {
     --bg:#f3f8f6; --surface:#fff; --ink:#0d1b2a; --ink-2:#5b6b78; --ink-3:#8b9aa6; --line:#e4eeea;
     --mint:#10c98f; --mint-d:#05a373; --mint-dd:#047857; --mint-bg:#e6f8f0; --mint-line:#bfeedd;
+    --amber:#a15c07; --amber-bg:#fdf0dc; --rose:#e5484d; --rose-d:#b42318; --rose-bg:#fdecea; --sky:#0b6a8d; --sky-bg:#dff3fb;
     --shadow:0 1px 2px rgba(13,27,42,.04), 0 8px 24px -12px rgba(13,27,42,.10);
   }
-  * { box-sizing: border-box; }
+  * { box-sizing:border-box; }
   body { margin:0; min-height:100vh; font-family:"Plus Jakarta Sans","Noto Sans Bengali",-apple-system,"Segoe UI",sans-serif; color:var(--ink);
-    background: radial-gradient(900px 500px at 0% -10%, rgba(16,201,143,.14), transparent 60%), var(--bg); background-attachment: fixed; -webkit-font-smoothing: antialiased; }
-  .wrap { max-width:1180px; margin:0 auto; padding:22px 22px 60px; }
-  button, input { font-family: inherit; }
-  header { display:flex; align-items:center; justify-content:space-between; gap:14px; margin-bottom:20px; flex-wrap:wrap; }
+    background: radial-gradient(900px 500px at 0% -10%, rgba(16,201,143,.14), transparent 60%), radial-gradient(700px 500px at 100% 110%, rgba(16,201,143,.08), transparent 60%), var(--bg);
+    background-attachment:fixed; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:1240px; margin:0 auto; padding:22px 22px 70px; }
+  button, input, select, textarea { font-family:inherit; }
+  svg { display:block; }
+
+  /* header */
+  header { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:20px; }
   .brand { display:flex; align-items:center; gap:12px; }
-  .mark { width:38px; height:38px; border-radius:12px; background:linear-gradient(135deg,#12d9a0,#05a373); display:grid; place-items:center; color:#fff; box-shadow:0 6px 16px -6px rgba(5,163,115,.6); }
-  h1 { margin:0; font-size:17px; font-weight:800; letter-spacing:-.01em; }
-  h1 span { color:var(--mint-d); }
+  .mark { width:38px; height:38px; border-radius:12px; background:linear-gradient(135deg,#12d9a0,#05a373); display:grid; place-items:center; color:#fff; box-shadow:0 6px 16px -6px rgba(5,163,115,.6); flex:none; }
+  h1 { margin:0; font-size:17px; font-weight:800; letter-spacing:-.01em; } h1 span { color:var(--mint-d); }
   .sub { font-size:12px; color:var(--ink-3); font-weight:500; }
+  .tabs { display:flex; gap:4px; background:#fff; border:1px solid var(--line); border-radius:999px; padding:4px; box-shadow:var(--shadow); }
+  .tab { border:0; background:transparent; cursor:pointer; padding:9px 18px; border-radius:999px; font-size:13.5px; font-weight:700; color:var(--ink-2); display:flex; align-items:center; gap:8px; transition:background .15s,color .15s; }
+  .tab:hover { background:#f1f7f4; }
+  .tab.on { background:var(--mint-bg); color:var(--mint-dd); }
+  .badge { font-size:11px; font-weight:800; padding:1px 7px; border-radius:999px; background:var(--rose); color:#fff; }
   .right { display:flex; align-items:center; gap:12px; }
   .live { display:flex; align-items:center; gap:7px; font-size:13px; font-weight:700; color:var(--mint-dd); }
-  .live i { width:8px; height:8px; border-radius:50%; background:var(--mint); }
-  .live.off { color:#b42318; } .live.off i { background:#e5484d; }
-  .btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:9px 16px; border-radius:11px; font-size:13px; font-weight:700; border:1px solid var(--line); background:#fff; color:var(--ink); cursor:pointer; transition:transform .15s, box-shadow .15s; }
+  .live i { width:8px; height:8px; border-radius:50%; background:var(--mint); animation:pulse 2s infinite; }
+  .live.off { color:var(--rose-d); } .live.off i { background:var(--rose); animation:none; }
+  @keyframes pulse { 0%{box-shadow:0 0 0 0 rgba(16,201,143,.5)} 70%{box-shadow:0 0 0 9px rgba(16,201,143,0)} 100%{box-shadow:0 0 0 0 rgba(16,201,143,0)} }
+
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:7px; padding:9px 16px; border-radius:11px; font-size:13px; font-weight:700; border:1px solid var(--line); background:#fff; color:var(--ink); cursor:pointer; text-decoration:none; transition:transform .15s, box-shadow .15s; white-space:nowrap; }
   .btn:hover { transform:translateY(-1px); box-shadow:0 8px 18px -10px rgba(5,163,115,.5); }
   .btn.primary { background:linear-gradient(135deg,#14d79b,#05a373); color:#fff; border-color:transparent; }
-  .btn.danger { color:#b42318; border-color:#f3c3c3; background:#fff6f6; }
+  .btn.danger { color:var(--rose-d); border-color:#f3c3c3; background:#fff6f6; }
+  .btn.wa { color:#0a7a4b; border-color:var(--mint-line); background:#f1fbf6; }
+  .btn.sm { padding:7px 13px; font-size:12.5px; border-radius:10px; }
   .btn[disabled] { opacity:.55; cursor:wait; transform:none; }
 
-  .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:18px; }
-  .stat { background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:16px 18px; box-shadow:var(--shadow); }
-  .stat b { display:block; font-size:28px; font-weight:800; letter-spacing:-.03em; }
-  .stat span { font-size:12.5px; color:var(--ink-3); font-weight:600; }
-  .stat.hot b { color:#b42318; }
-
-  .card { background:var(--surface); border:1px solid var(--line); border-radius:20px; box-shadow:var(--shadow); margin-bottom:18px; overflow:hidden; }
-  .card h2 { margin:0; padding:16px 20px; font-size:14px; font-weight:800; display:flex; align-items:center; gap:10px; border-bottom:1px solid var(--line); }
+  /* cards & kpis */
+  .grid4 { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:16px; }
+  .kpi { background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:18px 20px; box-shadow:var(--shadow); position:relative; overflow:hidden; }
+  .kpi .l { font-size:12.5px; font-weight:700; color:var(--ink-3); display:flex; align-items:center; gap:8px; }
+  .kpi .l i { width:26px; height:26px; border-radius:9px; background:var(--mint-bg); color:var(--mint-d); display:grid; place-items:center; font-style:normal; }
+  .kpi .v { font-size:30px; font-weight:800; letter-spacing:-.03em; margin:12px 0 4px; line-height:1; }
+  .kpi .s { font-size:12.5px; color:var(--ink-2); font-weight:600; }
+  .kpi.hot { border-color:#f3c3c3; background:linear-gradient(180deg,#fff6f6,#fff); } .kpi.hot .v { color:var(--rose-d); } .kpi.hot .l i { background:var(--rose-bg); color:var(--rose-d); }
+  .kpi.gold { border-color:#f4dfa8; background:linear-gradient(180deg,#fffbf0,#fff); } .kpi.gold .l i { background:var(--amber-bg); color:var(--amber); }
+  .up { color:var(--mint-dd); font-weight:800; } .down { color:var(--rose-d); font-weight:800; }
+  .card { background:var(--surface); border:1px solid var(--line); border-radius:20px; box-shadow:var(--shadow); margin-bottom:16px; overflow:hidden; }
+  .card > h2 { margin:0; padding:15px 20px; font-size:14px; font-weight:800; display:flex; align-items:center; gap:10px; border-bottom:1px solid var(--line); }
+  .card > h2 .sp { flex:1; }
+  .card .pad { padding:18px 20px; }
   .count { font-size:11.5px; font-weight:800; padding:2px 9px; border-radius:999px; background:#eef2f4; color:var(--ink-2); }
-  .count.hot { background:#fdecea; color:#b42318; }
-  .scroll { overflow-x:auto; }
-  table { width:100%; border-collapse:collapse; min-width:720px; }
-  th { text-align:left; font-size:11px; font-weight:800; letter-spacing:.09em; text-transform:uppercase; color:var(--ink-3); padding:11px 20px; border-bottom:1px solid var(--line); white-space:nowrap; }
-  td { padding:13px 20px; font-size:13.5px; border-bottom:1px solid #eef4f1; vertical-align:middle; }
-  tr:last-child td { border-bottom:0; }
-  td small { display:block; color:var(--ink-3); font-weight:500; font-size:12px; margin-top:2px; }
-  .mono { font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace; font-weight:700; letter-spacing:.02em; }
+  .count.hot { background:var(--rose-bg); color:var(--rose-d); }
+  .two { display:grid; grid-template-columns:1.6fr 1fr; gap:16px; }
   .empty { padding:34px 20px; text-align:center; color:var(--ink-3); font-size:14px; }
 
-  .pill { display:inline-block; padding:4px 12px; border-radius:999px; font-size:12px; font-weight:800; white-space:nowrap; }
-  .pill.ok { background:#d9f5ea; color:var(--mint-dd); }
-  .pill.low { background:#fdf0dc; color:#a15c07; }
-  .pill.critical { background:#fde5da; color:#a33a12; }
-  .pill.exhausted { background:#fdecea; color:#b42318; }
-  .pill.pending { background:#dff3fb; color:#0b6a8d; }
-  .pill.approved { background:#d9f5ea; color:var(--mint-dd); }
-  .pill.rejected { background:#fdecea; color:#b42318; }
+  /* chart */
+  .chart { width:100%; height:auto; }
+  .chart-sum { display:flex; gap:26px; flex-wrap:wrap; margin-bottom:10px; }
+  .chart-sum b { display:block; font-size:20px; font-weight:800; letter-spacing:-.02em; }
+  .chart-sum span { font-size:12px; color:var(--ink-3); font-weight:600; }
+  .prow { margin-bottom:14px; } .prow:last-child { margin-bottom:0; }
+  .prow .t { display:flex; justify-content:space-between; font-size:13px; font-weight:700; margin-bottom:6px; }
+  .prow .t small { color:var(--ink-3); font-weight:600; }
+  .pbar { height:8px; border-radius:99px; background:#e9f0ed; overflow:hidden; } .pbar i { display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,#14d79b,#05a373); }
+  .mrow { display:grid; grid-template-columns:62px 1fr auto; gap:10px; align-items:center; font-size:12.5px; font-weight:700; padding:5px 0; }
+  .mrow .pbar { height:7px; } .mrow em { font-style:normal; color:var(--ink-2); }
+  .sec-t { font-size:11px; font-weight:800; letter-spacing:.09em; text-transform:uppercase; color:var(--ink-3); margin:0 0 10px; }
 
-  .bar { width:130px; height:6px; border-radius:99px; background:#e9f0ed; overflow:hidden; display:inline-block; vertical-align:middle; margin-right:8px; }
+  /* tables / lists */
+  .scroll { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; min-width:760px; }
+  th { text-align:left; font-size:11px; font-weight:800; letter-spacing:.09em; text-transform:uppercase; color:var(--ink-3); padding:11px 18px; border-bottom:1px solid var(--line); white-space:nowrap; background:#fbfdfc; }
+  td { padding:13px 18px; font-size:13.5px; border-bottom:1px solid #eef4f1; vertical-align:middle; }
+  tr:last-child td { border-bottom:0; }
+  tbody tr.click { cursor:pointer; transition:background .12s; } tbody tr.click:hover { background:#f7fbf9; }
+  td small { display:block; color:var(--ink-3); font-weight:500; font-size:12px; margin-top:2px; }
+  td .num { font-weight:800; }
+  .mono { font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace; font-weight:700; letter-spacing:.02em; font-size:12.5px; }
+  .site { display:flex; align-items:center; gap:12px; min-width:0; }
+  .av { width:38px; height:38px; border-radius:12px; flex:none; display:grid; place-items:center; color:#fff; font-weight:800; font-size:14px; }
+  .site b { display:block; font-weight:700; max-width:220px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .site a { font-size:12px; color:var(--ink-3); font-weight:500; text-decoration:none; } .site a:hover { color:var(--mint-d); text-decoration:underline; }
+  .pill { display:inline-flex; align-items:center; gap:6px; padding:4px 12px; border-radius:999px; font-size:12px; font-weight:800; white-space:nowrap; }
+  .pill::before { content:""; width:6px; height:6px; border-radius:50%; background:currentColor; opacity:.9; }
+  .pill.on { background:#d9f5ea; color:var(--mint-dd); } .pill.low { background:var(--amber-bg); color:var(--amber); } .pill.off { background:var(--rose-bg); color:var(--rose-d); }
+  .pill.pending { background:var(--sky-bg); color:var(--sky); } .pill.approved { background:#d9f5ea; color:var(--mint-dd); } .pill.rejected { background:var(--rose-bg); color:var(--rose-d); }
+  .pill.plain::before { display:none; }
+  .tag { display:inline-block; font-size:11px; font-weight:800; padding:2px 8px; border-radius:999px; background:#eef2f4; color:var(--ink-2); margin-left:6px; vertical-align:1px; }
+  .bar { width:120px; height:6px; border-radius:99px; background:#e9f0ed; overflow:hidden; display:inline-block; vertical-align:middle; margin-right:8px; }
   .bar i { display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,#14d79b,#05a373); }
-  .bar.low i { background:#e5a100; } .bar.critical i, .bar.exhausted i { background:#e5484d; }
-
+  .bar.low i { background:#e5a100; } .bar.off i { background:var(--rose); }
   .acts { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
-  .grant { display:flex; gap:6px; align-items:center; }
-  .grant input { width:78px; padding:8px 10px; border:1.5px solid var(--line); border-radius:10px; font-size:13px; font-weight:700; outline:0; }
-  .grant input:focus { border-color:var(--mint); }
 
-  /* login */
+  /* attention rows */
+  .att { display:flex; align-items:center; gap:14px; padding:13px 20px; border-bottom:1px solid #eef4f1; flex-wrap:wrap; }
+  .att:last-child { border-bottom:0; }
+  .att .main { flex:1 1 240px; min-width:0; } .att .main b { font-weight:700; } .att .main small { display:block; color:var(--ink-3); font-size:12.5px; font-weight:500; margin-top:2px; }
+  .att .amt { font-weight:800; font-size:15px; }
+  .grp { padding:12px 20px 4px; font-size:11px; font-weight:800; letter-spacing:.09em; text-transform:uppercase; color:var(--ink-3); background:#fbfdfc; border-bottom:1px solid #eef4f1; }
+
+  /* toolbar */
+  .toolbar { display:flex; gap:12px; align-items:center; flex-wrap:wrap; padding:14px 18px; border-bottom:1px solid var(--line); }
+  .search { display:flex; align-items:center; gap:8px; border:1.5px solid var(--line); border-radius:999px; padding:8px 14px; background:#fff; flex:1 1 220px; max-width:320px; }
+  .search:focus-within { border-color:var(--mint); box-shadow:0 0 0 4px rgba(16,201,143,.14); }
+  .search input { border:0; outline:0; width:100%; font-size:13px; font-weight:500; background:transparent; }
+  .chips { display:flex; gap:6px; flex-wrap:wrap; }
+  .chip { border:1.5px solid transparent; background:transparent; cursor:pointer; padding:7px 13px; border-radius:999px; font-size:12.5px; font-weight:700; color:var(--ink-2); display:flex; gap:7px; align-items:center; }
+  .chip:hover { background:#f1f7f4; } .chip.on { background:var(--mint-bg); border-color:var(--mint-line); color:var(--mint-dd); }
+  .chip .n { font-size:11px; background:#eef2f4; color:var(--ink-2); padding:0 7px; border-radius:99px; font-weight:800; } .chip.on .n { background:var(--mint-d); color:#fff; }
+  select { border:1.5px solid var(--line); border-radius:11px; padding:8px 12px; font-size:13px; font-weight:700; background:#fff; color:var(--ink); outline:0; }
+  .tsum { padding:10px 20px; font-size:12.5px; font-weight:600; color:var(--ink-2); background:#fbfdfc; border-bottom:1px solid var(--line); }
+
+  /* drawer */
+  .dim { position:fixed; inset:0; background:rgba(13,27,42,.4); backdrop-filter:blur(2px); z-index:40; display:none; }
+  .dim.open { display:block; }
+  .drawer { position:fixed; top:0; right:0; bottom:0; width:min(500px,100%); background:#fff; z-index:41; box-shadow:-24px 0 60px -20px rgba(13,27,42,.35); transform:translateX(102%); transition:transform .28s cubic-bezier(.2,.8,.2,1); overflow-y:auto; }
+  .drawer.open { transform:none; }
+  .d-in { padding:24px; }
+  .d-top { display:flex; align-items:flex-start; gap:14px; margin-bottom:16px; }
+  .d-top .av { width:50px; height:50px; font-size:18px; border-radius:15px; }
+  .d-top h3 { margin:0; font-size:18px; font-weight:800; letter-spacing:-.01em; } .d-top a { font-size:13px; color:var(--mint-d); font-weight:600; text-decoration:none; word-break:break-all; }
+  .x { margin-left:auto; border:0; background:#f1f4f5; width:34px; height:34px; border-radius:50%; cursor:pointer; font-size:18px; color:var(--ink-2); flex:none; }
+  .facts { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:16px 0; }
+  .fact { background:#f6faf8; border:1px solid var(--line); border-radius:14px; padding:12px 14px; }
+  .fact small { display:block; font-size:11.5px; color:var(--ink-3); font-weight:700; } .fact b { display:block; font-size:16px; font-weight:800; margin-top:3px; letter-spacing:-.01em; }
+  .dsec { margin-top:20px; } .dsec h4 { margin:0 0 10px; font-size:11px; font-weight:800; letter-spacing:.09em; text-transform:uppercase; color:var(--ink-3); }
+  .row2 { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .field { border:1.5px solid var(--line); border-radius:11px; padding:9px 12px; font-size:13px; font-weight:600; outline:0; background:#fff; color:var(--ink); }
+  .field:focus { border-color:var(--mint); box-shadow:0 0 0 4px rgba(16,201,143,.12); }
+  textarea.field { width:100%; min-height:64px; resize:vertical; }
+  .hrow { display:flex; justify-content:space-between; gap:12px; padding:9px 0; border-bottom:1px solid #f0f5f3; font-size:13px; } .hrow:last-child { border-bottom:0; }
+  .hrow small { display:block; color:var(--ink-3); font-size:12px; font-weight:500; }
+  .contact a { color:var(--ink); font-weight:600; text-decoration:none; } .contact div { padding:3px 0; font-size:13.5px; color:var(--ink-2); }
+
+  /* gate + toast */
   .gate { max-width:380px; margin:14vh auto 0; background:#fff; border:1px solid var(--line); border-radius:24px; padding:28px; box-shadow:var(--shadow); text-align:center; }
-  .gate h2 { margin:14px 0 4px; font-size:20px; font-weight:800; }
-  .gate p { margin:0 0 18px; color:var(--ink-2); font-size:13.5px; }
+  .gate h2 { margin:14px 0 4px; font-size:20px; font-weight:800; } .gate p { margin:0 0 18px; color:var(--ink-2); font-size:13.5px; }
   .gate input { width:100%; padding:13px 15px; border:1.5px solid var(--line); border-radius:13px; font-size:14px; outline:0; margin-bottom:12px; }
-  .gate input:focus { border-color:var(--mint); box-shadow:0 0 0 4px rgba(16,201,143,.14); }
-  .gate .btn { width:100%; padding:13px; }
-  .err { color:#b42318; font-size:13px; font-weight:700; margin-top:12px; min-height:18px; }
-  .toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:#0d1b2a; color:#fff; padding:11px 20px; border-radius:999px; font-size:13px; font-weight:700; box-shadow:0 14px 30px -10px rgba(13,27,42,.5); opacity:0; pointer-events:none; transition:opacity .2s; z-index:60; }
+  .gate input:focus { border-color:var(--mint); box-shadow:0 0 0 4px rgba(16,201,143,.14); } .gate .btn { width:100%; padding:13px; }
+  .err { color:var(--rose-d); font-size:13px; font-weight:700; margin-top:12px; min-height:18px; }
+  .toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:#0d1b2a; color:#fff; padding:11px 20px; border-radius:999px; font-size:13px; font-weight:700; box-shadow:0 14px 30px -10px rgba(13,27,42,.5); opacity:0; pointer-events:none; transition:opacity .2s; z-index:80; }
   .toast.show { opacity:1; }
-  @media (max-width:800px) { .stats { grid-template-columns:repeat(2,1fr); } }
+  .note-off { background:#fff8e8; border:1px solid #f4dfa8; color:#8a5a00; padding:10px 16px; border-radius:14px; font-size:13px; font-weight:600; margin-bottom:16px; }
+
+  @media (max-width:1000px) { .grid4 { grid-template-columns:repeat(2,1fr); } .two { grid-template-columns:1fr; } }
+  @media (max-width:560px) { .grid4 { grid-template-columns:1fr; } .tab { padding:8px 12px; } .facts { grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
 <div class="wrap" id="app"></div>
+<div class="dim" id="dim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true"></aside>
 <div class="toast" id="toast"></div>
 
 <script>
 (function () {
   "use strict";
-  var $ = function (id) { return document.getElementById(id); };
-  function esc(s) {
-    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
-  }
-  function money(n) { return "\u09F3" + Number(n).toLocaleString(); }
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  const money = (n) => "\u09F3" + Math.round(Number(n) || 0).toLocaleString();
+  const METHOD = { bkash: "bKash", nagad: "Nagad", rocket: "Rocket", manual: "Manual / Cash" };
+  const STATUS = { on: "Active", low: "Low", off: "OFF" };
+
   function rel(iso) {
-    var d = new Date(iso).getTime(); if (isNaN(d)) return "—";
-    var s = Math.max(0, (Date.now() - d) / 1000);
+    if (!iso) return "—";
+    const d = new Date(iso).getTime(); if (isNaN(d)) return "—";
+    const s = Math.max(0, (Date.now() - d) / 1000);
     if (s < 60) return "Just now"; if (s < 3600) return Math.floor(s / 60) + "m ago";
-    if (s < 86400) return Math.floor(s / 3600) + "h ago"; if (s < 604800) return Math.floor(s / 86400) + "d ago";
+    if (s < 86400) return Math.floor(s / 3600) + "h ago"; if (s < 86400 * 7) return Math.floor(s / 86400) + "d ago";
     return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
   }
-  var METHOD = { bkash: "bKash", nagad: "Nagad", rocket: "Rocket" };
-  var LEVEL = { ok: "OK", low: "Low", critical: "Almost out", exhausted: "Agent OFF" };
+  const fdate = (iso) => iso ? new Date(iso).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "—";
+  const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return u || ""; } };
+  const monthName = (m) => { const [y, mo] = m.split("-"); return new Date(Date.UTC(+y, +mo - 1, 1)).toLocaleDateString("en-GB", { month: "short", year: "2-digit", timeZone: "UTC" }); };
+  const dayName = (d) => { const [y, mo, da] = d.split("-"); return new Date(Date.UTC(+y, +mo - 1, +da)).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" }); };
+  const GR = ["linear-gradient(135deg,#f6a23a,#e0731c)", "linear-gradient(135deg,#1fb5d6,#0b7fa6)", "linear-gradient(135deg,#14d79b,#05a373)", "linear-gradient(135deg,#9b7cf5,#6a45d6)", "linear-gradient(135deg,#f27b8a,#d6455d)"];
+  function grad(s) { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return GR[h % GR.length]; }
+  const av = (name, id) => `<div class="av" style="background:${grad(id || name)}">${esc((String(name).trim()[0] || "?").toUpperCase())}</div>`;
+  const plural = (n, w) => n + " " + w + (n === 1 ? "" : "s");
 
-  var KEY = "";
-  try { KEY = sessionStorage.getItem("sk") || ""; } catch (e) {}
-  var data = null, timer = null, busy = {};
-
-  function toast(msg) {
-    var t = $("toast"); t.textContent = msg; t.classList.add("show");
-    setTimeout(function () { t.classList.remove("show"); }, 2200);
+  function waPhone(p) {
+    let d = String(p || "").replace(/[^\d]/g, "");
+    if (/^01\d{9}$/.test(d)) d = "88" + d;
+    return d;
+  }
+  function remindLink(a) {
+    const site = a.siteName;
+    const msg = a.status === "off" || a.alert === "exhausted"
+      ? `আসসালামু আলাইকুম! ${site} এর AI assistant এর lead শেষ হয়ে যাওয়ায় সেটি সাময়িকভাবে বন্ধ আছে। প্যাকেজ নিলেই সাথে সাথে আবার চালু হয়ে যাবে।`
+      : `আসসালামু আলাইকুম! ${site} এর AI assistant এ আর ${a.remaining}টি lead বাকি আছে। শেষ হয়ে গেলে assistant বন্ধ হয়ে যাবে, তাই আগেই প্যাকেজ নিয়ে রাখুন।`;
+    const n = waPhone(a.phone);
+    return "https://wa.me/" + n + "?text=" + encodeURIComponent(msg);
   }
 
+  let KEY = ""; try { KEY = sessionStorage.getItem("sk") || ""; } catch (e) {}
+  let data = null, timer = null;
+  const busy = {};
+  const ui = { tab: "overview", cq: "", cf: "all", cs: "attention", pq: "", pf: "all", drawer: null };
+  const validTab = (t) => ["overview", "customers", "payments"].includes(t) ? t : "overview";
+  ui.tab = validTab(location.hash.slice(1));
+
+  function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 2400); }
+
   function api(method, url, body) {
-    return fetch(url, {
-      method: method,
-      headers: { "Content-Type": "application/json", "x-super-key": KEY },
-      body: body ? JSON.stringify(body) : undefined
-    }).then(function (res) {
-      return res.json().catch(function () { return {}; }).then(function (d) {
-        if (!res.ok) { var e = new Error(d.error || "Request failed"); e.status = res.status; throw e; }
+    return fetch(url, { method, headers: { "Content-Type": "application/json", "x-super-key": KEY }, body: body ? JSON.stringify(body) : undefined })
+      .then((res) => res.json().catch(() => ({})).then((d) => {
+        if (!res.ok) { const e = new Error(d.error || "Request failed"); e.status = res.status; throw e; }
         return d;
-      });
-    });
+      }));
   }
 
   /* ---------- login ---------- */
   function showGate(msg) {
-    clearInterval(timer);
-    $("app").innerHTML =
-      '<div class="gate"><div class="mark" style="margin:0 auto"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>' +
-      '<h2>Super Admin</h2><p>Enter your super admin key to continue.</p>' +
-      '<input id="k" type="password" placeholder="SUPER_ADMIN_KEY" autocomplete="current-password" />' +
-      '<button class="btn primary" id="go">Sign in</button><div class="err" id="err">' + esc(msg || "") + '</div></div>';
-    var go = function () {
-      KEY = $("k").value.trim(); if (!KEY) return;
-      try { sessionStorage.setItem("sk", KEY); } catch (e) {}
-      load(true);
+    clearInterval(timer); timer = null; closeDrawer(true);
+    $("app").innerHTML = `<div class="gate"><div class="mark" style="margin:0 auto"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+      <h2>Super Admin</h2><p>Enter your super admin key to continue.</p>
+      <input id="k" type="password" placeholder="SUPER_ADMIN_KEY" autocomplete="current-password" />
+      <button class="btn primary" id="go">Sign in</button><div class="err" id="err">${esc(msg || "")}</div></div>`;
+    const go = () => { KEY = $("k").value.trim(); if (!KEY) return; try { sessionStorage.setItem("sk", KEY); } catch (e) {} load(true); };
+    $("go").onclick = go; $("k").addEventListener("keydown", (e) => { if (e.key === "Enter") go(); }); $("k").focus();
+  }
+
+  /* ---------- derived ---------- */
+  function counts() {
+    const A = data.agents;
+    return {
+      all: A.length,
+      on: A.filter((a) => a.status === "on").length,
+      low: A.filter((a) => a.status === "low").length,
+      off: A.filter((a) => a.status === "off").length,
+      trial: A.filter((a) => a.paidCount === 0).length,
+      paying: A.filter((a) => a.paidCount > 0).length,
     };
-    $("go").onclick = go;
-    $("k").addEventListener("keydown", function (e) { if (e.key === "Enter") go(); });
-    $("k").focus();
+  }
+  const pendingList = () => data.payments.filter((p) => p.status === "pending");
+
+  /* ---------- shell ---------- */
+  function shell() {
+    const c = counts(), pend = pendingList().length;
+    const attn = c.off + c.low;
+    const tab = (id, label, badge) => `<button class="tab ${ui.tab === id ? "on" : ""}" data-tab="${id}">${label}${badge ? `<span class="badge">${badge}</span>` : ""}</button>`;
+    return `<header>
+      <div class="brand"><div class="mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M19 11a7 7 0 0 1-14 0M12 18v3"/></svg></div>
+        <div><h1>Super Admin <span>· Sales</span></h1><div class="sub">Customers, payments and agent status</div></div></div>
+      <nav class="tabs">${tab("overview", "Overview", pend)}${tab("customers", "Customers", attn)}${tab("payments", "Payments", 0)}</nav>
+      <div class="right"><div class="live" id="live"><i></i>Live</div><button class="btn sm" id="out">Sign out</button></div>
+    </header><div id="view"></div>`;
+  }
+
+  /* ---------- overview ---------- */
+  function barChart(daily) {
+    const W = 640, H = 150, pad = 6, bw = (W - pad * 2) / daily.length, max = Math.max(1, ...daily.map((x) => x.v));
+    let bars = "";
+    daily.forEach((x, i) => {
+      const h = x.v ? Math.max(4, x.v / max * (H - 36)) : 2;
+      bars += `<rect x="${(pad + i * bw + 2).toFixed(1)}" y="${(H - 20 - h).toFixed(1)}" width="${(bw - 4).toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="${x.v ? "url(#bg)" : "#e3ece8"}"><title>${esc(dayName(x.d))}: ${money(x.v)}</title></rect>`;
+    });
+    return `<svg class="chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet"><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14d79b"/><stop offset="1" stop-color="#05a373"/></linearGradient></defs>${bars}
+      <text x="${pad}" y="${H - 4}" font-size="11" fill="#8b9aa6" font-weight="600">${esc(dayName(daily[0].d))}</text>
+      <text x="${W / 2}" y="${H - 4}" font-size="11" fill="#8b9aa6" font-weight="600" text-anchor="middle">${esc(dayName(daily[14].d))}</text>
+      <text x="${W - pad}" y="${H - 4}" font-size="11" fill="#8b9aa6" font-weight="600" text-anchor="end">${esc(dayName(daily[29].d))}</text></svg>`;
+  }
+
+  function attentionRow(a) {
+    const phone = waPhone(a.phone);
+    return `<div class="att">${av(a.siteName, a.agentId)}
+      <div class="main"><b>${esc(a.siteName)}</b> <span class="pill ${a.status}">${a.status === "off" ? "OFF" : "Low"}</span>
+        <small>${a.status === "off" ? "All " + a.quota.toLocaleString() + " leads used \u00B7 agent is switched off" : plural(a.remaining, "lead") + " left of " + a.quota.toLocaleString()}</small></div>
+      <div class="acts"><a class="btn wa sm" target="_blank" rel="noopener" href="${esc(remindLink(a))}" title="${phone ? "WhatsApp " + esc(a.phone) : "No phone saved \u2014 choose a contact in WhatsApp"}">WhatsApp reminder</a>
+        <button class="btn sm" data-open="${esc(a.agentId)}">Details</button></div></div>`;
+  }
+  function pendingRow(p) {
+    return `<div class="att"><div class="main"><b>${esc(p.siteName)}</b> <span class="pill pending plain">Pending</span>
+        <small>${esc(p.planName)} \u00B7 ${esc(METHOD[p.method] || p.method)} \u00B7 TrxID <span class="mono">${esc(p.trxId)}</span> \u00B7 from ${esc(p.senderNumber)} \u00B7 ${rel(p.createdAt)}</small></div>
+      <div class="amt">${money(p.amount)}</div>
+      <div class="acts"><button class="btn primary sm" data-approve="${esc(p.id)}" ${busy[p.id] ? "disabled" : ""}>Approve</button><button class="btn danger sm" data-reject="${esc(p.id)}" ${busy[p.id] ? "disabled" : ""}>Reject</button></div></div>`;
+  }
+
+  function overview() {
+    const r = data.revenue, c = counts(), pend = pendingList();
+    const delta = r.lastMonth > 0 ? Math.round((r.month - r.lastMonth) / r.lastMonth * 100) : null;
+    const dtxt = delta === null ? (r.month > 0 ? "First sales this month" : "No sales yet") : `<span class="${delta >= 0 ? "up" : "down"}">${delta >= 0 ? "\u25B2" : "\u25BC"} ${Math.abs(delta)}%</span> vs last month`;
+    const maxPlan = Math.max(1, ...Object.values(r.byPlan).map((x) => x.amount));
+    const maxMonth = Math.max(1, ...r.monthly.map((x) => x.v));
+    const attention = data.agents.filter((a) => a.status !== "on").sort((a, b) => (a.status === "off" ? 0 : 1) - (b.status === "off" ? 0 : 1) || a.remaining - b.remaining);
+
+    return `${data.autoShutoff ? "" : '<div class="note-off">Auto shut-off is <b>disabled</b> on the server (AUTO_SHUTOFF=false). Agents keep running after their leads are used.</div>'}
+    <div class="grid4">
+      <div class="kpi"><div class="l"><i>\u09F3</i>Total revenue</div><div class="v">${money(r.total)}</div><div class="s">${plural(Object.values(r.byPlan).reduce((n, x) => n + x.count, 0), "sale")} so far</div></div>
+      <div class="kpi"><div class="l"><i>\u2191</i>This month</div><div class="v">${money(r.month)}</div><div class="s">${dtxt} \u00B7 Today ${money(r.today)}</div></div>
+      <div class="kpi"><div class="l"><i>\u25CF</i>Active agents</div><div class="v">${c.on}<span style="font-size:18px;color:var(--ink-3);font-weight:700"> / ${c.all}</span></div><div class="s">${c.off} OFF \u00B7 ${c.low} running low</div></div>
+      <div class="kpi ${r.pendingCount ? "hot" : ""}"><div class="l"><i>\u23F3</i>To verify</div><div class="v">${r.pendingCount}</div><div class="s">${r.pendingCount ? money(r.pendingAmount) + " waiting for you" : "Nothing pending"}</div></div>
+    </div>
+    <div class="two">
+      <div class="card"><h2>Revenue \u00B7 last 30 days</h2><div class="pad">
+        <div class="chart-sum"><div><b>${money(r.daily.reduce((n, x) => n + x.v, 0))}</b><span>last 30 days</span></div><div><b>${money(Math.max(...r.daily.map((x) => x.v)))}</b><span>best day</span></div></div>
+        ${barChart(r.daily)}</div></div>
+      <div class="card"><h2>Sales by plan</h2><div class="pad">
+        ${Object.values(r.byPlan).map((p) => `<div class="prow"><div class="t"><span>${esc(p.name)} <small>${plural(p.count, "sale")}</small></span><span>${money(p.amount)}</span></div><div class="pbar"><i style="width:${p.amount / maxPlan * 100}%"></i></div></div>`).join("")}
+        <div class="sec-t" style="margin-top:22px">Last 6 months</div>
+        ${r.monthly.map((m) => `<div class="mrow"><span>${esc(monthName(m.m))}</span><div class="pbar"><i style="width:${m.v / maxMonth * 100}%"></i></div><em>${money(m.v)}</em></div>`).join("")}
+      </div></div>
+    </div>
+    <div class="card"><h2>Payments to verify <span class="count ${pend.length ? "hot" : ""}">${pend.length}</span></h2>
+      ${pend.length ? pend.map(pendingRow).join("") : '<div class="empty">No pending payments. You\u2019re all caught up.</div>'}</div>
+    <div class="card"><h2>Agents that need attention <span class="count ${attention.length ? "hot" : ""}">${attention.length}</span></h2>
+      ${attention.length ? attention.map(attentionRow).join("") : '<div class="empty">Every agent has plenty of leads left.</div>'}</div>`;
+  }
+
+  /* ---------- customers ---------- */
+  function custFiltered() {
+    const q = ui.cq.trim().toLowerCase();
+    let L = data.agents.filter((a) => {
+      if (ui.cf === "on" && a.status !== "on") return false;
+      if (ui.cf === "low" && a.status !== "low") return false;
+      if (ui.cf === "off" && a.status !== "off") return false;
+      if (ui.cf === "trial" && a.paidCount !== 0) return false;
+      if (ui.cf === "paying" && a.paidCount === 0) return false;
+      if (!q) return true;
+      return [a.siteName, a.siteUrl, a.phone, a.email, a.agentId, a.note].join(" ").toLowerCase().includes(q);
+    });
+    const rank = { off: 0, low: 1, on: 2 };
+    const sorters = {
+      attention: (a, b) => rank[a.status] - rank[b.status] || a.remaining - b.remaining,
+      revenue: (a, b) => b.paidTotal - a.paidTotal,
+      newest: (a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")),
+      activity: (a, b) => String(b.lastLeadAt || "").localeCompare(String(a.lastLeadAt || "")),
+    };
+    return L.sort(sorters[ui.cs]);
+  }
+  function custTable() {
+    const L = custFiltered();
+    if (!L.length) return '<div class="empty">No customers match.</div>';
+    return `<div class="scroll"><table><thead><tr><th>Website</th><th>Status</th><th>Leads used</th><th>Paid</th><th>Last lead</th><th></th></tr></thead><tbody>` +
+      L.map((a) => {
+        const pct = a.quota ? Math.min(100, Math.round(a.total / a.quota * 100)) : 100;
+        return `<tr class="click" data-open="${esc(a.agentId)}">
+          <td><div class="site">${av(a.siteName, a.agentId)}<div style="min-width:0"><b>${esc(a.siteName)}</b>${a.siteUrl ? `<a href="${esc(a.siteUrl)}" target="_blank" rel="noopener" data-stop="1">${esc(host(a.siteUrl))} \u2197</a>` : ""}</div></div></td>
+          <td><span class="pill ${a.status}">${a.status === "low" && a.alert === "exhausted" ? "Limit reached" : STATUS[a.status]}</span>${a.paidCount === 0 ? '<span class="tag">Trial</span>' : ""}</td>
+          <td><span class="bar ${a.status}"><i style="width:${pct}%"></i></span><span class="num">${a.total.toLocaleString()}</span> <span style="color:var(--ink-3)">/ ${a.quota.toLocaleString()}</span>${a.locked ? `<small style="color:var(--rose-d);font-weight:700">${a.locked} locked</small>` : ""}</td>
+          <td><span class="num">${money(a.paidTotal)}</span><small>${a.paidCount ? plural(a.paidCount, "payment") + " \u00B7 " + rel(a.lastPaymentAt) : "Never paid"}</small></td>
+          <td>${rel(a.lastLeadAt)}</td>
+          <td><button class="btn sm" data-open="${esc(a.agentId)}">Details</button></td></tr>`;
+      }).join("") + `</tbody></table></div>`;
+  }
+  function customers() {
+    const c = counts();
+    const chip = (id, label, n) => `<button class="chip ${ui.cf === id ? "on" : ""}" data-cf="${id}">${label}<span class="n">${n}</span></button>`;
+    return `<div class="card"><div class="toolbar">
+      <label class="search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8b9aa6" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="cq" placeholder="Search website, phone, note\u2026" value="${esc(ui.cq)}" autocomplete="off" /></label>
+      <div class="chips">${chip("all", "All", c.all)}${chip("on", "Active", c.on)}${chip("low", "Low", c.low)}${chip("off", "OFF", c.off)}${chip("trial", "Free trial", c.trial)}${chip("paying", "Paying", c.paying)}</div>
+      <div style="flex:1"></div>
+      <select id="cs" aria-label="Sort"><option value="attention">Needs attention first</option><option value="revenue">Most revenue</option><option value="newest">Newest</option><option value="activity">Latest lead</option></select>
+    </div><div id="ctable">${custTable()}</div></div>`;
+  }
+
+  /* ---------- payments ---------- */
+  function payFiltered() {
+    const q = ui.pq.trim().toLowerCase();
+    return data.payments.filter((p) => (ui.pf === "all" || p.status === ui.pf) && (!q || [p.siteName, p.trxId, p.senderNumber, p.planName, p.note].join(" ").toLowerCase().includes(q)));
+  }
+  function payTable() {
+    const L = payFiltered();
+    const sum = L.filter((p) => p.status === "approved").reduce((n, p) => n + p.amount, 0);
+    const head = `<div class="tsum">${plural(L.length, "payment")} \u00B7 <b>${money(sum)}</b> approved in this list</div>`;
+    if (!L.length) return head + '<div class="empty">No payments match.</div>';
+    return head + `<div class="scroll"><table><thead><tr><th>When</th><th>Website</th><th>Plan</th><th>Amount</th><th>Method</th><th>TrxID</th><th>Status</th><th></th></tr></thead><tbody>` +
+      L.map((p) => `<tr><td>${fdate(p.createdAt)}<small>${p.reviewedAt && p.status !== "pending" ? "Reviewed " + rel(p.reviewedAt) : ""}</small></td>
+        <td><b style="font-weight:700">${esc(p.siteName)}</b></td>
+        <td>${esc(p.planName)}<small>${p.leads.toLocaleString()} leads</small></td>
+        <td class="num">${money(p.amount)}</td>
+        <td>${esc(METHOD[p.method] || p.method)}${p.senderNumber ? `<small class="mono">${esc(p.senderNumber)}</small>` : ""}</td>
+        <td class="mono">${esc(p.trxId)}</td>
+        <td><span class="pill ${esc(p.status)} plain">${esc(p.status.charAt(0).toUpperCase() + p.status.slice(1))}</span>${p.note ? `<small>${esc(p.note)}</small>` : ""}</td>
+        <td>${p.status === "pending" ? `<div class="acts"><button class="btn primary sm" data-approve="${esc(p.id)}" ${busy[p.id] ? "disabled" : ""}>Approve</button><button class="btn danger sm" data-reject="${esc(p.id)}" ${busy[p.id] ? "disabled" : ""}>Reject</button></div>` : ""}</td></tr>`).join("") + `</tbody></table></div>`;
+  }
+  function payments() {
+    const cnt = (s) => data.payments.filter((p) => s === "all" || p.status === s).length;
+    const chip = (id, label) => `<button class="chip ${ui.pf === id ? "on" : ""}" data-pf="${id}">${label}<span class="n">${cnt(id)}</span></button>`;
+    return `<div class="card"><div class="toolbar">
+      <label class="search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8b9aa6" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="pq" placeholder="Search website, TrxID, number\u2026" value="${esc(ui.pq)}" autocomplete="off" /></label>
+      <div class="chips">${chip("all", "All")}${chip("pending", "Pending")}${chip("approved", "Approved")}${chip("rejected", "Rejected")}</div>
+      <div style="flex:1"></div><button class="btn sm" id="csv">Export CSV</button></div>
+      <div id="ptable">${payTable()}</div></div>`;
+  }
+  function exportCsv() {
+    const rows = [["Date", "Website", "Plan", "Leads", "Amount (BDT)", "Method", "TrxID", "Sender", "Status", "Note", "Reviewed"]];
+    payFiltered().forEach((p) => rows.push([p.createdAt, p.siteName, p.planName, p.leads, p.amount, METHOD[p.method] || p.method, p.trxId, p.senderNumber, p.status, p.note, p.reviewedAt || ""]));
+    const csv = "\uFEFF" + rows.map((r) => r.map((v) => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"').join(",")).join("\r\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+    a.download = "payments-" + new Date().toISOString().slice(0, 10) + ".csv";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
   }
 
   /* ---------- render ---------- */
   function render() {
-    var d = data;
-    var pending = d.payments.filter(function (p) { return p.status === "pending"; });
-    var needAttn = d.agents.filter(function (a) { return a.alert !== "ok"; });
-    var totalLeads = d.agents.reduce(function (n, a) { return n + a.total; }, 0);
-    var pendingAmt = pending.reduce(function (n, p) { return n + p.amount; }, 0);
-    var earned = d.payments.filter(function (p) { return p.status === "approved"; }).reduce(function (n, p) { return n + p.amount; }, 0);
-
-    var h = '<header><div class="brand"><div class="mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M19 11a7 7 0 0 1-14 0M12 18v3"/></svg></div>' +
-      '<div><h1>Super Admin <span>· Sales</span></h1><div class="sub">Verify payments and manage lead quotas</div></div></div>' +
-      '<div class="right"><div class="live" id="live"><i></i>Live</div><button class="btn" id="out">Sign out</button></div></header>';
-
-    h += '<div class="stats">' +
-      '<div class="stat ' + (pending.length ? "hot" : "") + '"><b>' + pending.length + '</b><span>Payments to verify' + (pending.length ? " · " + money(pendingAmt) : "") + '</span></div>' +
-      '<div class="stat ' + (needAttn.length ? "hot" : "") + '"><b>' + needAttn.length + '</b><span>Low / OFF agents</span></div>' +
-      '<div class="stat"><b>' + d.agents.length + '</b><span>Total agents</span></div>' +
-      '<div class="stat"><b>' + money(earned) + '</b><span>Approved so far \u00B7 ' + totalLeads.toLocaleString() + ' leads captured</span></div></div>';
-
-    // pending
-    h += '<div class="card"><h2>Payments to verify <span class="count ' + (pending.length ? "hot" : "") + '">' + pending.length + '</span></h2>';
-    if (!pending.length) h += '<div class="empty">No pending payments. 🎉</div>';
-    else {
-      h += '<div class="scroll"><table><thead><tr><th>Site</th><th>Plan</th><th>Method</th><th>TrxID</th><th>Sender</th><th>When</th><th></th></tr></thead><tbody>' +
-        pending.map(function (p) {
-          return '<tr><td><b>' + esc(p.siteName) + '</b></td>' +
-            '<td>' + esc(p.planName) + '<small>' + p.leads.toLocaleString() + ' leads \u00B7 ' + money(p.amount) + '</small></td>' +
-            '<td>' + esc(METHOD[p.method] || p.method) + '</td>' +
-            '<td class="mono">' + esc(p.trxId) + '</td><td class="mono">' + esc(p.senderNumber) + '</td><td>' + rel(p.createdAt) + '</td>' +
-            '<td><div class="acts"><button class="btn primary" data-approve="' + esc(p.id) + '"' + (busy[p.id] ? " disabled" : "") + '>Approve</button>' +
-            '<button class="btn danger" data-reject="' + esc(p.id) + '"' + (busy[p.id] ? " disabled" : "") + '>Reject</button></div></td></tr>';
-        }).join("") + '</tbody></table></div>';
-    }
-    h += '</div>';
-
-    // agents
-    h += '<div class="card"><h2>Agents <span class="count">' + d.agents.length + '</span></h2>';
-    if (!d.agents.length) h += '<div class="empty">No agents yet.</div>';
-    else {
-      h += '<div class="scroll"><table><thead><tr><th>Site</th><th>Usage</th><th>Status</th><th>Locked</th><th>Add / remove leads</th></tr></thead><tbody>' +
-        d.agents.map(function (a) {
-          var pct = a.quota > 0 ? Math.min(100, Math.round(a.total / a.quota * 100)) : 100;
-          return '<tr><td><b>' + esc(a.siteName) + '</b><small class="mono">' + esc(a.agentId.slice(0, 8)) + '\u2026</small></td>' +
-            '<td><span class="bar ' + esc(a.alert) + '"><i style="width:' + pct + '%"></i></span>' + a.total.toLocaleString() + ' / ' + a.quota.toLocaleString() + '</td>' +
-            '<td><span class="pill ' + esc(a.alert) + '">' + LEVEL[a.alert] + '</span></td>' +
-            '<td>' + (a.locked ? '<b style="color:#b42318">' + a.locked + '</b>' : "—") + '</td>' +
-            '<td><div class="grant"><input type="number" data-n="' + esc(a.agentId) + '" placeholder="+100" /><button class="btn" data-grant="' + esc(a.agentId) + '">Apply</button></div></td></tr>';
-        }).join("") + '</tbody></table></div>';
-    }
-    h += '</div>';
-
-    // history
-    var hist = d.payments.filter(function (p) { return p.status !== "pending"; }).slice(0, 30);
-    h += '<div class="card"><h2>Payment history <span class="count">' + hist.length + '</span></h2>';
-    if (!hist.length) h += '<div class="empty">Nothing yet.</div>';
-    else {
-      h += '<div class="scroll"><table><thead><tr><th>Site</th><th>Plan</th><th>TrxID</th><th>Status</th><th>When</th></tr></thead><tbody>' +
-        hist.map(function (p) {
-          return '<tr><td>' + esc(p.siteName) + '</td><td>' + esc(p.planName) + '<small>' + money(p.amount) + ' \u00B7 ' + esc(METHOD[p.method] || p.method) + '</small></td>' +
-            '<td class="mono">' + esc(p.trxId) + '</td><td><span class="pill ' + esc(p.status) + '">' + esc(p.status) + '</span>' + (p.note ? '<small>' + esc(p.note) + '</small>' : '') + '</td><td>' + rel(p.reviewedAt || p.createdAt) + '</td></tr>';
-        }).join("") + '</tbody></table></div>';
-    }
-    h += '</div>';
-
-    // keep typed grant values across refreshes
-    var typed = {};
-    document.querySelectorAll("[data-n]").forEach(function (i) { if (i.value) typed[i.getAttribute("data-n")] = i.value; });
-    $("app").innerHTML = h;
-    document.querySelectorAll("[data-n]").forEach(function (i) { var v = typed[i.getAttribute("data-n")]; if (v) i.value = v; });
-    $("out").onclick = function () { try { sessionStorage.removeItem("sk"); } catch (e) {} KEY = ""; showGate(); };
+    const focus = document.activeElement && document.activeElement.id, sel = document.activeElement && document.activeElement.selectionStart;
+    $("app").innerHTML = shell();
+    const v = $("view");
+    v.innerHTML = ui.tab === "overview" ? overview() : ui.tab === "customers" ? customers() : payments();
+    if ($("cs")) $("cs").value = ui.cs;
+    if (focus && $(focus) && (focus === "cq" || focus === "pq")) { $(focus).focus(); try { $(focus).setSelectionRange(sel, sel); } catch (e) {} }
+    $("out").onclick = () => { try { sessionStorage.removeItem("sk"); } catch (e) {} KEY = ""; showGate(); };
   }
 
-  /* ---------- actions ---------- */
-  document.addEventListener("click", function (e) {
-    var t = e.target.closest("button"); if (!t) return;
-    var id;
-    if ((id = t.getAttribute("data-approve"))) {
-      var p = data.payments.filter(function (x) { return x.id === id; })[0];
-      if (!confirm("Approve " + p.planName + " (" + money(p.amount) + ") for " + p.siteName + "?\n\nTrxID " + p.trxId + " — make sure you received this payment first.")) return;
-      act(id, function () { return api("POST", "/api/superadmin/payments/" + encodeURIComponent(id) + "/approve"); }, "Approved \u2014 leads unlocked");
-    } else if ((id = t.getAttribute("data-reject"))) {
-      var note = prompt("Reason (optional, shown in history):", "TrxID not found");
-      if (note === null) return;
-      act(id, function () { return api("POST", "/api/superadmin/payments/" + encodeURIComponent(id) + "/reject", { note: note }); }, "Rejected");
-    } else if ((id = t.getAttribute("data-grant"))) {
-      var inp = document.querySelector('[data-n="' + id + '"]');
-      var n = parseInt(inp.value, 10);
-      if (!n) { toast("Enter a number like 100 or -50"); return; }
-      act(id, function () { return api("POST", "/api/superadmin/agents/" + encodeURIComponent(id) + "/grant", { leads: n }); }, "Quota updated");
+  /* ---------- drawer ---------- */
+  function drawerHtml(a) {
+    const pays = data.payments.filter((p) => p.agentId === a.agentId);
+    const pct = a.quota ? Math.min(100, Math.round(a.total / a.quota * 100)) : 100;
+    const ph = waPhone(a.phone);
+    const planOpts = (data.plans || []).map((p) => `<option value="${esc(p.id)}" data-price="${p.price}">${esc(p.name)} \u2014 ${p.leads.toLocaleString()} leads (${money(p.price)})</option>`).join("");
+    return `<div class="d-in">
+      <div class="d-top">${av(a.siteName, a.agentId)}<div style="min-width:0"><h3>${esc(a.siteName)}</h3>${a.siteUrl ? `<a href="${esc(a.siteUrl)}" target="_blank" rel="noopener">${esc(a.siteUrl)} \u2197</a>` : ""}</div><button class="x" data-close="1" aria-label="Close">\u00D7</button></div>
+      <div class="row2"><span class="pill ${a.status}">${a.status === "low" && a.alert === "exhausted" ? "Limit reached" : STATUS[a.status]}</span>${a.paidCount === 0 ? '<span class="tag" style="margin:0">Free trial</span>' : `<span class="tag" style="margin:0">${esc(a.planId || "paid")} plan</span>`}</div>
+      <div class="facts">
+        <div class="fact"><small>Total paid</small><b>${money(a.paidTotal)}</b></div>
+        <div class="fact"><small>Payments</small><b>${a.paidCount}</b></div>
+        <div class="fact"><small>Leads used</small><b>${a.total.toLocaleString()} / ${a.quota.toLocaleString()}</b><div style="margin-top:8px"><span class="bar ${a.status}" style="width:100%;margin:0"><i style="width:${pct}%"></i></span></div></div>
+        <div class="fact"><small>Last lead</small><b>${rel(a.lastLeadAt)}</b>${a.locked ? `<small style="color:var(--rose-d)">${a.locked} locked</small>` : ""}</div>
+      </div>
+      <div class="dsec contact"><h4>Contact</h4>
+        <div>${a.phone ? `\uD83D\uDCDE <a href="tel:${esc(a.phone)}">${esc(a.phone)}</a>` : '<span style="color:var(--ink-3)">No phone saved</span>'}</div>
+        <div>${a.email ? `\u2709\uFE0F <a href="mailto:${esc(a.email)}">${esc(a.email)}</a>` : '<span style="color:var(--ink-3)">No email saved</span>'}</div>
+        <div class="row2" style="margin-top:10px"><a class="btn wa sm" target="_blank" rel="noopener" href="${esc(remindLink(a))}">WhatsApp reminder</a>${ph ? `<a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/${ph}">Open chat</a>` : ""}</div></div>
+      <div class="dsec"><h4>Customer dashboard</h4><div class="row2">
+        ${a.dashboardUrl ? `<a class="btn sm" target="_blank" rel="noopener" href="${esc(a.dashboardUrl)}">Open dashboard \u2197</a><button class="btn sm" data-copy="${esc(a.dashboardUrl)}">Copy link</button>` : '<span style="color:var(--ink-3);font-size:13px">Not available</span>'}</div>
+        <div style="font-size:12px;color:var(--ink-3);margin-top:8px;font-weight:500">Useful if the customer lost their link. Don\u2019t share it publicly.</div></div>
+      <div class="dsec"><h4>Add or remove leads</h4><div class="row2"><input class="field" id="d-grant" type="number" placeholder="e.g. 100 or -50" style="width:150px" /><button class="btn primary sm" data-grant="${esc(a.agentId)}">Apply</button></div></div>
+      <div class="dsec"><h4>Record a cash / manual payment</h4>
+        <div class="row2"><select class="field" id="d-plan">${planOpts}</select></div>
+        <div class="row2" style="margin-top:8px"><input class="field" id="d-amt" type="number" placeholder="Amount (blank = plan price)" style="flex:1;min-width:150px" /><input class="field" id="d-pnote" placeholder="Note (optional)" style="flex:1;min-width:150px" /></div>
+        <div class="row2" style="margin-top:8px"><button class="btn primary sm" data-manual="${esc(a.agentId)}">Record payment &amp; add leads</button></div></div>
+      <div class="dsec"><h4>Your private note</h4><textarea class="field" id="d-note" placeholder="e.g. pays by bKash, monthly client\u2026">${esc(a.note)}</textarea><div class="row2" style="margin-top:8px"><button class="btn sm" data-note="${esc(a.agentId)}">Save note</button></div></div>
+      <div class="dsec"><h4>Payment history</h4>${pays.length ? pays.map((p) => `<div class="hrow"><div><b style="font-weight:700">${esc(p.planName)}</b> \u00B7 ${money(p.amount)}<small>${esc(METHOD[p.method] || p.method)} \u00B7 <span class="mono">${esc(p.trxId)}</span> \u00B7 ${fdate(p.createdAt)}</small></div><span class="pill ${esc(p.status)} plain" style="align-self:center">${esc(p.status)}</span></div>`).join("") : '<div style="color:var(--ink-3);font-size:13px">No payments yet.</div>'}</div>
+    </div>`;
+  }
+  function openDrawer(id) {
+    ui.drawer = id; renderDrawer(); $("dim").classList.add("open"); $("drawer").classList.add("open"); $("drawer").setAttribute("aria-hidden", "false");
+  }
+  function closeDrawer(silent) {
+    ui.drawer = null; $("dim").classList.remove("open"); $("drawer").classList.remove("open"); $("drawer").setAttribute("aria-hidden", "true");
+    if (silent) $("drawer").innerHTML = "";
+  }
+  function renderDrawer() {
+    const a = data && data.agents.find((x) => x.agentId === ui.drawer);
+    if (!a) { closeDrawer(true); return; }
+    $("drawer").innerHTML = drawerHtml(a);
+  }
+  function drawerBusy() {
+    const d = $("drawer"); if (!ui.drawer || !d.contains(document.activeElement)) return false;
+    return true;
+  }
+
+  /* ---------- events ---------- */
+  document.addEventListener("click", (e) => {
+    const t = e.target;
+    if (t.closest("[data-stop]")) return;
+    let el;
+    if ((el = t.closest("[data-tab]"))) { ui.tab = el.getAttribute("data-tab"); location.hash = ui.tab; render(); return; }
+    if ((el = t.closest("[data-cf]"))) { ui.cf = el.getAttribute("data-cf"); render(); return; }
+    if ((el = t.closest("[data-pf]"))) { ui.pf = el.getAttribute("data-pf"); render(); return; }
+    if (t.closest("#csv")) { exportCsv(); return; }
+    if (t.closest("[data-close]") || t.id === "dim") { closeDrawer(); return; }
+    if ((el = t.closest("[data-copy]"))) { const txt = el.getAttribute("data-copy"); try { navigator.clipboard.writeText(txt); } catch (x) { const ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); } toast("Link copied"); return; }
+    if (t.closest("a")) return;
+    let id;
+    if ((id = (t.closest("[data-approve]") || {}).getAttribute && t.closest("[data-approve]").getAttribute("data-approve"))) {
+      const p = data.payments.find((x) => x.id === id);
+      if (!confirm(`Approve ${p.planName} (${money(p.amount)}) for ${p.siteName}?\n\nTrxID ${p.trxId} \u2014 make sure you received this payment first.`)) return;
+      return act(id, () => api("POST", `/api/superadmin/payments/${encodeURIComponent(id)}/approve`), "Approved \u2014 agent is active");
     }
+    if ((el = t.closest("[data-reject]"))) {
+      id = el.getAttribute("data-reject");
+      const note = prompt("Reason (optional, shown in history):", "TrxID not found"); if (note === null) return;
+      return act(id, () => api("POST", `/api/superadmin/payments/${encodeURIComponent(id)}/reject`, { note }), "Rejected");
+    }
+    if ((el = t.closest("[data-grant]"))) {
+      id = el.getAttribute("data-grant"); const n = parseInt($("d-grant").value, 10);
+      if (!n) return toast("Enter a number like 100 or -50");
+      return act("g" + id, () => api("POST", `/api/superadmin/agents/${encodeURIComponent(id)}/grant`, { leads: n }), "Leads updated");
+    }
+    if ((el = t.closest("[data-manual]"))) {
+      id = el.getAttribute("data-manual");
+      const planId = $("d-plan").value, amt = $("d-amt").value.trim(), note = $("d-pnote").value.trim();
+      const plan = data.plans.find((p) => p.id === planId);
+      if (!confirm(`Record ${money(amt === "" ? plan.price : amt)} for ${plan.name} (${plan.leads.toLocaleString()} leads)?\n\nThis adds the leads right away.`)) return;
+      return act("m" + id, () => api("POST", `/api/superadmin/agents/${encodeURIComponent(id)}/payment`, { planId, amount: amt === "" ? undefined : Number(amt), note }), "Payment recorded");
+    }
+    if ((el = t.closest("[data-note]"))) {
+      id = el.getAttribute("data-note");
+      return act("n" + id, () => api("POST", `/api/superadmin/agents/${encodeURIComponent(id)}/note`, { note: $("d-note").value }), "Note saved");
+    }
+    if ((el = t.closest("[data-open]"))) { openDrawer(el.getAttribute("data-open")); return; }
   });
+  document.addEventListener("input", (e) => {
+    if (e.target.id === "cq") { ui.cq = e.target.value; $("ctable").innerHTML = custTable(); }
+    if (e.target.id === "pq") { ui.pq = e.target.value; $("ptable").innerHTML = payTable(); }
+  });
+  document.addEventListener("change", (e) => { if (e.target.id === "cs") { ui.cs = e.target.value; $("ctable").innerHTML = custTable(); } });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && ui.drawer) closeDrawer(); });
+  window.addEventListener("hashchange", () => { const t = validTab(location.hash.slice(1)); if (data && t !== ui.tab) { ui.tab = t; render(); } });
 
   function act(id, fn, okMsg) {
-    if (busy[id]) return; busy[id] = true; render();
-    fn().then(function () { toast(okMsg); }).catch(function (e) { toast(e.message); })
-      .then(function () { busy[id] = false; return load(false); });
+    if (busy[id]) return; busy[id] = true; if (data) render();
+    fn().then(() => toast(okMsg)).catch((e) => toast(e.message)).then(() => { busy[id] = false; return load(false, true); });
   }
 
   /* ---------- data ---------- */
-  function load(first) {
-    return api("GET", "/api/superadmin/overview").then(function (d) {
+  function load(first, force) {
+    return api("GET", "/api/superadmin/overview").then((d) => {
       data = d; render();
-      if (first || !timer) { clearInterval(timer); timer = setInterval(function () { if (!document.hidden) load(false); }, 20000); }
-    }).catch(function (e) {
+      if (ui.drawer) { if (force || !drawerBusy()) renderDrawer(); }
+      if (!timer) timer = setInterval(() => { if (!document.hidden) load(false); }, 20000);
+    }).catch((e) => {
       if (e.status === 401) { try { sessionStorage.removeItem("sk"); } catch (x) {} KEY = ""; return showGate(e.message); }
       if (e.status === 503 || e.status === 429) return showGate(e.message);
-      var l = $("live"); if (l) { l.classList.add("off"); l.lastChild.textContent = "Offline"; }
+      const l = $("live"); if (l) { l.classList.add("off"); l.lastChild.textContent = "Offline"; }
       if (first) showGate(e.message);
     });
   }

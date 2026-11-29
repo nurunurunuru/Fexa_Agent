@@ -1,10 +1,5 @@
-# ===== Render -> Environment =====
-SUPER_ADMIN_KEY=ekta-lomba-random-secret-din
-BKASH_NUMBER=01XXXXXXXXX
-NAGAD_NUMBER=01XXXXXXXXX
-ROCKET_NUMBER=
-TRIAL_LEADS=10
-
-# Lead sesh hole agent off hobe (default: true).
-# Test korar shomoy off rakhte chaile false din.
-# AUTO_SHUTOFF=false
+# AI summary ager GEMINI_API_KEY diyei cholbe (notun kichu lagbe na).
+# Optional:
+# GEMINI_TEXT_MODEL=gemini-2.5-flash
+# SUMMARY_LANGUAGE=English        (default: customer je bhashay kotha bolse sei bhasha)
+# SUMMARY_HOURLY_LIMIT=60         (prottek agent e ghontay max koyta notun summary)

@@ -13,6 +13,7 @@ const vectorStore = require("./vectorStore");
 const { startBridge } = require("./liveSession");
 const leads = require("./leads");
 const billing = require("./billing");
+const summaries = require("./summary");
 const crypto = require("crypto");
 const messagingReply = require("./messagingReply");
 
@@ -268,6 +269,7 @@ app.get("/api/agent/:agentId/leads", async (req, res) => {
       });
     }
 
+    // মুছে ফেলা lead ও গণনায় থাকে (tombstone), শুধু দেখানো হয় না
     const allLeads = await leads.getLeads(store.agentId);
     const info = await billing.summarize(store.agentId, allLeads.length);
 
@@ -275,7 +277,7 @@ app.get("/api/agent/:agentId/leads", async (req, res) => {
       agentId: store.agentId,
       siteName: store.siteName,
       // quota ছাড়ানো lead এর ব্যক্তিগত তথ্য এখানেই কেটে দেওয়া হয়
-      leads: billing.applyLock(allLeads, info.quota),
+      leads: billing.applyLock(allLeads, info.quota).filter((l) => !l.deleted),
       billing: info,
       payments: await billing.listPayments(store.agentId),
       config: billing.publicConfig(),
@@ -299,6 +301,62 @@ app.get("/api/agent/:agentId/status", async (req, res) => {
     return res.status(404).json({ error: "agent পাওয়া যায়নি" });
   }
   res.json({ active: await billing.isAgentActive(req.params.agentId) });
+});
+
+/**
+ * POST /api/agent/:agentId/leads/delete   body: { key, ids: [leadId, ...] }
+ * ব্যক্তিগত তথ্য মুছে যায়, কিন্তু usage গণনায় থাকে।
+ */
+app.post("/api/agent/:agentId/leads/delete", async (req, res) => {
+  try {
+    const store = vectorStore.loadStore(req.params.agentId);
+    if (!store) return res.status(404).json({ error: "agent পাওয়া যায়নি" });
+
+    const body = req.body || {};
+    if (!body.key || body.key !== store.adminKey) {
+      return res.status(401).json({ error: "ভুল বা মিসিং admin key" });
+    }
+
+    const deleted = await leads.deleteLeads(store.agentId, body.ids);
+    res.json({ ok: true, deleted });
+  } catch (error) {
+    console.error("Lead delete error:", error);
+    res.status(500).json({ error: "Could not delete" });
+  }
+});
+
+/**
+ * POST /api/agent/:agentId/summary   body: { key, ids: [leadId, ...] }
+ * একজন customer এর (এক বা একাধিক) conversation এর AI summary।
+ * Locked / মুছে ফেলা lead এর chat কখনো Gemini কে পাঠানো হয় না।
+ */
+app.post("/api/agent/:agentId/summary", async (req, res) => {
+  try {
+    const store = vectorStore.loadStore(req.params.agentId);
+    if (!store) return res.status(404).json({ error: "agent পাওয়া যায়নি" });
+
+    const body = req.body || {};
+    if (!body.key || body.key !== store.adminKey) {
+      return res.status(401).json({ error: "ভুল বা মিসিং admin key" });
+    }
+
+    const wanted = new Set((Array.isArray(body.ids) ? body.ids : []).map(String).slice(0, 50));
+    if (!wanted.size) return res.status(400).json({ error: "No conversations selected" });
+
+    const all = await leads.getLeads(store.agentId);
+    const info = await billing.summarize(store.agentId, all.length);
+    const allowed = billing
+      .applyLock(all, info.quota)
+      .filter((l) => !l.locked && !l.deleted && wanted.has(l.id))
+      .sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp));
+
+    const result = await summaries.summarize(store.agentId, store.siteName, allowed);
+    res.json({ ok: true, summary: result });
+  } catch (error) {
+    if (error.status) return res.status(error.status).json({ error: error.message });
+    console.error("Summary error:", error);
+    res.status(500).json({ error: "Could not create the summary" });
+  }
 });
 
 /**
@@ -376,7 +434,42 @@ function superHandler(fn) {
   };
 }
 
-app.get("/api/superadmin/overview", superAuth, superHandler(() => billing.overview()));
+app.get(
+  "/api/superadmin/overview",
+  superAuth,
+  superHandler((req) => {
+    const meta = vectorStore.listAgents().map((id) => {
+      const st = vectorStore.loadStore(id) || {};
+      return {
+        agentId: id,
+        siteName: st.siteName,
+        siteUrl: st.siteUrl,
+        contactInfo: st.contactInfo,
+        createdAt: st.createdAt,
+        adminKey: st.adminKey,
+      };
+    });
+    return billing.overview(meta, baseUrl(req));
+  })
+);
+
+app.post(
+  "/api/superadmin/agents/:agentId/payment",
+  superAuth,
+  superHandler(async (req) => {
+    const p = await billing.createManualPayment(req.params.agentId, req.body || {});
+    return { ok: true, payment: p.id };
+  })
+);
+
+app.post(
+  "/api/superadmin/agents/:agentId/note",
+  superAuth,
+  superHandler(async (req) => {
+    await billing.setNote(req.params.agentId, (req.body || {}).note);
+    return { ok: true };
+  })
+);
 
 app.post(
   "/api/superadmin/payments/:id/approve",
@@ -497,6 +590,7 @@ async function startServer() {
     await vectorStore.initVectorStore();
     await leads.initLeads();
     await billing.initBilling();
+    await summaries.initSummaries();
 
     server.listen(PORT, "0.0.0.0", () => {
       console.log(`🚀 Server চলছে: http://localhost:${PORT}`);

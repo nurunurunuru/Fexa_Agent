@@ -1,6 +1,7 @@
 const fs = require("fs");
 const path = require("path");
 
+const { ObjectId } = require("mongodb");
 const { connectMongoDB, getDB } = require("./mongodb");
 
 const billing = require("./billing");
@@ -161,11 +162,43 @@ async function getLeads(agentId) {
     .limit(MAX_LEADS_PER_AGENT)
     .toArray();
 
-  return documents.map(({ _id, agentId: storedAgentId, ...lead }) => lead);
+  // id: dashboard এ delete / summary র জন্য। deleted: মুছে ফেলা lead (শুধু গণনার জন্য রাখা)।
+  return documents.map(({ _id, agentId: storedAgentId, ...lead }) => ({ id: String(_id), ...lead }));
+}
+
+/**
+ * Lead "delete": ব্যক্তিগত তথ্য (নাম/ফোন/ইমেইল/chat) সম্পূর্ণ মুছে ফেলা হয়, কিন্তু খালি
+ * একটা tombstone রেখে দেওয়া হয়। কারণ কেনা package এর lead গণনা (usage) যেন
+ * delete করে ফিরিয়ে নেওয়া না যায়।
+ */
+async function deleteLeads(agentId, ids) {
+  const objectIds = (Array.isArray(ids) ? ids : [])
+    .filter((id) => /^[a-f0-9]{24}$/i.test(String(id)))
+    .slice(0, 500)
+    .map((id) => new ObjectId(String(id)));
+
+  if (!objectIds.length) return 0;
+
+  const result = await getDB().collection(LEADS_COLLECTION).updateMany(
+    { agentId, _id: { $in: objectIds }, deleted: { $ne: true } },
+    {
+      $set: {
+        deleted: true,
+        deletedAt: new Date().toISOString(),
+        name: "",
+        phone: "",
+        email: "",
+        sessionId: "",
+        transcript: [],
+      },
+    }
+  );
+  return result.modifiedCount || 0;
 }
 
 module.exports = {
   initLeads,
   addLead,
   getLeads,
+  deleteLeads,
 };
