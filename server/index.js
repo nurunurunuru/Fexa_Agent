@@ -13,7 +13,6 @@ const vectorStore = require("./vectorStore");
 const { startBridge } = require("./liveSession");
 const leads = require("./leads");
 const billing = require("./billing");
-const summaries = require("./summary");
 const crypto = require("crypto");
 const messagingReply = require("./messagingReply");
 
@@ -326,40 +325,6 @@ app.post("/api/agent/:agentId/leads/delete", async (req, res) => {
 });
 
 /**
- * POST /api/agent/:agentId/summary   body: { key, ids: [leadId, ...] }
- * একজন customer এর (এক বা একাধিক) conversation এর AI summary।
- * Locked / মুছে ফেলা lead এর chat কখনো Gemini কে পাঠানো হয় না।
- */
-app.post("/api/agent/:agentId/summary", async (req, res) => {
-  try {
-    const store = vectorStore.loadStore(req.params.agentId);
-    if (!store) return res.status(404).json({ error: "agent পাওয়া যায়নি" });
-
-    const body = req.body || {};
-    if (!body.key || body.key !== store.adminKey) {
-      return res.status(401).json({ error: "ভুল বা মিসিং admin key" });
-    }
-
-    const wanted = new Set((Array.isArray(body.ids) ? body.ids : []).map(String).slice(0, 50));
-    if (!wanted.size) return res.status(400).json({ error: "No conversations selected" });
-
-    const all = await leads.getLeads(store.agentId);
-    const info = await billing.summarize(store.agentId, all.length);
-    const allowed = billing
-      .applyLock(all, info.quota)
-      .filter((l) => !l.locked && !l.deleted && wanted.has(l.id))
-      .sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp));
-
-    const result = await summaries.summarize(store.agentId, store.siteName, allowed);
-    res.json({ ok: true, summary: result });
-  } catch (error) {
-    if (error.status) return res.status(error.status).json({ error: error.message });
-    console.error("Summary error:", error);
-    res.status(500).json({ error: "Could not create the summary" });
-  }
-});
-
-/**
  * POST /api/agent/:agentId/payment
  * body: { key, planId, method, trxId, senderNumber }
  * Customer টাকা পাঠিয়ে TrxID জমা দেয় -> "pending" request তৈরি হয়।
@@ -590,7 +555,6 @@ async function startServer() {
     await vectorStore.initVectorStore();
     await leads.initLeads();
     await billing.initBilling();
-    await summaries.initSummaries();
 
     server.listen(PORT, "0.0.0.0", () => {
       console.log(`🚀 Server চলছে: http://localhost:${PORT}`);

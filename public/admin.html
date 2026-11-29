@@ -536,13 +536,13 @@
   .ai-chip.positive { background: #d9f5ea; color: var(--mint-dd); } .ai-chip.neutral { background: #eceff1; color: #66757f; } .ai-chip.negative { background: #fdecea; color: #b42318; }
   .ai-q { margin: 12px 0 0; padding-left: 18px; font-size: 13px; line-height: 1.55; color: #26414a; font-weight: 500; }
   .ai-q li { margin-bottom: 3px; }
-  .ai-lbl { margin: 14px 0 6px; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #6b5cc0; }
+  .ai-lbl { margin: 14px 0 6px; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--mint-dd); }
   .ai-load .sk { height: 11px; border-radius: 6px; margin: 9px 0; } .ai-load .sk:nth-child(2) { width: 88%; } .ai-load .sk:nth-child(3) { width: 62%; }
   .ai-note { margin-top: 12px; font-size: 12px; color: var(--ink-3); font-weight: 600; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
   .ai-note button { border: 0; background: none; cursor: pointer; color: var(--mint-d); font-weight: 800; font-size: 12px; padding: 0; }
-  .ib-sum { padding: 12px 20px; border-bottom: 1px solid var(--line); background: linear-gradient(160deg, #f6f3ff, #f1faf6); font-size: 13px; line-height: 1.5; color: #26414a; font-weight: 500; }
+  .ib-sum { padding: 12px 20px; border-bottom: 1px solid var(--line); background: linear-gradient(160deg, #f1faf6, #f7fcfa); font-size: 13px; line-height: 1.5; color: #26414a; font-weight: 500; }
   .ib-sum .row-s { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
-  .ib-sum b.l { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: #5b3cc4; font-weight: 800; margin-right: 6px; }
+  .ib-sum b.l { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--mint-dd); font-weight: 800; margin-right: 6px; }
 
   /* confirm dialog */
   .modal.sm { max-width: 440px; }
@@ -677,7 +677,7 @@
   var key = params.get("key");
 
   var $ = function (id) { return document.getElementById(id); };
-  var state = { leads: [], contacts: [], view: "overview", page: "overview", loaded: false, sumCache: {}, sumLoading: {}, dlg: null, inboxSel: null, filter: "all", q: "", selected: null, siteName: "", sig: "", anim: true,
+  var state = { leads: [], contacts: [], view: "overview", page: "overview", loaded: false, dlg: null, inboxSel: null, filter: "all", q: "", selected: null, siteName: "", sig: "", anim: true,
     billing: null, payments: [], config: null, modal: { open: false, plan: null, method: null, done: false, busy: false, err: "" } };
 
   function esc(s) {
@@ -1050,7 +1050,6 @@
     }
 
     var st = status(l), social = isSocial(l), engaged = st === "engaged";
-    var sm = engaged ? engagedSummary(l) : summary(l);
 
     var box;
     if (engaged) {
@@ -1069,16 +1068,15 @@
         '<div style="min-width:0"><h2>' + esc(displayName(l)) + '</h2><p>via ' + (social ? "Messenger / Instagram" : "AI Voice") + (engaged ? " \u00B7 " + l.convos.length + " conversations" : "") + '</p></div>' +
         '<span class="pill ' + st + '">' + STATUS_LABEL[st] + '</span></div>' +
       '<div class="d-contact">' + contactLines(l, social) + '</div>' +
-      aiBlock(l, sm) +
+      summaryBlock(l) +
       box +
       '<div class="link-row" style="display:flex;gap:8px"><button class="btn ghost" style="flex:1" data-inbox="' + esc(l._key) + '" type="button">' + ICON.msg + (engaged ? "Open full chat in Inbox" : "Open in Inbox") + '</button>' +
         '<button class="btn del" data-del="' + esc(l._key) + '" type="button">' + ICON.trash + 'Delete</button></div>' +
-      '<div class="next"><small>Suggested next step</small><b>' + esc(nextStepAI(l)) + '</b></div>' +
+      '<div class="next"><small>Suggested next step</small><b>' + esc(buildSummary(l).nextStep) + '</b></div>' +
       '<div class="actions">' + actionBtns(l, social) + '</div>' +
       '<div class="saved"><span style="color:var(--mint)">' + ICON.check + '</span>Saved automatically \u00B7 last chat ' + esc(fdt(lastActive(l))) + '</div>';
 
     var c = $("chat"); if (c && !engaged) c.scrollTop = c.scrollHeight;
-    ensureSummary(l);
   }
 
   /* ---------- inbox ---------- */
@@ -1117,14 +1115,13 @@
         '<span class="pill ' + st + '">' + STATUS_LABEL[st] + '</span><div class="sp"></div>' +
         '<div class="row2" style="display:flex;gap:8px;flex-wrap:wrap">' + actionBtns(c, social) +
         '<button class="btn del" data-del="' + esc(c._key) + '" type="button" title="Delete">' + ICON.trash + '</button></div></div>' +
-      aiStrip(c) +
+      summaryStrip(c) +
       '<div class="ib-body" id="ibBody">' + c.convos.map(function (cv, i) {
         var tr = cv.transcript || [];
         return '<div class="convo-div">Conversation ' + (i + 1) + ' \u00B7 ' + esc(fdt(cv.timestamp)) + '</div>' +
           (tr.length ? tr.map(function (m) { return '<div class="bubble ' + (m.role === "user" ? "user" : "assistant") + '">' + esc(m.text) + '</div>'; }).join("") : '<div class="chat-empty">No messages recorded</div>');
       }).join("") + '</div>';
     var b = $("ibBody"); if (b) b.scrollTop = b.scrollHeight;
-    ensureSummary(c);
   }
 
   /* ---------- helpers ---------- */
@@ -1138,68 +1135,115 @@
     clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove("show"); }, 2400);
   }
 
-  /* ---------- AI summary (Gemini via server) ---------- */
-  function sumKey(c) { return c.convos.map(function (cv) { return cv.id || ""; }).join(",") + "|" + (c.transcript || []).length; }
-  function hasUserMsg(c) { return userMsgs(c).length > 0; }
-  function ensureSummary(c) {
-    if (!c || c.locked || !hasUserMsg(c)) return;
-    var k = sumKey(c);
-    if (state.sumCache[k] || state.sumLoading[k]) return;
-    var ids = c.convos.map(function (cv) { return cv.id; }).filter(Boolean);
-    if (!ids.length) return;
-    state.sumLoading[k] = true;
-    fetch("/api/agent/" + encodeURIComponent(agentId) + "/summary", {
-      method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ key: key, ids: ids })
-    }).then(function (res) {
-      return res.json().catch(function () { return {}; }).then(function (j) { return { ok: res.ok, status: res.status, j: j }; });
-    }).then(function (r) {
-      state.sumCache[k] = (r.ok && r.j.summary) ? { data: r.j.summary } : { error: (r.j && r.j.error) || "unavailable", status: r.status };
-    }).catch(function () {
-      state.sumCache[k] = { error: "Network problem", status: 0 };
-    }).then(function () {
-      delete state.sumLoading[k];
-      var sel = contactByKey(state.selected), ib = contactByKey(state.inboxSel);
-      if (state.page === "leads" && sel && sumKey(sel) === k) renderDetail();
-      if (state.page === "inbox" && ib && sumKey(ib) === k) renderThread();
+  /* ---------- conversation summary (rule-based, no AI) ---------- */
+  // কোন বিষয়ে কথা হয়েছে: customer এর নিজের লেখা message থেকে keyword মিলিয়ে বের করা হয়
+  var TOPICS = [
+    ["Pricing", ["price", "pricing", "cost", "how much", "rate", "fee", "charge", "quote", "\u09A6\u09BE\u09AE", "\u09AE\u09C2\u09B2\u09CD\u09AF", "\u0995\u09A4 \u099F\u09BE\u0995\u09BE", "\u099F\u09BE\u0995\u09BE", "\u0996\u09B0\u099A", "\u0915\u0940\u092E\u0924", "\u0915\u093F\u0924\u0928\u093E", "\u0926\u093E\u092E", "kitna", "kimat"]],
+    ["Booking / reservation", ["book", "booking", "reserve", "reservation", "appointment", "schedule", "\u09AC\u09C1\u0995", "\u09B0\u09BF\u099C\u09BE\u09B0\u09CD\u09AD", "\u0985\u09CD\u09AF\u09BE\u09AA\u09AF\u09BC\u09C7\u09A8\u09CD\u099F\u09AE\u09C7\u09A8\u09CD\u099F", "\u092C\u0941\u0915"]],
+    ["Delivery", ["delivery", "deliver", "shipping", "\u09A1\u09C7\u09B2\u09BF\u09AD\u09BE\u09B0\u09BF", "\u09B6\u09BF\u09AA\u09BF\u0982", "\u0921\u093F\u0932\u0940\u0935\u0930\u0940"]],
+    ["Demo / trial", ["demo", "trial", "sample", "\u09A1\u09C7\u09AE\u09CB", "\u099F\u09CD\u09B0\u09BE\u09AF\u09BC\u09BE\u09B2", "\u0921\u0947\u092E\u094B"]],
+    ["Services & products", ["service", "services", "product", "products", "catalog", "\u09B8\u09BE\u09B0\u09CD\u09AD\u09BF\u09B8", "\u09B8\u09C7\u09AC\u09BE", "\u09AA\u09CD\u09B0\u09CB\u09A1\u09BE\u0995\u09CD\u099F", "\u09AA\u09A3\u09CD\u09AF", "\u0938\u0930\u094D\u0935\u093F\u0938", "\u092A\u094D\u0930\u094B\u0921\u0915\u094D\u091F"]],
+    ["Contact details", ["contact", "phone number", "call me", "whatsapp", "\u09AF\u09CB\u0997\u09BE\u09AF\u09CB\u0997", "\u09AB\u09CB\u09A8", "\u09A8\u09BE\u09AE\u09CD\u09AC\u09BE\u09B0", "\u09A8\u09AE\u09CD\u09AC\u09B0", "\u0938\u0902\u092A\u0930\u094D\u0915", "\u0928\u0902\u092C\u0930"]],
+    ["Location & hours", ["address", "location", "opening", "hours", "timing", "\u09A0\u09BF\u0995\u09BE\u09A8\u09BE", "\u0995\u09CB\u09A5\u09BE\u09AF\u09BC", "\u0996\u09CB\u09B2\u09BE", "\u092A\u0924\u093E", "\u0915\u0939\u093E\u0901"]],
+    ["Payment", ["payment", "bkash", "nagad", "card", "\u09AA\u09C7\u09AE\u09C7\u09A8\u09CD\u099F", "\u09AC\u09BF\u0995\u09BE\u09B6", "\u09A8\u0997\u09A6"]],
+    ["Offers & discounts", ["discount", "offer", "deal", "promo", "\u09A1\u09BF\u09B8\u0995\u09BE\u0989\u09A8\u09CD\u099F", "\u0985\u09AB\u09BE\u09B0", "\u099B\u09BE\u09A1\u09BC", "\u0911\u092B\u0930", "\u0921\u093F\u0938\u094D\u0915\u093E\u0909\u0902\u091F"]],
+    ["Website / app", ["website", "web site", "mobile app", "\u0993\u09AF\u09BC\u09C7\u09AC\u09B8\u09BE\u0987\u099F", "\u0985\u09CD\u09AF\u09BE\u09AA", "\u0935\u0947\u092C\u0938\u093E\u0907\u091F"]]
+  ];
+  var STRONG = ["Pricing", "Booking / reservation", "Delivery", "Demo / trial", "Payment"];
+  var Q_WORDS = ["what", "how", "when", "where", "why", "which", "who", "can you", "could you", "do you", "does", "is there", "are there", "will you",
+    "\u0995\u09BF ", "\u0995\u09C0 ", "\u0995\u09A4", "\u0995\u09C7\u09A8", "\u0995\u09BF\u09AD\u09BE\u09AC\u09C7", "\u0995\u09C0\u09AD\u09BE\u09AC\u09C7", "\u0995\u09CB\u09A5\u09BE\u09AF\u09BC", "\u0995\u09AC\u09C7", "\u09AA\u09BE\u09B0\u09AC\u09C7\u09A8", "\u0986\u099B\u09C7 \u0995\u09BF",
+    "kya", "kitna", "kaise", "kaun", "\u0915\u094D\u092F\u093E", "\u0915\u0948\u0938\u0947", "\u0915\u093F\u0924\u0928\u093E", "\u0915\u094C\u0928"];
+
+  function termHit(text, term) {
+    if (/[^\x00-\x7F]/.test(term)) return text.indexOf(term) > -1;
+    var esc2 = term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return new RegExp("(^|[^a-z])" + esc2 + "(s|es)?([^a-z]|$)", "i").test(text);
+  }
+  function listJoin(a) { return a.length <= 1 ? (a[0] || "") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]; }
+  function trimTo(t, n) { t = String(t || "").replace(/\s+/g, " ").trim(); return t.length > n ? t.slice(0, n - 1) + "\u2026" : t; }
+
+  function nextStepFor(c, topics, level) {
+    var what = {
+      "Pricing": "send a price quote", "Booking / reservation": "confirm their booking", "Delivery": "confirm delivery details",
+      "Demo / trial": "offer a demo", "Payment": "share payment details", "Offers & discounts": "share your current offers",
+      "Services & products": "send your service details", "Location & hours": "share your address and hours", "Website / app": "share website details"
+    }[topics[0]];
+    var phone = (c.phone || "").trim(), email = (c.email || "").trim();
+    if (isSocial(c)) return "Reply on Messenger / Instagram" + (what ? " and " + what : "");
+    if (phone) return what ? "Call and " + what : (level === "high" ? "Call back to close" : "Follow up by phone");
+    if (email) return what ? "Email them to " + what : "Send a follow-up email";
+    return "Ask for a phone number" + (what ? " so you can " + what : "");
+  }
+
+  function buildSummary(c) {
+    var social = isSocial(c), n = c.convos.length, um = userMsgs(c);
+    var texts = um.map(function (m) { return String(m.text || "").trim(); }).filter(Boolean);
+    var lower = texts.map(function (t) { return t.toLowerCase(); });
+
+    // topics (বেশিবার আসা আগে)
+    var found = [];
+    TOPICS.forEach(function (tp) {
+      var cnt = 0;
+      lower.forEach(function (t) { if (tp[1].some(function (term) { return termHit(t, term); })) cnt++; });
+      if (cnt) found.push({ name: tp[0], n: cnt });
     });
-  }
-  function nextStepAI(l) {
-    var e = state.sumCache[sumKey(l)];
-    return (e && e.data && e.data.nextStep) ? e.data.nextStep : nextStep(l);
-  }
-  function aiChips(d) {
-    return '<span class="ai-chip ' + esc(d.intent) + '">' + cap(d.intent) + ' buying intent</span><span class="ai-chip ' + esc(d.sentiment) + '">' + cap(d.sentiment) + ' mood</span>';
-  }
-  function plainSummary(sm, note) {
-    return '<div class="summary"><h4>' + ICON.sparkle + 'Conversation summary</h4><p>' + esc(sm.text) + '</p>' +
-      (sm.tags.length ? '<div class="tags">' + sm.tags.map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join("") + '</div>' : "") + (note || "") + '</div>';
-  }
-  function aiBlock(c, sm) {
-    if (!hasUserMsg(c)) return plainSummary(sm);
-    var k = sumKey(c), e = state.sumCache[k];
-    var head = '<h4>' + ICON.sparkle + 'AI summary<span class="ai-tag">GEMINI</span></h4>';
-    if (e && e.data) {
-      var d = e.data;
-      return '<div class="summary ai">' + head + '<p>' + esc(d.overview) + '</p><div class="ai-chips">' + aiChips(d) + '</div>' +
-        (d.interests && d.interests.length ? '<div class="ai-lbl">Interested in</div><div class="tags" style="margin-top:0">' + d.interests.map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join("") + '</div>' : "") +
-        (d.questions && d.questions.length ? '<div class="ai-lbl">Key questions</div><ul class="ai-q">' + d.questions.map(function (q) { return "<li>" + esc(q) + "</li>"; }).join("") + '</ul>' : "") +
-        '</div>';
+    found.sort(function (a, b) { return b.n - a.n; });
+    var topics = found.map(function (f) { return f.name; }).slice(0, 5);
+
+    // key questions
+    var seen = {}, qs = [];
+    texts.forEach(function (t, i) {
+      if (t.length < 8) return;
+      var l = lower[i], isQ = /[?\uFF1F]/.test(t) || Q_WORDS.some(function (w) { return termHit(l, w) || l.indexOf(w) === 0; });
+      if (!isQ || seen[l]) return;
+      seen[l] = 1; qs.push(trimTo(t, 100));
+    });
+    var questions = qs.slice(0, 4);
+    var said = [];
+    if (!questions.length) {
+      var s2 = {};
+      texts.forEach(function (t) { var l = t.toLowerCase(); if (t.length >= 10 && !s2[l]) { s2[l] = 1; said.push(trimTo(t, 100)); } });
+      said = said.slice(0, 3);
     }
-    if (e && e.error) {
-      var off = e.status === 503;
-      return plainSummary(sm, '<div class="ai-note">' + (off ? "AI summary isn\u2019t set up on the server yet." : "AI summary is unavailable right now.") +
-        (off ? "" : ' <button type="button" data-retry="1">Try again</button>') + '</div>');
-    }
-    return '<div class="summary ai ai-load">' + head + '<div class="sk skeleton"></div><div class="sk skeleton"></div><div class="sk skeleton"></div><div class="ai-note">Reading the conversation\u2026</div></div>';
+
+    var phone = (c.phone || "").trim(), email = (c.email || "").trim();
+    var shared = social ? [] : [phone ? "phone number" : "", email ? "email" : ""].filter(Boolean);
+    var strong = topics.some(function (t) { return STRONG.indexOf(t) > -1; });
+    var level = ((strong && (shared.length || texts.length >= 3)) || (shared.length && texts.length >= 4)) ? "high"
+      : (strong || shared.length || questions.length >= 2 || n >= 2) ? "medium" : "low";
+    if (n >= 2 && level === "low") level = "medium";
+
+    // সারাংশ বাক্য
+    var nm = displayName(c), who = (!c.name || /^anonymous|^social/i.test(nm)) ? "This visitor" : nm;
+    var first = c.convos[0].timestamp, last = c.convos[n - 1].timestamp;
+    var days = Math.round((new Date(last) - new Date(first)) / 86400000);
+    var span = days < 1 ? "on the same day" : "over " + days + " day" + (days === 1 ? "" : "s");
+    var chan = social ? "on Messenger / Instagram" : "with your voice agent";
+    var text = who + (n > 1 ? " came back " + n + " times " + span + " " + chan : " talked " + chan + " once") +
+      ", sending " + plural(texts.length, "message") + ".";
+    if (topics.length) text += " They asked about " + listJoin(topics.slice(0, 3).map(function (t) { return t.toLowerCase(); })) + ".";
+    else if (texts.length) text += " They didn\u2019t ask about a specific topic.";
+    if (!social) text += shared.length ? " They shared their " + listJoin(shared) + "." : " They haven\u2019t shared contact details yet.";
+
+    return { text: text, level: level, topics: topics, questions: questions, said: said, n: n, nextStep: nextStepFor(c, topics, level) };
   }
-  function aiStrip(c) {
+  function sumChips(sm) {
+    return '<span class="ai-chip ' + sm.level + '">' + cap(sm.level) + ' interest</span>' +
+      (sm.n > 1 ? '<span class="ai-chip neutral">' + sm.n + ' conversations</span>' : "");
+  }
+  function summaryBlock(c) {
+    var sm = buildSummary(c);
+    return '<div class="summary"><h4>' + ICON.sparkle + 'Conversation summary</h4><p>' + esc(sm.text) + '</p><div class="ai-chips">' + sumChips(sm) + '</div>' +
+      (sm.topics.length ? '<div class="ai-lbl">Talked about</div><div class="tags" style="margin-top:0">' + sm.topics.map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join("") + '</div>' : "") +
+      (sm.questions.length ? '<div class="ai-lbl">Key questions</div><ul class="ai-q">' + sm.questions.map(function (q) { return "<li>" + esc(q) + "</li>"; }).join("") + '</ul>' : "") +
+      (sm.said.length ? '<div class="ai-lbl">What they said</div><ul class="ai-q">' + sm.said.map(function (q) { return "<li>" + esc(q) + "</li>"; }).join("") + '</ul>' : "") + '</div>';
+  }
+  function summaryStrip(c) {
     if (!hasUserMsg(c)) return "";
-    var e = state.sumCache[sumKey(c)];
-    if (e && e.data) return '<div class="ib-sum"><b class="l">AI summary</b>' + esc(e.data.overview) + '<div class="ai-chips" style="margin-top:8px">' + aiChips(e.data) + '</div></div>';
-    if (e && e.error) return "";
-    return '<div class="ib-sum"><b class="l">AI summary</b><span style="color:var(--ink-3)">Reading the conversation\u2026</span></div>';
+    var sm = buildSummary(c);
+    return '<div class="ib-sum"><b class="l">Summary</b>' + esc(sm.text) + '<div class="ai-chips" style="margin-top:8px">' + sumChips(sm) + '</div></div>';
   }
+  function hasUserMsg(c) { return userMsgs(c).length > 0; }
 
   /* ---------- pages ---------- */
   var PAGES = {
@@ -1554,11 +1598,6 @@
     if (dl) { askDelete(dl.getAttribute("data-del")); return; }
     if (t.id === "dlg" || t.closest("[data-dclose]")) { closeDlg(); return; }
     if (t.closest("[data-dconfirm]")) { doDelete(); return; }
-    if (t.closest("[data-retry]")) {
-      var rc = state.page === "inbox" ? contactByKey(state.inboxSel) : contactByKey(state.selected);
-      if (rc) { delete state.sumCache[sumKey(rc)]; if (state.page === "inbox") renderThread(); else renderDetail(); }
-      return;
-    }
     if (t.closest("#burger")) { $("side").classList.add("open"); $("scrim").classList.add("open"); return; }
     if (t.id === "scrim") { closeSide(); return; }
     var ob = t.closest("[data-inbox]");
