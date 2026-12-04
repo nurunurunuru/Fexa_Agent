@@ -562,6 +562,82 @@
     .row .c-act { display: none; }
   }
 
+
+  /* ====== lead toolbar: date / filters / download / selection ====== */
+  .lead-head { display: flex; align-items: center; justify-content: space-between; gap: 0 12px; flex-wrap: wrap; }
+  .lead-head .tabs { flex: 1 1 auto; min-width: 0; padding-right: 0; }
+  .lead-tools { display: flex; gap: 8px; align-items: center; padding: 0 18px 12px; margin-left: auto; flex-wrap: wrap; }
+  .tool { position: relative; }
+  .tbtn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 12px; border: 1.5px solid var(--line); background: #fff; font-size: 13px; font-weight: 700; color: var(--ink-2); cursor: pointer; white-space: nowrap; transition: border-color .15s, background .15s, color .15s, transform .15s; }
+  .tbtn:hover { border-color: var(--mint-line); color: var(--ink); transform: translateY(-1px); }
+  .tbtn.act { border-color: var(--mint); background: var(--mint-bg); color: var(--mint-dd); }
+  .tbtn .x { font-style: normal; margin-left: 2px; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; background: rgba(5,163,115,.18); font-size: 13px; line-height: 1; }
+  .tbtn .x:hover { background: rgba(5,163,115,.32); }
+  .bdg { font-style: normal; font-size: 11px; font-weight: 800; background: var(--mint-d); color: #fff; border-radius: 99px; padding: 0 7px; }
+  .tbtn.dl { background: linear-gradient(135deg, #14d79b, #05a373); color: #fff; border-color: transparent; box-shadow: 0 8px 18px -10px rgba(5,163,115,.8); }
+  .tbtn.dl:hover { color: #fff; }
+  .pop { position: fixed; top: 0; left: 0; z-index: 60; background: #fff; border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 24px 60px -18px rgba(13,27,42,.38); padding: 16px; animation: rise .2s ease both; max-width: calc(100vw - 32px); }
+  .pop.datep { width: 480px; display: flex; gap: 16px; }
+  .pop.filterp { width: 330px; } .pop.dlp { width: 290px; }
+  .presets { display: flex; flex-direction: column; gap: 2px; width: 128px; flex: none; }
+  .presets button { text-align: left; border: 0; background: transparent; padding: 9px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; color: var(--ink-2); cursor: pointer; }
+  .presets button:hover { background: #f1f7f4; color: var(--ink); }
+  .presets button.on { background: var(--mint-bg); color: var(--mint-dd); }
+  .calw { flex: 1; min-width: 0; }
+  .cal-h { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .cal-h b { font-size: 14px; font-weight: 800; }
+  .cal-h button { width: 30px; height: 30px; border-radius: 10px; border: 1px solid var(--line); background: #fff; cursor: pointer; font-size: 15px; color: var(--ink-2); }
+  .cal-h button:hover { background: #f1f7f4; }
+  .cal-w, .cal-g { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+  .cal-w span { text-align: center; font-size: 11px; font-weight: 800; color: var(--ink-3); padding: 4px 0; }
+  .cd { position: relative; height: 40px; border: 0; background: transparent; border-radius: 11px; cursor: pointer; font-size: 13px; font-weight: 700; color: var(--ink-3); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; line-height: 1.15; }
+  .cd:hover { background: #eef6f2; }
+  .cd i { font-style: normal; font-size: 10px; font-weight: 800; color: var(--mint-d); height: 11px; }
+  .cd.has { background: #f1faf6; color: var(--ink); }
+  .cd.mid { background: var(--mint-bg); border-radius: 0; color: var(--mint-dd); }
+  .cd.sel { background: var(--mint-d); color: #fff; } .cd.sel i { color: #d9fff0; }
+  .cd.today { box-shadow: inset 0 0 0 1.5px var(--mint); }
+  .cd.blank { visibility: hidden; pointer-events: none; }
+  .cal-f { margin-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--ink-3); font-weight: 600; }
+  .cal-f .btn { padding: 7px 14px; font-size: 12.5px; }
+  .fg { margin-bottom: 14px; } .fg:last-child { margin-bottom: 0; }
+  .fg h5 { margin: 0 0 8px; font-size: 11px; letter-spacing: .09em; text-transform: uppercase; color: var(--ink-3); font-weight: 800; }
+  .fch { display: flex; flex-wrap: wrap; gap: 6px; }
+  .fchip { border: 1.5px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 13px; font-size: 12.5px; font-weight: 700; color: var(--ink-2); cursor: pointer; }
+  .fchip:hover { border-color: var(--mint-line); } .fchip.on { background: var(--mint-bg); border-color: var(--mint); color: var(--mint-dd); }
+  .dlp h5 { margin: 0 0 12px; font-size: 13px; font-weight: 800; }
+  .dlopt { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; border: 1.5px solid var(--line); background: #fff; border-radius: 14px; padding: 12px 14px; margin-bottom: 8px; cursor: pointer; transition: border-color .15s, background .15s; }
+  .dlopt:last-child { margin-bottom: 0; } .dlopt:hover:not([disabled]) { border-color: var(--mint); background: #f6fdf9; } .dlopt[disabled] { opacity: .5; cursor: not-allowed; }
+  .dlopt .ic { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; flex: none; font-size: 11px; font-weight: 800; letter-spacing: .03em; }
+  .dlopt .ic.csv { background: #e6f2fb; color: #0b6a8d; } .dlopt .ic.xl { background: #e3f6ec; color: #11803f; }
+  .dlopt b { display: block; font-size: 13.5px; font-weight: 800; color: var(--ink); } .dlopt small { display: block; font-size: 12px; color: var(--ink-3); font-weight: 500; margin-top: 1px; }
+  .fnote { padding: 9px 18px; font-size: 12.5px; font-weight: 600; color: var(--ink-2); background: #fbfdfc; border-top: 1px solid var(--line); display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .fnote .lnk { margin-left: auto; border: 0; background: none; color: var(--mint-d); font-weight: 800; cursor: pointer; font-size: 12.5px; }
+  .bulk { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 10px 18px; background: #e9f8f1; border-top: 1px solid var(--mint-line); border-bottom: 1px solid var(--mint-line); font-size: 13px; font-weight: 800; color: var(--mint-dd); animation: rise .2s ease both; }
+  .bulk .bk-n { margin-right: auto; display: flex; align-items: center; gap: 8px; }
+  .bulk button { border: 1px solid var(--mint-line); background: #fff; color: var(--mint-dd); border-radius: 10px; padding: 7px 13px; font-size: 12.5px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+  .bulk button:hover { border-color: var(--mint); }
+  .bulk button.bd { color: #b42318; border-color: #f3c3c3; background: #fff6f6; }
+  .bulk button.bc { border-color: transparent; background: transparent; color: var(--ink-2); }
+  .cbx { -webkit-appearance: none; appearance: none; width: 18px; height: 18px; border-radius: 6px; border: 1.8px solid #b9cbc4; background: #fff; cursor: pointer; display: grid; place-content: center; margin: 0; transition: background .12s, border-color .12s; }
+  .cbx:hover { border-color: var(--mint); }
+  .cbx:checked, .cbx:indeterminate { background: var(--mint-d); border-color: var(--mint-d); }
+  .cbx:checked::after { content: ""; width: 5px; height: 9px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg) translate(-1px, -1px); }
+  .cbx:indeterminate::after { content: ""; width: 9px; height: 2px; background: #fff; border-radius: 2px; }
+  .c-sel { display: flex; align-items: center; justify-content: center; align-self: stretch; cursor: pointer; }
+  .row.picked { background: #eef9f4; }
+  .row.picked.sel { background: #e3f5ec; }
+  .dcell b { display: block; font-size: 12.8px; font-weight: 700; } .dcell small { display: block; font-size: 11.5px; color: var(--ink-3); font-weight: 600; margin-top: 1px; }
+  .main { grid-template-columns: minmax(0, 1.9fr) minmax(340px, 1fr); }
+  .thead, .row { grid-template-columns: 38px minmax(150px, 1.5fr) minmax(92px, .9fr) minmax(84px, .8fr) minmax(88px, .9fr) minmax(102px, 1fr) 32px; padding-left: 6px; padding-right: 12px; gap: 8px; }
+  .src, .dcell b, .dcell small, .pill { white-space: nowrap; }
+  .src svg { flex: none; }
+  @media (max-width: 900px) {
+    .pop, .pop.datep, .pop.filterp, .pop.dlp { left: 12px !important; right: 12px !important; top: auto !important; bottom: 12px !important; width: auto !important; max-height: 85vh; overflow-y: auto; }
+    .pop.datep { flex-direction: column; }
+    .presets { flex-direction: row; flex-wrap: wrap; width: auto; }
+  }
+
   /* ---------- responsive ---------- */
   @media (max-width: 1080px) {
     .kpis { grid-template-columns: repeat(2, 1fr); }
@@ -580,6 +656,13 @@
   }
   @media (max-width: 420px) {
     .kpis { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 720px) {
+    .thead { display: none; }
+    .row { grid-template-columns: 34px 1fr auto; row-gap: 6px; padding-left: 4px; }
+    .row .c-src, .row .c-score, .row .c-act { display: none; }
+    .row .c-date { grid-column: 2 / 4; }
+    .lead-head { padding-right: 0; } .lead-tools { padding: 0 14px 10px; }
   }
 </style>
 </head>
@@ -626,9 +709,10 @@
     <section class="page" id="page-leads" hidden>
       <section class="main" id="leadsMain">
         <div class="card" id="listCard">
-          <div class="tabs" id="tabs"></div>
+          <div class="lead-head"><div class="tabs" id="tabs"></div><div class="lead-tools" id="leadTools"></div></div>
+          <div id="leadBar"></div>
           <div class="thead">
-            <div>Lead</div><div>Source</div><div>Status</div><div>Score</div><div>Active</div><div></div>
+            <div class="c-sel"><input type="checkbox" class="cbx" id="selAll" aria-label="Select all leads" /></div><div>Lead</div><div>Source</div><div>Status</div><div>Score</div><div>Date</div><div></div>
           </div>
           <div class="rows" id="rows">
             <div style="padding:16px 20px;display:grid;gap:12px">
@@ -677,7 +761,7 @@
   var key = params.get("key");
 
   var $ = function (id) { return document.getElementById(id); };
-  var state = { leads: [], contacts: [], view: "overview", page: "overview", loaded: false, dlg: null, inboxSel: null, filter: "all", q: "", selected: null, siteName: "", sig: "", anim: true,
+  var state = { leads: [], contacts: [], view: "overview", page: "overview", loaded: false, dlg: null, sel: {}, selLast: null, viewKeys: [], dateFrom: "", dateTo: "", dp: { month: null, picking: false }, pop: null, fSource: "all", fContact: "all", fInterest: "all", inboxSel: null, filter: "all", q: "", selected: null, siteName: "", sig: "", anim: true,
     billing: null, payments: [], config: null, modal: { open: false, plan: null, method: null, done: false, busy: false, err: "" } };
 
   function esc(s) {
@@ -700,6 +784,9 @@
     phone: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>',
     sparkle: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.7 1.8L21.5 17.5l-1.8.7L19 20l-.7-1.8-1.8-.7 1.8-.7z"/></svg>',
     wa: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 9.5c.3 2 2.5 4.2 4.5 4.5l1.2-1.1-1.8-1.2-.8.6c-.6-.3-1.3-1-1.6-1.6l.6-.8L10 8.7z"/></svg>',
+    cal: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>',
+    filt: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg>',
+    dl: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>',
     trash: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"/></svg>',
     lock: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
     bolt: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>',
@@ -964,52 +1051,351 @@
     if (hay.indexOf(q) > -1) return true;
     return (c.transcript || []).some(function (m) { return (m.text || "").toLowerCase().indexOf(q) > -1; });
   }
-  function filtered() {
-    return state.contacts.filter(function (c) {
-      if (state.filter !== "all" && status(c) !== state.filter) return false;
-      return matchQ(c);
-    });
+  var _smMemo = {};
+  function summaryOf(c) {
+    var k = c._key + "|" + (c.transcript || []).length + "|" + c.convos.length;
+    return _smMemo[k] || (_smMemo[k] = buildSummary(c));
   }
+
+  /* date range (local dates, "YYYY-MM-DD") */
+  function pad2(n) { return n < 10 ? "0" + n : "" + n; }
+  function dk(d) { return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
+  function parseDk(x) { var p = x.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function convoDay(cv) { var t = new Date(cv.timestamp); return isNaN(t) ? "" : dk(t); }
+  function inRange(day) { return !state.dateFrom || (day >= state.dateFrom && day <= state.dateTo); }
+  function matchDate(c) {
+    if (!state.dateFrom) return true;
+    return c.convos.some(function (cv) { var d = convoDay(cv); return d && inRange(d); });
+  }
+  function activeFilterCount() { return (state.fSource !== "all" ? 1 : 0) + (state.fContact !== "all" ? 1 : 0) + (state.fInterest !== "all" ? 1 : 0); }
+  function matchFilters(c) {
+    if (!activeFilterCount()) return true;
+    if (c.locked) return false;
+    var social = isSocial(c), ph = !social && !!(c.phone || "").trim(), em = !social && !!(c.email || "").trim();
+    if (state.fSource === "voice" && social) return false;
+    if (state.fSource === "social" && !social) return false;
+    if (state.fContact === "phone" && !ph) return false;
+    if (state.fContact === "email" && !em) return false;
+    if (state.fContact === "none" && (ph || em)) return false;
+    if (state.fInterest !== "all" && summaryOf(c).level !== state.fInterest) return false;
+    return true;
+  }
+  function baseList() {
+    return state.contacts.filter(function (c) { return matchQ(c) && matchDate(c) && matchFilters(c); });
+  }
+  function filtered() {
+    return baseList().filter(function (c) { return state.filter === "all" || status(c) === state.filter; });
+  }
+  function onViewChange() {
+    state.sel = {}; state.selLast = null;
+    renderTabs(); renderRows();
+  }
+
   function renderTabs() {
-    var counts = { all: state.contacts.length, new: 0, engaged: 0, locked: 0 };
-    state.contacts.forEach(function (c) { counts[status(c)]++; });
+    var counts = { all: 0, new: 0, engaged: 0, locked: 0 };
+    baseList().forEach(function (c) { counts.all++; counts[status(c)]++; });
     var defs = [["all", "All"], ["new", "New"], ["engaged", "Engaged"]];
-    if (counts.locked) defs.push(["locked", "Locked"]);
-    if (state.filter === "locked" && !counts.locked) state.filter = "all";
+    if (state.contacts.some(function (c) { return c.locked; })) defs.push(["locked", "Locked"]);
     $("tabs").innerHTML = defs.map(function (d) {
       return '<button class="tab' + (state.filter === d[0] ? " active" : "") + '" data-f="' + d[0] + '">' +
         d[1] + ' <span class="n">' + counts[d[0]] + '</span></button>';
     }).join("");
   }
+
+  function dateCell(c) {
+    var iso = lastActive(c);
+    if (state.dateFrom && !c.locked) { // তারিখ filter থাকলে ওই range এর সবচেয়ে নতুন conversation দেখানো হয়
+      var inR = c.convos.filter(function (cv) { var d = convoDay(cv); return d && inRange(d); });
+      if (inR.length) iso = inR[inR.length - 1].timestamp;
+    }
+    return '<div class="dcell"><b>' + esc(fdt(iso)) + '</b><small>' + rel(iso) + '</small></div>';
+  }
+
   function renderRows() {
+    // হারিয়ে যাওয়া customer এর selection বাদ
+    Object.keys(state.sel).forEach(function (k) { if (!contactByKey(k)) delete state.sel[k]; });
     var list = filtered();
+    state.viewKeys = list.filter(function (c) { return !c.locked; }).map(function (c) { return c._key; });
+    var done = function () { syncSelection(); };
+
     if (!state.contacts.length) {
       $("rows").innerHTML = '<div class="state">No one has spoken to the agent yet. New leads will show up here the moment a call ends.</div>';
-      return;
+      return done();
     }
     if (!list.length) {
-      $("rows").innerHTML = '<div class="state">' + (state.filter === "engaged" ? "No returning customers yet. Customers who come back more than once will appear here." : "No leads match.") + '</div>';
-      return;
+      var filt = state.dateFrom || activeFilterCount() || state.q;
+      $("rows").innerHTML = '<div class="state">' + (filt ? "No leads match these filters." : state.filter === "engaged" ? "No returning customers yet. Customers who come back more than once will appear here." : "No leads match.") + '</div>';
+      return done();
     }
     $("rows").innerHTML = list.map(function (l, i) {
       var st = status(l), sc = score(l), social = isSocial(l), locked = !!l.locked;
       var id = l._key;
       var srcCell = locked ? '<span style="color:var(--ink-3)">\u2014</span>'
-        : (social ? ICON.msg + "Messenger/IG" : ICON.mic + "AI Voice");
+        : (social ? ICON.msg + "Messenger" : ICON.mic + "AI Voice");
       var scoreCell = locked ? '<span style="color:var(--ink-3)">\u2014</span>'
         : '<div class="bar"><i style="width:' + sc + '%"></i></div><em>' + sc + '</em>';
       var xn = st === "engaged" ? '<span class="xn">\u00D7' + l.convos.length + '</span>' : "";
       return '<div class="row' + (state.selected === id ? " sel" : "") + (locked ? " locked" : "") + '" data-id="' + esc(id) + '" tabindex="0" role="button" ' +
         (state.anim ? 'style="animation: rise .45s ease both; animation-delay:' + Math.min(i, 12) * 45 + 'ms"' : '') + '>' +
+        '<div class="c-sel">' + (locked ? "" : '<input type="checkbox" class="cbx" data-sel="1" aria-label="Select lead">') + '</div>' +
         '<div class="who"><div class="avatar" style="background:' + grad(l) + '">' + esc(initials(l)) + '</div>' +
           '<div class="who-t"><b>' + esc(displayName(l)) + xn + '</b><span>' + esc(subLine(l)) + '</span></div></div>' +
         '<div class="src c-src ' + (social ? "social" : "") + '">' + srcCell + '</div>' +
         '<div class="c-st"><span class="pill ' + st + '">' + STATUS_LABEL[st] + '</span></div>' +
         '<div class="score c-score">' + scoreCell + '</div>' +
-        '<div class="when">' + ICON.clock + rel(lastActive(l)) + '</div>' +
+        '<div class="c-date">' + dateCell(l) + '</div>' +
         '<div class="c-act">' + (locked ? "" : '<button class="trash" data-del="' + esc(id) + '" title="Delete" type="button">' + ICON.trash + '</button>') + '</div></div>';
     }).join("");
     state.anim = false;
+    done();
+  }
+
+  /* ---------- selection ---------- */
+  function selKeys() { return Object.keys(state.sel).filter(function (k) { return state.sel[k] && contactByKey(k); }); }
+  function clearSel() { state.sel = {}; state.selLast = null; syncSelection(); }
+  function toggleSel(key, shift) {
+    var keys = state.viewKeys || [];
+    if (shift && state.selLast && keys.indexOf(state.selLast) > -1 && keys.indexOf(key) > -1) {
+      var a = keys.indexOf(state.selLast), b = keys.indexOf(key), lo = Math.min(a, b), hi = Math.max(a, b), on = !state.sel[key];
+      for (var i = lo; i <= hi; i++) { if (on) state.sel[keys[i]] = true; else delete state.sel[keys[i]]; }
+    } else if (state.sel[key]) delete state.sel[key];
+    else state.sel[key] = true;
+    state.selLast = key;
+    syncSelection();
+  }
+  function toggleAll() {
+    var keys = state.viewKeys || [], all = keys.length && keys.every(function (k) { return state.sel[k]; });
+    keys.forEach(function (k) { if (all) delete state.sel[k]; else state.sel[k] = true; });
+    syncSelection();
+  }
+  function syncSelection() {
+    document.querySelectorAll("#rows .row").forEach(function (r) {
+      var k = r.getAttribute("data-id"), on = !!state.sel[k];
+      r.classList.toggle("picked", on);
+      var cb = r.querySelector("[data-sel]"); if (cb) cb.checked = on;
+    });
+    var keys = state.viewKeys || [], n = keys.filter(function (k) { return state.sel[k]; }).length;
+    var sa = $("selAll");
+    if (sa) { sa.checked = keys.length > 0 && n === keys.length; sa.indeterminate = n > 0 && n < keys.length; sa.disabled = !keys.length; }
+    renderLeadBar(); renderTools();
+  }
+
+  /* ---------- toolbar: date / filters / download ---------- */
+  function fmtD(d, y) { return d.toLocaleDateString("en-GB", y ? { day: "numeric", month: "short", year: "numeric" } : { day: "numeric", month: "short" }); }
+  function dateLabel() {
+    if (!state.dateFrom) return "All dates";
+    var a = parseDk(state.dateFrom), b = parseDk(state.dateTo);
+    if (state.dateFrom === state.dateTo) return state.dateFrom === dk(new Date()) ? "Today" : fmtD(a, true);
+    return fmtD(a) + " \u2013 " + fmtD(b, true);
+  }
+  function datePop() {
+    var today = new Date();
+    var counts = {}, latest = "";
+    state.leads.forEach(function (l) { if (l.locked) return; var d = convoDay(l); if (d) { counts[d] = (counts[d] || 0) + 1; if (d > latest) latest = d; } });
+    if (!state.dp.month) {
+      // এই মাসে lead না থাকলে সবচেয়ে নতুন lead এর মাসে calendar খোলা হয়
+      var thisMonth = today.getFullYear() + "-" + pad2(today.getMonth() + 1);
+      var base = (latest && !Object.keys(counts).some(function (k) { return k.indexOf(thisMonth) === 0; })) ? parseDk(latest) : today;
+      state.dp.month = new Date(base.getFullYear(), base.getMonth(), 1);
+    }
+    var m = state.dp.month, y = m.getFullYear(), mo = m.getMonth();
+    var first = new Date(y, mo, 1).getDay(), days = new Date(y, mo + 1, 0).getDate(), tk = dk(today);
+    var cells = "";
+    for (var b = 0; b < first; b++) cells += '<span class="cd blank"></span>';
+    for (var d = 1; d <= days; d++) {
+      var key = y + "-" + pad2(mo + 1) + "-" + pad2(d), n = counts[key] || 0;
+      var cls = "cd" + (n ? " has" : "") + (key === tk ? " today" : "");
+      if (state.dateFrom) {
+        if (key === state.dateFrom || key === state.dateTo) cls += " sel";
+        else if (key > state.dateFrom && key < state.dateTo) cls += " mid";
+      }
+      cells += '<button type="button" class="' + cls + '" data-day="' + key + '" title="' + (n ? plural(n, "lead") : "No leads") + '"><span>' + d + '</span><i>' + (n || "") + '</i></button>';
+    }
+    var pre = function (id, label) { return '<button type="button" data-preset="' + id + '" class="' + (presetActive(id) ? "on" : "") + '">' + label + '</button>'; };
+    return '<div class="pop datep"><div class="presets">' + pre("today", "Today") + pre("yesterday", "Yesterday") + pre("7", "Last 7 days") + pre("30", "Last 30 days") + pre("month", "This month") + pre("all", "All dates") + '</div>' +
+      '<div class="calw"><div class="cal-h"><button type="button" data-month="-1" aria-label="Previous month">\u2039</button><b>' + m.toLocaleDateString("en-GB", { month: "long", year: "numeric" }) + '</b><button type="button" data-month="1" aria-label="Next month">\u203A</button></div>' +
+      '<div class="cal-w"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div><div class="cal-g">' + cells + '</div>' +
+      '<div class="cal-f"><span>' + (state.dp.picking ? "Now click an end date" : "Click a day \u00B7 click another for a range") + '</span><button type="button" class="btn primary" data-popclose="1">Done</button></div></div></div>';
+  }
+  function presetRange(id) {
+    var t = new Date(), td = new Date(t.getFullYear(), t.getMonth(), t.getDate());
+    var off = function (n) { return new Date(td.getFullYear(), td.getMonth(), td.getDate() - n); };
+    if (id === "today") return [dk(td), dk(td)];
+    if (id === "yesterday") return [dk(off(1)), dk(off(1))];
+    if (id === "7") return [dk(off(6)), dk(td)];
+    if (id === "30") return [dk(off(29)), dk(td)];
+    if (id === "month") return [dk(new Date(td.getFullYear(), td.getMonth(), 1)), dk(td)];
+    return ["", ""];
+  }
+  function presetActive(id) { var r = presetRange(id); return r[0] === state.dateFrom && r[1] === state.dateTo; }
+  function applyPreset(id) {
+    var r = presetRange(id);
+    state.dateFrom = r[0]; state.dateTo = r[1]; state.dp.picking = false; state.pop = null;
+    state.dp.month = r[0] ? new Date(parseDk(r[0]).getFullYear(), parseDk(r[0]).getMonth(), 1) : null;
+    onViewChange();
+  }
+  function pickDay(key) {
+    if (!state.dp.picking) { state.dateFrom = key; state.dateTo = key; state.dp.picking = true; }
+    else {
+      var a = state.dateFrom;
+      if (key < a) { state.dateFrom = key; state.dateTo = a; } else state.dateTo = key;
+      state.dp.picking = false;
+    }
+    onViewChange();
+  }
+  function filterPop() {
+    var grp = function (title, field, opts) {
+      return '<div class="fg"><h5>' + title + '</h5><div class="fch">' + opts.map(function (o) {
+        return '<button type="button" class="fchip' + (state[field] === o[0] ? " on" : "") + '" data-fs="' + field + ":" + o[0] + '">' + o[1] + '</button>';
+      }).join("") + '</div></div>';
+    };
+    return '<div class="pop filterp">' +
+      grp("Source", "fSource", [["all", "Any"], ["voice", "Voice call"], ["social", "Messenger / IG"]]) +
+      grp("Contact info", "fContact", [["all", "Any"], ["phone", "Has phone"], ["email", "Has email"], ["none", "No contact"]]) +
+      grp("Interest level", "fInterest", [["all", "Any"], ["high", "High"], ["medium", "Medium"], ["low", "Low"]]) +
+      '<div class="cal-f" style="margin-top:14px"><button type="button" class="btn sm" data-fclear="1">Clear all</button><button type="button" class="btn primary sm" data-popclose="1">Done</button></div></div>';
+  }
+  function dlPop(n, count) {
+    return '<div class="pop dlp"><h5>' + (n ? plural(n, "selected lead") : plural(count, "lead") + " in current view") + '</h5>' +
+      '<button type="button" class="dlopt" data-dl="csv"' + (count ? "" : " disabled") + '><span class="ic csv">CSV</span><span><b>CSV file</b><small>Opens in Excel, Google Sheets</small></span></button>' +
+      '<button type="button" class="dlopt" data-dl="xlsx"' + (count ? "" : " disabled") + '><span class="ic xl">XLS</span><span><b>Excel file (.xlsx)</b><small>Formatted, keeps phone numbers</small></span></button></div>';
+  }
+  function renderTools() {
+    var el = $("leadTools"); if (!el) return;
+    var n = selKeys().length, f = activeFilterCount();
+    var count = n || filtered().filter(function (c) { return !c.locked; }).length;
+    el.innerHTML =
+      '<div class="tool"><button type="button" class="tbtn' + (state.dateFrom ? " act" : "") + '" data-pop="date">' + ICON.cal + '<span>' + esc(dateLabel()) + '</span>' + (state.dateFrom ? '<i class="x" data-dclear="1" title="Clear date">\u00D7</i>' : "") + '</button>' + (state.pop === "date" ? datePop() : "") + '</div>' +
+      '<div class="tool"><button type="button" class="tbtn' + (f ? " act" : "") + '" data-pop="filter">' + ICON.filt + 'Filters' + (f ? '<em class="bdg">' + f + '</em>' : "") + '</button>' + (state.pop === "filter" ? filterPop() : "") + '</div>' +
+      '<div class="tool"><button type="button" class="tbtn dl" data-pop="dl">' + ICON.dl + 'Download</button>' + (state.pop === "dl" ? dlPop(n, count) : "") + '</div>';
+    placePop();
+  }
+  function placePop() {
+    var pop = document.querySelector("#leadTools .pop"); if (!pop) return;
+    if (window.matchMedia("(max-width: 900px)").matches) return;
+    var btn = pop.parentNode.querySelector(".tbtn"), r = btn.getBoundingClientRect();
+    var w = pop.offsetWidth, h = pop.offsetHeight;
+    var left = pop.classList.contains("datep") ? r.left : r.right - w;
+    left = Math.max(12, Math.min(left, window.innerWidth - w - 12));
+    var top = r.bottom + 8;
+    if (top + h > window.innerHeight - 12 && r.top - 8 - h > 12) top = r.top - 8 - h;
+    pop.style.left = left + "px"; pop.style.top = top + "px";
+  }
+  function clearAllFilters() {
+    state.dateFrom = state.dateTo = ""; state.dp.picking = false;
+    state.fSource = state.fContact = state.fInterest = "all";
+    onViewChange();
+  }
+  function renderLeadBar() {
+    var el = $("leadBar"); if (!el) return;
+    var n = selKeys().length, html = "";
+    var narrowed = state.dateFrom || activeFilterCount();
+    if (narrowed) {
+      var shown = filtered().filter(function (c) { return !c.locked; }).length, tot = state.contacts.filter(function (c) { return !c.locked; }).length;
+      var bits = [];
+      if (state.dateFrom) bits.push(ICON.cal.replace('width="16" height="16"', 'width="13" height="13"') + " " + esc(dateLabel()));
+      if (state.fSource !== "all") bits.push(state.fSource === "voice" ? "Voice call" : "Messenger / IG");
+      if (state.fContact !== "all") bits.push({ phone: "Has phone", email: "Has email", none: "No contact info" }[state.fContact]);
+      if (state.fInterest !== "all") bits.push(cap(state.fInterest) + " interest");
+      html += '<div class="fnote"><span>Showing <b>' + shown + '</b> of ' + tot + ' customers</span><span style="color:var(--ink-3)">\u00B7</span><span>' + bits.join(" \u00B7 ") + '</span><button type="button" class="lnk" data-fclear="1">Clear all</button></div>';
+    }
+    if (n) {
+      html += '<div class="bulk"><span class="bk-n">' + ICON.check.replace('width="17" height="17"', 'width="18" height="18"') + ' ' + n + ' selected</span>' +
+        '<button type="button" data-dl="csv">' + ICON.dl + 'CSV</button><button type="button" data-dl="xlsx">' + ICON.dl + 'Excel</button>' +
+        '<button type="button" class="bd" data-bdel="1">' + ICON.trash + 'Delete</button><button type="button" class="bc" data-bclear="1">Clear</button></div>';
+    }
+    el.innerHTML = html;
+  }
+
+  /* ---------- export (CSV / real .xlsx, no libraries) ---------- */
+  var HEAD = ["First contact", "Last active", "Name", "Phone", "Email", "Messenger ID", "Source", "Status", "Conversations", "Customer messages", "Score", "Interest", "Topics", "Key questions", "Summary", "Suggested next step", "Chat transcript"];
+  var NUMCOLS = { 8: 1, 9: 1, 10: 1 };
+  function tsText(iso) { var d = new Date(iso); return isNaN(d) ? "" : dk(d) + " " + pad2(d.getHours()) + ":" + pad2(d.getMinutes()); }
+  function transcriptText(c) {
+    var out = c.convos.map(function (cv, i) {
+      var lines = (cv.transcript || []).map(function (m) { return (m.role === "user" ? "Customer: " : "Agent: ") + String(m.text || "").replace(/\s+/g, " ").trim(); });
+      return "[Conversation " + (i + 1) + " \u00B7 " + tsText(cv.timestamp) + "]\n" + lines.join("\n");
+    }).join("\n\n");
+    return out.length > 30000 ? out.slice(0, 30000) + "\n[\u2026 truncated]" : out;
+  }
+  function rowOf(c) {
+    var sm = summaryOf(c), social = isSocial(c);
+    return [tsText(c.convos[0].timestamp), tsText(lastActive(c)), social ? "" : (c.name || ""), social ? "" : (c.phone || ""), social ? "" : (c.email || ""), social ? (c.email || "") : "",
+      social ? "Messenger / Instagram" : "Voice call", STATUS_LABEL[status(c)], c.convos.length, userMsgs(c).length, score(c), cap(sm.level),
+      sm.topics.join(", "), sm.questions.join(" | "), sm.text, sm.nextStep, transcriptText(c)];
+  }
+  function csvCell(v, isNum) {
+    var t = String(v == null ? "" : v);
+    if (!isNum && /^[=+\-@\t\r]/.test(t)) t = "'" + t; // Excel formula injection থেকে সুরক্ষা
+    return '"' + t.replace(/"/g, '""') + '"';
+  }
+  function csvBlob(rows) {
+    var body = rows.map(function (r, ri) { return r.map(function (v, ci) { return csvCell(v, ri > 0 && NUMCOLS[ci]); }).join(","); }).join("\r\n");
+    return new Blob(["\uFEFF" + body], { type: "text/csv;charset=utf-8" });
+  }
+  var CRC_T = (function () { var t = [], c, n, k; for (n = 0; n < 256; n++) { c = n; for (k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1); t[n] = c >>> 0; } return t; })();
+  function crc32(b) { var c = 0xFFFFFFFF; for (var i = 0; i < b.length; i++) c = CRC_T[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+  function zipBlob(files, mime) {
+    var enc = new TextEncoder(), parts = [], central = [], offset = 0, now = new Date();
+    var time = (now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1);
+    var date = ((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate();
+    files.forEach(function (f) {
+      var name = enc.encode(f.name), data = enc.encode(f.text), crc = crc32(data), size = data.length;
+      var lh = new Uint8Array(30 + name.length), v = new DataView(lh.buffer);
+      v.setUint32(0, 0x04034b50, true); v.setUint16(4, 20, true); v.setUint16(6, 0x0800, true); v.setUint16(8, 0, true);
+      v.setUint16(10, time, true); v.setUint16(12, date, true); v.setUint32(14, crc, true); v.setUint32(18, size, true); v.setUint32(22, size, true);
+      v.setUint16(26, name.length, true); v.setUint16(28, 0, true); lh.set(name, 30);
+      var ch = new Uint8Array(46 + name.length), w = new DataView(ch.buffer);
+      w.setUint32(0, 0x02014b50, true); w.setUint16(4, 20, true); w.setUint16(6, 20, true); w.setUint16(8, 0x0800, true); w.setUint16(10, 0, true);
+      w.setUint16(12, time, true); w.setUint16(14, date, true); w.setUint32(16, crc, true); w.setUint32(20, size, true); w.setUint32(24, size, true);
+      w.setUint16(28, name.length, true); w.setUint32(42, offset, true); ch.set(name, 46);
+      parts.push(lh, data); central.push(ch); offset += lh.length + size;
+    });
+    var cdSize = central.reduce(function (n, c) { return n + c.length; }, 0), end = new Uint8Array(22), e = new DataView(end.buffer);
+    e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, cdSize, true); e.setUint32(16, offset, true);
+    return new Blob(parts.concat(central, [end]), { type: mime });
+  }
+  function xe(t) { return String(t == null ? "" : t).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function colName(i) { var n = "", x = i; do { n = String.fromCharCode(65 + (x % 26)) + n; x = Math.floor(x / 26) - 1; } while (x >= 0); return n; }
+  function xlsxBlob(rows) {
+    var widths = [17, 17, 22, 18, 26, 16, 20, 11, 14, 17, 8, 10, 28, 42, 62, 40, 90];
+    var sheet = rows.map(function (r, ri) {
+      var cells = r.map(function (v, ci) {
+        var ref = colName(ci) + (ri + 1);
+        if (ri > 0 && NUMCOLS[ci] && v !== "") return '<c r="' + ref + '"><v>' + Number(v) + '</v></c>';
+        var t = String(v == null ? "" : v); if (t.length > 32000) t = t.slice(0, 32000);
+        return '<c r="' + ref + '" t="inlineStr" s="' + (ri === 0 ? 1 : 2) + '"><is><t xml:space="preserve">' + xe(t) + '</t></is></c>';
+      }).join("");
+      return '<row r="' + (ri + 1) + '"' + (ri === 0 ? ' ht="24" customHeight="1"' : "") + '>' + cells + '</row>';
+    }).join("");
+    var NS = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"';
+    var files = [
+      { name: "[Content_Types].xml", text: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>' },
+      { name: "_rels/.rels", text: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>' },
+      { name: "xl/workbook.xml", text: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook ' + NS + ' xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Leads" sheetId="1" r:id="rId1"/></sheets></workbook>' },
+      { name: "xl/_rels/workbook.xml.rels", text: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>' },
+      { name: "xl/styles.xml", text: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet ' + NS + '><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF05A373"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="center"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>' },
+      { name: "xl/worksheets/sheet1.xml", text: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet ' + NS + '><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>' +
+        widths.map(function (w, i) { return '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + w + '" customWidth="1"/>'; }).join("") +
+        '</cols><sheetData>' + sheet + '</sheetData><autoFilter ref="A1:' + colName(HEAD.length - 1) + rows.length + '"/></worksheet>' }
+    ];
+    return zipBlob(files, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+  }
+  function saveBlob(blob, name) {
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+  }
+  function doExport(fmt) {
+    var keys = selKeys();
+    var list = (keys.length ? keys.map(contactByKey) : filtered()).filter(function (c) { return c && !c.locked; });
+    if (!list.length) { toast("Nothing to download"); return; }
+    var rows = [HEAD].concat(list.map(rowOf));
+    var base = "leads-" + (state.dateFrom ? (state.dateFrom === state.dateTo ? state.dateFrom : state.dateFrom + "_to_" + state.dateTo) : dk(new Date()));
+    saveBlob(fmt === "csv" ? csvBlob(rows) : xlsxBlob(rows), base + (fmt === "csv" ? ".csv" : ".xlsx"));
+    state.pop = null; renderTools();
+    toast("Downloaded " + plural(list.length, "lead"));
   }
 
   /* ---------- shared bits ---------- */
@@ -1435,16 +1821,19 @@
   }
 
   /* ---------- delete ---------- */
-  function askDelete(k) {
-    var c = contactByKey(k); if (!c || c.locked) return;
-    var n = c.convos.length;
-    state.dlg = { key: k, busy: false };
+  function askDeleteKeys(keys) {
+    var cs = keys.map(contactByKey).filter(function (c) { return c && !c.locked; });
+    if (!cs.length) return;
+    var convos = cs.reduce(function (n, c) { return n + c.convos.length; }, 0);
+    state.dlg = { keys: cs.map(function (c) { return c._key; }), busy: false };
+    var title = cs.length === 1 ? "Delete " + displayName(cs[0]) + "?" : "Delete " + cs.length + " customers?";
     var d = $("dlg"); d.classList.add("open");
     d.innerHTML = '<div class="modal sm"><div class="dlg-ico">' + ICON.trash.replace('width="16" height="16"', 'width="24" height="24"') + '</div>' +
-      '<h3 class="dlg-t">Delete ' + esc(displayName(c)) + '?</h3>' +
-      '<p class="dlg-p">This permanently removes their name, contact details and ' + plural(n, "conversation") + '. The lead will still count toward your package usage.</p>' +
-      '<div class="m-foot"><button class="btn sm" data-dclose="1" type="button">Cancel</button><button class="btn dgr sm" data-dconfirm="1" type="button">Delete</button></div></div>';
+      '<h3 class="dlg-t">' + esc(title) + '</h3>' +
+      '<p class="dlg-p">This permanently removes ' + (cs.length === 1 ? "their name, contact details and " : "their names, contact details and ") + plural(convos, "conversation") + '. ' + (cs.length === 1 ? "The lead" : "These leads") + ' will still count toward your package usage.</p>' +
+      '<div class="m-foot"><button class="btn sm" data-dclose="1" type="button">Cancel</button><button class="btn dgr sm" data-dconfirm="1" type="button">Delete' + (cs.length > 1 ? " " + cs.length : "") + '</button></div></div>';
   }
+  function askDelete(k) { askDeleteKeys([k]); }
   function closeDlg() { state.dlg = null; var d = $("dlg"); d.classList.remove("open"); d.innerHTML = ""; }
   function fixSelection() {
     var firstOpen = state.contacts.filter(function (c) { return !c.locked; })[0] || state.contacts[0];
@@ -1452,21 +1841,28 @@
   }
   function doDelete() {
     var dl = state.dlg; if (!dl || dl.busy) return;
-    var c = contactByKey(dl.key); if (!c) return closeDlg();
-    var ids = c.convos.map(function (cv) { return cv.id; }).filter(Boolean);
-    if (!ids.length) { closeDlg(); toast("Could not delete this lead"); return; }
+    var cs = dl.keys.map(contactByKey).filter(Boolean);
+    var ids = [];
+    cs.forEach(function (c) { c.convos.forEach(function (cv) { if (cv.id) ids.push(cv.id); }); });
+    if (!ids.length) { closeDlg(); toast("Could not delete"); return; }
     dl.busy = true;
     var btn = document.querySelector("[data-dconfirm]"); if (btn) { btn.disabled = true; btn.textContent = "Deleting\u2026"; }
-    fetch("/api/agent/" + encodeURIComponent(agentId) + "/leads/delete", {
-      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key: key, ids: ids })
-    }).then(function (res) {
-      return res.json().catch(function () { return {}; }).then(function (j) { if (!res.ok) throw new Error(j.error || "Could not delete"); return j; });
-    }).then(function () {
+    var chunks = []; for (var i = 0; i < ids.length; i += 300) chunks.push(ids.slice(i, i + 300));
+    chunks.reduce(function (p, chunk) {
+      return p.then(function () {
+        return fetch("/api/agent/" + encodeURIComponent(agentId) + "/leads/delete", {
+          method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key: key, ids: chunk })
+        }).then(function (res) {
+          return res.json().catch(function () { return {}; }).then(function (j) { if (!res.ok) throw new Error(j.error || "Could not delete"); });
+        });
+      });
+    }, Promise.resolve()).then(function () {
       var gone = {}; ids.forEach(function (id) { gone[id] = 1; });
       state.leads = state.leads.filter(function (l) { return !gone[l.id]; });
       state.contacts = buildContacts(state.leads);
+      state.sel = {}; state.selLast = null;
       fixSelection(); state.sig = "";
-      closeDlg(); renderAll(); toast("Deleted");
+      closeDlg(); renderAll(); toast("Deleted " + plural(cs.length, "customer"));
     }).catch(function (e) { closeDlg(); toast(e.message || "Could not delete"); });
   }
 
@@ -1576,10 +1972,10 @@
   $("tabs").addEventListener("click", function (e) {
     var b = e.target.closest(".tab"); if (!b) return;
     state.filter = b.getAttribute("data-f");
-    renderTabs(); renderRows();
+    onViewChange();
   });
   function pick(e) {
-    if (e.target.closest("[data-del]")) return;
+    if (e.target.closest("[data-del]") || e.target.closest(".c-sel")) return;
     var r = e.target.closest(".row"); if (!r) return;
     state.selected = r.getAttribute("data-id");
     renderRows(); renderDetail();
@@ -1590,6 +1986,27 @@
   });
   document.addEventListener("click", function (e) {
     var t = e.target;
+    if (state.pop && !t.closest(".tool")) { state.pop = null; renderTools(); }
+    if (t.closest("[data-dclear]")) { state.dateFrom = state.dateTo = ""; state.dp.picking = false; onViewChange(); return; }
+    var pp = t.closest("[data-pop]");
+    if (pp) { var pv = pp.getAttribute("data-pop"); state.pop = state.pop === pv ? null : pv; state.popAt = Date.now(); renderTools(); return; }
+    if (t.closest("[data-popclose]")) { state.pop = null; state.dp.picking = false; renderTools(); return; }
+    var dyb = t.closest("[data-day]"); if (dyb) { pickDay(dyb.getAttribute("data-day")); return; }
+    var mb = t.closest("[data-month]");
+    if (mb) { var cm = state.dp.month; state.dp.month = new Date(cm.getFullYear(), cm.getMonth() + (+mb.getAttribute("data-month")), 1); renderTools(); return; }
+    var pr = t.closest("[data-preset]"); if (pr) { applyPreset(pr.getAttribute("data-preset")); return; }
+    var fsb = t.closest("[data-fs]");
+    if (fsb) { var kv = fsb.getAttribute("data-fs").split(":"); state[kv[0]] = kv[1]; onViewChange(); return; }
+    if (t.closest("[data-fclear]")) { clearAllFilters(); return; }
+    var dlb = t.closest("[data-dl]"); if (dlb) { doExport(dlb.getAttribute("data-dl")); return; }
+    if (t.closest("[data-bdel]")) { askDeleteKeys(selKeys()); return; }
+    if (t.closest("[data-bclear]")) { clearSel(); return; }
+    var csb = t.closest(".c-sel");
+    if (csb) {
+      var rw = csb.closest(".row");
+      if (rw) toggleSel(rw.getAttribute("data-id"), e.shiftKey); else if (csb.closest(".thead")) toggleAll();
+      return;
+    }
     var pg = t.closest("[data-page]");
     if (pg) { setPage(pg.getAttribute("data-page")); return; }
     var gt = t.closest("[data-goto]");
@@ -1620,11 +2037,12 @@
     }
     if (t.closest("[data-submit]")) { submitPayment(); }
   });
+  window.addEventListener("scroll", function () { if (state.pop && Date.now() - (state.popAt || 0) > 500) { state.pop = null; renderTools(); } });
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") { if (state.dlg) closeDlg(); else if (state.modal.open) closeModal(); else closeSide(); }
+    if (e.key === "Escape") { if (state.pop) { state.pop = null; renderTools(); } else if (state.dlg) closeDlg(); else if (state.modal.open) closeModal(); else closeSide(); }
   });
   $("q").addEventListener("input", function (e) {
-    state.q = e.target.value; renderRows(); if (state.view === "inbox") renderInbox();
+    state.q = e.target.value; onViewChange(); if (state.view === "inbox") renderInbox();
   });
 
   /* ---------- data ---------- */
