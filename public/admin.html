@@ -649,6 +649,8 @@
   .dot-violet { background: #7c5cf0; } .dot-teal { background: #14b8a6; } .dot-orange { background: #f97316; } .dot-gray { background: #9aa8b2; }
   .pill.us { max-width: 150px; overflow: hidden; text-overflow: ellipsis; }
   .fu { display: inline-flex; align-items: center; gap: 5px; margin-top: 5px; font-size: 11.5px; font-weight: 800; border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
+  .c-st .fu { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  .row .src { min-width: 0; overflow: hidden; text-overflow: ellipsis; padding-right: 6px; }
   .fu.upcoming { background: var(--sky-bg); color: var(--sky); } .fu.today { background: var(--amber-bg); color: var(--amber); } .fu.overdue { background: #fdecea; color: #b42318; }
   .c-st { display: flex; flex-direction: column; align-items: flex-start; }
   .nmark { display: inline-flex; margin-left: 6px; color: var(--amber); vertical-align: -2px; }
@@ -672,7 +674,7 @@
   .ce-note { font-size: 12px; color: var(--ink-3); font-weight: 600; margin-top: 8px; }
   .note-card { margin: 14px 0 0; border: 1px solid #f1deaa; background: linear-gradient(170deg, #fffbee, #fff7dc); border-radius: 16px; padding: 13px 15px; }
   .note-card.prev { cursor: pointer; transition: transform .15s, box-shadow .15s; } .note-card.prev:hover { box-shadow: 0 10px 22px -14px rgba(161,92,7,.5); }
-  .note-card.prev p { margin: 8px 0 0; font-size: 13px; line-height: 1.5; color: #5d4a12; font-weight: 500; white-space: pre-wrap; display: -webkit-box; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .note-card.prev p { margin: 8px 0 0; font-size: 13px; line-height: 1.5; color: #5d4a12; font-weight: 500; white-space: pre-wrap; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .note-h { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: #8a5a00; }
   .note-h b { font-weight: 800; letter-spacing: .02em; }
   .note-h .lnk { margin-left: auto; border: 0; background: none; font-size: 12px; font-weight: 800; color: var(--amber); cursor: pointer; }
@@ -724,6 +726,61 @@
   /* overview follow-ups */
   .fu-card { margin-top: 18px; }
   .rc .fu { margin-top: 0; }
+
+
+  /* ====== contact info: view + premium edit card ====== */
+  .d-contact { display: grid; gap: 4px; padding-right: 0; position: relative; }
+  .d-contact .cl { display: flex; align-items: center; gap: 10px; font-size: 13.5px; color: var(--ink-2); min-width: 0; padding: 5px 0; border-radius: 10px; }
+  .d-contact .cl .ci { width: 28px; height: 28px; border-radius: 9px; background: var(--mint-bg); color: var(--mint-d); display: grid; place-items: center; flex: none; }
+  .d-contact .cl .ct { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; color: var(--ink); }
+  .d-contact .cl .ct.none { color: var(--ink-3); font-style: italic; font-weight: 500; }
+  .cp { border: 0; background: transparent; width: 28px; height: 28px; border-radius: 8px; color: var(--ink-3); cursor: pointer; display: grid; place-items: center; opacity: 0; transition: opacity .15s, background .15s; }
+  .cl:hover .cp, .cp:focus-visible { opacity: 1; } .cp:hover { background: #eef6f2; color: var(--mint-d); }
+  .cl-head { display: flex; align-items: center; justify-content: space-between; margin: 16px 0 4px; }
+  .d-contact { margin: 0 0 14px; }
+  .cl-head span { font-size: 11px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: var(--ink-3); }
+  .ce-edit { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 800; color: var(--ink-2); cursor: pointer; transition: border-color .15s, color .15s, background .15s; }
+  .ce-edit:hover { border-color: var(--mint); color: var(--mint-dd); background: #f6fdf9; }
+
+  .ce-card { margin-top: 14px; border: 1px solid var(--mint-line); border-radius: 20px; background: linear-gradient(180deg, #ffffff, #f4fbf8); box-shadow: 0 22px 44px -28px rgba(5,163,115,.55); padding: 18px 18px 16px; animation: rise .25s ease both; }
+  .ce-top { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .ce-top .ce-ico { width: 36px; height: 36px; border-radius: 12px; background: var(--mint-bg); color: var(--mint-d); display: grid; place-items: center; flex: none; }
+  .ce-top b { display: block; font-size: 15px; font-weight: 800; letter-spacing: -.01em; }
+  .ce-top small { display: block; font-size: 12px; color: var(--ink-3); font-weight: 500; margin-top: 1px; }
+  .ce-x { margin-left: auto; border: 0; background: #f1f4f5; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; font-size: 17px; color: var(--ink-2); flex: none; }
+  .ce-x:hover { background: #e4eaec; }
+  .ce-f { display: block; margin-bottom: 13px; }
+  .ce-l { display: block; font-size: 11.5px; font-weight: 800; color: var(--ink-2); letter-spacing: .03em; margin-bottom: 6px; }
+  .ce-in { display: flex; align-items: center; border: 1.5px solid var(--line); border-radius: 14px; background: #fff; transition: border-color .15s, box-shadow .15s; }
+  .ce-in svg { margin-left: 13px; color: var(--ink-3); flex: none; transition: color .15s; }
+  .ce-in input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; padding: 13px 14px 13px 10px; font-family: inherit; font-size: 14px; font-weight: 600; color: var(--ink); }
+  .ce-in input::placeholder { color: #b3bec6; font-weight: 500; }
+  .ce-in:focus-within { border-color: var(--mint); box-shadow: 0 0 0 4px rgba(16,201,143,.14); }
+  .ce-in:focus-within svg { color: var(--mint-d); }
+  .ce-in.err { border-color: #e5484d; box-shadow: 0 0 0 4px rgba(229,72,77,.1); }
+  .ce-in.err svg { color: #e5484d; }
+  .ce-msg { font-size: 12px; font-weight: 700; color: #b42318; margin-top: 6px; display: none; }
+  .ce-in.err + .ce-msg { display: block; }
+  .ce-act { display: flex; gap: 10px; justify-content: flex-end; margin-top: 4px; }
+  .ce-act .btn { padding: 11px 22px; border-radius: 12px; font-size: 13.5px; }
+  .ce-act .btn[disabled] { opacity: .45; cursor: not-allowed; transform: none; box-shadow: none; }
+  .ce-hint { margin-top: 13px; padding-top: 12px; border-top: 1px dashed var(--line); font-size: 12px; color: var(--ink-3); font-weight: 500; display: flex; gap: 8px; line-height: 1.5; }
+  .ce-hint svg { flex: none; margin-top: 2px; color: var(--mint-d); }
+
+  /* leads list: narrower screens / zoomed browsers (container queries) */
+  #listCard { container-type: inline-size; container-name: lc; }
+  @container lc (max-width: 760px) {
+    .thead, .row { grid-template-columns: 36px minmax(130px, 1.6fr) minmax(86px, .8fr) minmax(104px, 1fr) minmax(106px, 1fr) 30px; }
+    .thead > div:nth-child(5), .row .c-score { display: none; }
+  }
+  @container lc (max-width: 560px) {
+    .thead, .row { grid-template-columns: 36px minmax(120px, 1.6fr) minmax(104px, 1fr) minmax(104px, 1fr) 30px; }
+    .thead > div:nth-child(3), .row .c-src { display: none; }
+  }
+  @container lc (max-width: 470px) {
+    .thead, .row { grid-template-columns: 36px minmax(110px, 1.6fr) minmax(104px, 1fr) 30px; }
+    .thead > div:nth-child(6), .row .c-date { display: none; }
+  }
 
   /* ---------- responsive ---------- */
   @media (max-width: 1080px) {
@@ -876,6 +933,9 @@
     cal: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>',
     filt: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg>',
     dl: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>',
+    user: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+    copy: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>',
+    info: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>',
     caret: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>',
     note: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>',
     bell: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg>',
@@ -1543,10 +1603,14 @@
   /* ---------- shared bits ---------- */
   function contactLines(l, social) {
     var phone = (l.phone || "").trim(), email = (l.email || "").trim();
+    var row = function (icon, val, empty) {
+      return '<div class="cl"><span class="ci">' + icon + '</span><span class="ct' + (val ? "" : " none") + '">' + (val ? esc(val) : empty) + '</span>' +
+        (val ? '<button type="button" class="cp" data-copyv="' + esc(val) + '" title="Copy" aria-label="Copy">' + ICON.copy + '</button>' : "") + '</div>';
+    };
     return social
-      ? '<div>' + ICON.at + '<span>' + (email ? "ID " + esc(email) : '<span class="none">No ID</span>') + '</span></div>'
-      : '<div>' + ICON.mail + '<span class="' + (email ? "" : "none") + '">' + (email ? esc(email) : "No email shared") + '</span></div>' +
-        '<div>' + ICON.phone + '<span class="' + (phone ? "" : "none") + '">' + (phone ? esc(phone) : "No phone shared") + '</span></div>';
+      ? row(ICON.at.replace('width="16" height="16"', 'width="15" height="15"'), email ? "ID " + email : "", "No ID")
+      : row(ICON.mail.replace('width="16" height="16"', 'width="15" height="15"'), email, "No email shared") +
+        row(ICON.phone.replace('width="16" height="16"', 'width="15" height="15"'), phone, "No phone shared");
   }
   function actionBtns(l, social) {
     var phone = (l.phone || "").trim(), email = (l.email || "").trim();
@@ -1583,7 +1647,7 @@
     var f = c.crm && c.crm.followUp; if (!f) return "";
     var fs = followState(c), d = fmtD(parseDk(f));
     var label = fs === "today" ? "Follow up today" : fs === "overdue" ? "Overdue \u00B7 " + d : "Follow up " + d;
-    return '<span class="fu ' + fs + '">' + ICON.bell + label + '</span>';
+    return '<span class="fu ' + fs + '" title="' + esc(label) + '">' + ICON.bell + label + '</span>';
   }
   function hasNote(c) { return !!(c.crm && String(c.crm.note || "").trim()); }
   function noteMark(c) { return hasNote(c) ? '<span class="nmark" title="Has a note">' + ICON.note + '</span>' : ""; }
@@ -1688,25 +1752,64 @@
   function contactBlock(l, social) {
     var k = esc(l._key);
     if (state.editKey === l._key && !social) {
-      return '<div class="d-contact editing"><div class="ce-form">' +
-        '<div><label>Name</label><input class="fld" data-ce="name" maxlength="120" value="' + esc(l.name || "") + '" placeholder="Customer name"></div>' +
-        '<div><label>Phone</label><input class="fld" data-ce="phone" maxlength="40" value="' + esc(l.phone || "") + '" placeholder="e.g. 01712345678"></div>' +
-        '<div><label>Email</label><input class="fld" data-ce="email" maxlength="160" value="' + esc(l.email || "") + '" placeholder="name@example.com"></div>' +
-        '<div class="ce-act"><button type="button" class="btn sm" data-ce-cancel="1">Cancel</button><button type="button" class="btn primary sm" data-ce-save="' + k + '">Save</button></div></div></div>';
+      var n = l.convos.length;
+      var fld = function (id, label, icon, type, val, ph, max) {
+        return '<label class="ce-f"><span class="ce-l">' + label + '</span><div class="ce-in" data-ce-wrap="' + id + '">' + icon +
+          '<input data-ce="' + id + '" type="' + type + '" maxlength="' + max + '" value="' + esc(val) + '" placeholder="' + ph + '" autocomplete="off" spellcheck="false"></div>' +
+          '<div class="ce-msg" data-ce-msg="' + id + '"></div></label>';
+      };
+      return '<div class="ce-card">' +
+        '<div class="ce-top"><span class="ce-ico">' + ICON.pencil.replace('width="15" height="15"', 'width="17" height="17"') + '</span><div><b>Edit contact info</b><small>Update how you reach this customer</small></div>' +
+          '<button type="button" class="ce-x" data-ce-cancel="1" aria-label="Close">\u00D7</button></div>' +
+        fld("name", "Full name", ICON.user, "text", l.name || "", "Customer name", 120) +
+        fld("phone", "Phone number", ICON.phone.replace('width="16" height="16"', 'width="17" height="17"'), "tel", l.phone || "", "e.g. 01712 345678", 40) +
+        fld("email", "Email address", ICON.mail.replace('width="16" height="16"', 'width="17" height="17"'), "email", l.email || "", "name@example.com", 160) +
+        '<div class="ce-act"><button type="button" class="btn" data-ce-cancel="1">Cancel</button><button type="button" class="btn primary" data-ce-save="' + k + '" disabled>Save changes</button></div>' +
+        '<div class="ce-hint">' + ICON.info + '<span>' + (n > 1 ? "Applies to all " + n + " conversations with this customer." : "Applies to this customer\u2019s conversation.") + ' Press <b>Enter</b> to save, <b>Esc</b> to cancel.</span></div></div>';
     }
-    return '<div class="d-contact">' + contactLines(l, social) +
-      (social ? '<div class="ce-note">Messenger / Instagram contact details can\u2019t be edited.</div>'
-        : '<button type="button" class="pencil" data-editc="' + k + '" title="Edit contact info">' + ICON.pencil + '</button>') + '</div>';
+    return '<div class="cl-head"><span>Contact info</span>' +
+        (social ? "" : '<button type="button" class="ce-edit" data-editc="' + k + '" title="Edit contact info">' + ICON.pencil.replace('width="15" height="15"', 'width="13" height="13"') + 'Edit</button>') + '</div>' +
+      '<div class="d-contact">' + contactLines(l, social) +
+      (social ? '<div class="ce-note">Messenger / Instagram contact details can\u2019t be edited.</div>' : "") + '</div>';
   }
-  function saveContactEdit(k) {
+  function readCe() {
     var g = function (n) { var el = document.querySelector('[data-ce="' + n + '"]'); return el ? el.value.trim() : ""; };
-    var name = g("name"), phone = g("phone"), email = g("email");
-    if (!/^[0-9+\-\s().]{0,40}$/.test(phone)) { toast("Phone can only have digits, +, -, spaces and ( )"); return; }
-    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { toast("Please enter a valid email"); return; }
-    if (/(facebook|instagram|manychat)/i.test(name)) { toast("Please use a different name"); return; }
+    return { name: g("name"), phone: g("phone"), email: g("email") };
+  }
+  function ceErrors(v) {
+    var e = {};
+    if (/(facebook|instagram|manychat)/i.test(v.name)) e.name = "Please use a different name";
+    if (!/^[0-9+\-\s().]{0,40}$/.test(v.phone)) e.phone = "Use digits, +, \u2212, spaces or ( ) only";
+    if (v.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) e.email = "Enter a valid email address";
+    return e;
+  }
+  function ceValidate() {
+    var v = readCe(), e = ceErrors(v), o = state.ceOrig || {};
+    ["name", "phone", "email"].forEach(function (f) {
+      var wrap = document.querySelector('[data-ce-wrap="' + f + '"]'), msg = document.querySelector('[data-ce-msg="' + f + '"]');
+      if (wrap) wrap.classList.toggle("err", !!e[f]);
+      if (msg) msg.textContent = e[f] || "";
+    });
+    var dirty = v.name !== (o.name || "") || v.phone !== (o.phone || "") || v.email !== (o.email || "");
+    var btn = document.querySelector("[data-ce-save]");
+    if (btn) btn.disabled = !dirty || Object.keys(e).length > 0;
+  }
+  function openContactEdit(k) {
+    var c = contactByKey(k); if (!c) return;
+    state.editKey = k; state.ceOrig = { name: (c.name || "").trim(), phone: (c.phone || "").trim(), email: (c.email || "").trim() };
+    renderDetail();
+    var f1 = document.querySelector('[data-ce="name"]'); if (f1) { f1.focus(); f1.setSelectionRange(f1.value.length, f1.value.length); }
+    ceValidate();
+  }
+  function blurActive() { var a = document.activeElement; if (a && a.blur && a !== document.body) a.blur(); }
+  function saveContactEdit(k) {
+    var v = readCe(), e = ceErrors(v), o = state.ceOrig || {};
+    if (Object.keys(e).length) { ceValidate(); return; }
+    blurActive(); // focus ফর্মে থাকলে re-render আটকে যায়
+    if (v.name === (o.name || "") && v.phone === (o.phone || "") && v.email === (o.email || "")) { state.editKey = null; renderDetail(); return; }
     state.editKey = null;
-    applyMeta([k], { name: name, phone: phone, email: email });
-    toast("Contact info saved");
+    applyMeta([k], { name: v.name, phone: v.phone, email: v.email });
+    toast("Contact info updated");
   }
 
   /* status menu (set / add custom / delete) */
@@ -2392,7 +2495,9 @@
     if (nop) { var nk = nop.getAttribute("data-noteopen"); state.noteOpen[nk] = !state.noteOpen[nk]; renderDetail(); renderThread(); var nta = document.querySelector('[data-note-ta="' + nk + '"]'); if (nta && state.noteOpen[nk]) nta.focus(); return; }
     var fub = t.closest("[data-fu]");
     if (fub) { var fd = +fub.getAttribute("data-fu"); applyMeta([fub.getAttribute("data-fukey")], { followUp: fd ? addDaysKey(fd) : "" }); return; }
-    var edc = t.closest("[data-editc]"); if (edc) { state.editKey = edc.getAttribute("data-editc"); renderDetail(); var f1 = document.querySelector('[data-ce="name"]'); if (f1) f1.focus(); return; }
+    var edc = t.closest("[data-editc]"); if (edc) { openContactEdit(edc.getAttribute("data-editc")); return; }
+    var cpv = t.closest("[data-copyv]");
+    if (cpv) { var cv = cpv.getAttribute("data-copyv"); try { navigator.clipboard.writeText(cv); } catch (x) { var ta0 = document.createElement("textarea"); ta0.value = cv; document.body.appendChild(ta0); ta0.select(); document.execCommand("copy"); ta0.remove(); } toast("Copied"); return; }
     if (t.closest("[data-ce-cancel]")) { state.editKey = null; renderDetail(); return; }
     var ces = t.closest("[data-ce-save]"); if (ces) { saveContactEdit(ces.getAttribute("data-ce-save")); return; }
     var rt = t.closest("[data-readtoggle]");
@@ -2454,6 +2559,7 @@
   });
   document.addEventListener("input", function (e) {
     var ta = e.target.closest && e.target.closest("[data-note-ta]"); if (ta) onNoteInput(ta);
+    if (e.target.closest && e.target.closest("[data-ce]")) ceValidate();
   });
   document.addEventListener("change", function (e) {
     var fd = e.target.closest && e.target.closest("[data-fu-date]");
@@ -2461,6 +2567,7 @@
   });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Enter" && e.target.closest && e.target.closest("[data-ce]")) { e.preventDefault(); if (state.editKey) saveContactEdit(state.editKey); }
+    if (e.key === "Escape" && state.editKey && e.target.closest && e.target.closest("[data-ce]")) { blurActive(); state.editKey = null; renderDetail(); return; }
     if (e.key === "Enter" && e.target.id === "stmName") { e.preventDefault(); addStatusFlow(); }
     if (e.key === "Escape" && state.stm) closeStatusMenu();
   });
