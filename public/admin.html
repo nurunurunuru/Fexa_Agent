@@ -638,6 +638,93 @@
     .presets { flex-direction: row; flex-wrap: wrap; width: auto; }
   }
 
+
+  /* ====== CRM: status / note / follow-up / read ====== */
+  .stc-green { background: #d9f5ea; color: #047857; } .stc-blue { background: #dff3fb; color: #0b6a8d; }
+  .stc-amber { background: #fdf0dc; color: #a15c07; } .stc-rose { background: #fdecea; color: #b42318; }
+  .stc-violet { background: #ece8fb; color: #5b3cc4; } .stc-teal { background: #d4f4ef; color: #0f766e; }
+  .stc-orange { background: #ffe8d6; color: #c2410c; } .stc-gray { background: #eceff1; color: #66757f; }
+  .dotc { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+  .dot-green { background: #10c98f; } .dot-blue { background: #2aa7d5; } .dot-amber { background: #e5a100; } .dot-rose { background: #e5484d; }
+  .dot-violet { background: #7c5cf0; } .dot-teal { background: #14b8a6; } .dot-orange { background: #f97316; } .dot-gray { background: #9aa8b2; }
+  .pill.us { max-width: 150px; overflow: hidden; text-overflow: ellipsis; }
+  .fu { display: inline-flex; align-items: center; gap: 5px; margin-top: 5px; font-size: 11.5px; font-weight: 800; border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
+  .fu.upcoming { background: var(--sky-bg); color: var(--sky); } .fu.today { background: var(--amber-bg); color: var(--amber); } .fu.overdue { background: #fdecea; color: #b42318; }
+  .c-st { display: flex; flex-direction: column; align-items: flex-start; }
+  .nmark { display: inline-flex; margin-left: 6px; color: var(--amber); vertical-align: -2px; }
+  .stbtn { display: inline-flex; align-items: center; gap: 4px; border: 1.5px solid transparent; background: transparent; border-radius: 999px; padding: 2px 6px 2px 2px; cursor: pointer; color: var(--ink-3); transition: border-color .15s, background .15s; }
+  .stbtn:hover { border-color: var(--mint-line); background: #f6fdf9; }
+  .stbtn .pill { margin: 0; }
+  .nbtn { display: inline-flex; align-items: center; gap: 7px; position: relative; }
+  .nbtn.on { background: var(--amber-bg); border-color: #f4dfa8; color: var(--amber); }
+  .nbtn .ndot { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); }
+  .d-statrow { display: flex; align-items: center; gap: 8px; margin: 12px 0 4px; flex-wrap: wrap; }
+  .d-statrow .stbtn { margin-left: -2px; }
+  .d-contact { position: relative; padding-right: 34px; }
+  .pencil { position: absolute; right: 0; top: 0; width: 30px; height: 30px; border-radius: 10px; border: 0; background: transparent; color: var(--ink-3); cursor: pointer; display: grid; place-items: center; }
+  .pencil:hover { background: #eef6f2; color: var(--mint-d); }
+  .d-contact.editing { padding-right: 0; }
+  .ce-form { display: grid; gap: 10px; background: #f6faf8; border: 1px solid var(--line); border-radius: 16px; padding: 14px; }
+  .ce-form label { display: block; font-size: 11.5px; font-weight: 800; color: var(--ink-2); margin-bottom: 5px; }
+  .fld { width: 100%; border: 1.5px solid var(--line); border-radius: 11px; padding: 9px 12px; font-family: inherit; font-size: 13.5px; font-weight: 600; outline: 0; background: #fff; color: var(--ink); }
+  .fld:focus { border-color: var(--mint); box-shadow: 0 0 0 4px rgba(16,201,143,.12); }
+  .ce-act { display: flex; gap: 8px; justify-content: flex-end; }
+  .ce-note { font-size: 12px; color: var(--ink-3); font-weight: 600; margin-top: 8px; }
+  .note-card { margin: 14px 0 0; border: 1px solid #f1deaa; background: linear-gradient(170deg, #fffbee, #fff7dc); border-radius: 16px; padding: 13px 15px; }
+  .note-card.prev { cursor: pointer; transition: transform .15s, box-shadow .15s; } .note-card.prev:hover { box-shadow: 0 10px 22px -14px rgba(161,92,7,.5); }
+  .note-card.prev p { margin: 8px 0 0; font-size: 13px; line-height: 1.5; color: #5d4a12; font-weight: 500; white-space: pre-wrap; display: -webkit-box; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .note-h { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: #8a5a00; }
+  .note-h b { font-weight: 800; letter-spacing: .02em; }
+  .note-h .lnk { margin-left: auto; border: 0; background: none; font-size: 12px; font-weight: 800; color: var(--amber); cursor: pointer; }
+  .note-ed { margin-top: 10px; }
+  .fu-row { display: flex; align-items: center; gap: 8px 10px; flex-wrap: wrap; margin-bottom: 10px; }
+  .fu-row label { font-size: 12px; font-weight: 800; color: #8a5a00; display: inline-flex; align-items: center; gap: 6px; }
+  .fu-row input { width: 150px; background: #fff; }
+  .fu-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .fu-chips button { border: 1px solid #ecd9a0; background: #fff; border-radius: 999px; padding: 4px 11px; font-size: 12px; font-weight: 700; color: #8a5a00; cursor: pointer; }
+  .fu-chips button:hover { background: #fff3cc; } .fu-chips .clr { color: #b42318; border-color: #f3c3c3; }
+  .note-ta { width: 100%; min-height: 110px; resize: vertical; border: 1.5px solid #ecd9a0; border-radius: 12px; padding: 11px 13px; font-family: inherit; font-size: 13.5px; line-height: 1.55; color: #3d3210; background: #fffdf6; outline: 0; font-weight: 500; }
+  .note-ta:focus { border-color: var(--amber); box-shadow: 0 0 0 4px rgba(229,161,0,.14); }
+  .note-foot { margin-top: 7px; font-size: 11.5px; color: #a08a3c; font-weight: 600; }
+  .note-foot .ok { color: var(--mint-dd); font-weight: 800; }
+
+  /* status menu */
+  .stmenu { position: fixed; z-index: 70; width: 270px; background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 24px 60px -18px rgba(13,27,42,.4); padding: 8px; max-height: 72vh; overflow-y: auto; animation: rise .15s ease both; }
+  .stm-h { padding: 8px 10px 6px; font-size: 11px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: var(--ink-3); }
+  .stm-row { display: flex; align-items: center; border-radius: 10px; } .stm-row:hover { background: #f3f8f6; }
+  .stm-i { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; border: 0; background: transparent; padding: 9px 10px; font-size: 13.5px; font-weight: 700; color: var(--ink); cursor: pointer; text-align: left; border-radius: 10px; }
+  .stm-i span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+  .stm-i em { font-style: normal; color: var(--mint-d); font-weight: 800; }
+  .stm-x { border: 0; background: transparent; color: var(--ink-3); width: 28px; height: 28px; border-radius: 8px; cursor: pointer; font-size: 16px; opacity: 0; } .stm-row:hover .stm-x { opacity: 1; } .stm-x:hover { background: #fdecea; color: #b42318; }
+  .stm-add { border-top: 1px solid var(--line); margin-top: 6px; padding: 10px 6px 4px; }
+  .stm-add .fld { padding: 8px 11px; }
+  .swatches { display: flex; gap: 7px; margin: 9px 0; flex-wrap: wrap; }
+  .sw { width: 22px; height: 22px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; padding: 0; } .sw.on { border-color: var(--ink); box-shadow: 0 0 0 2px #fff inset; }
+  .stm-add .btn { width: 100%; }
+
+  /* inbox: unread, tabs, status line, header */
+  .ib-head-t .sp { flex: 1; }
+  .ib-head-t .tbtn { padding: 6px 11px; font-size: 12.5px; }
+  .ib-tabs { display: flex; gap: 4px; padding: 8px 14px; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
+  .ib-tabs::-webkit-scrollbar { display: none; }
+  .ib-tabs button { border: 0; background: transparent; cursor: pointer; padding: 7px 12px; border-radius: 999px; font-size: 12.8px; font-weight: 700; color: var(--ink-2); white-space: nowrap; display: flex; gap: 6px; align-items: center; }
+  .ib-tabs button:hover { background: #f1f7f4; } .ib-tabs button.on { background: var(--mint-bg); color: var(--mint-dd); }
+  .ib-tabs .n { font-size: 11px; font-weight: 800; background: #eef2f4; color: var(--ink-2); padding: 0 7px; border-radius: 99px; } .ib-tabs .on .n { background: var(--mint-d); color: #fff; }
+  .ib-meta { margin-top: 6px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .ib-meta .pill { font-size: 11px; padding: 2px 9px; } .ib-meta .fu { margin-top: 0; font-size: 11px; }
+  .ib-item.unread .ib-row b { font-weight: 800; } .ib-item.unread .ib-prev { color: var(--ink); font-weight: 600; }
+  .ib-item .udot { width: 9px; height: 9px; border-radius: 50%; background: var(--mint); flex: none; align-self: center; box-shadow: 0 0 0 3px rgba(16,201,143,.18); }
+  .ib-head { flex-wrap: nowrap; }
+  .ib-acts { display: flex; gap: 8px; flex-wrap: wrap; padding: 10px 20px; border-bottom: 1px solid var(--line); }
+  .ib-acts .btn { padding: 8px 13px; font-size: 12.5px; }
+  .ib-thread .note-ta { min-height: 76px; }
+  .ib-thread .note-card { margin: 0; border-radius: 0; border-width: 0 0 1px 0; max-height: 300px; overflow-y: auto; flex: none; }
+  .nav-n.unread { background: var(--mint-d); color: #fff; }
+
+  /* overview follow-ups */
+  .fu-card { margin-top: 18px; }
+  .rc .fu { margin-top: 0; }
+
   /* ---------- responsive ---------- */
   @media (max-width: 1080px) {
     .kpis { grid-template-columns: repeat(2, 1fr); }
@@ -680,7 +767,7 @@
     <nav class="nav" id="nav">
       <button class="nav-i on" data-page="overview" type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>Overview</button>
       <button class="nav-i" data-page="leads" type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>Leads<span class="sp"></span><span class="nav-n" id="navLeads"></span></button>
-      <button class="nav-i" data-page="inbox" type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Inbox</button>
+      <button class="nav-i" data-page="inbox" type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Inbox<span class="sp"></span><span class="nav-n unread" id="navInbox" hidden></span></button>
       <button class="nav-i" data-page="billing" type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg>Plan &amp; Billing<span class="sp"></span><span class="nav-dot" id="navBill" hidden></span></button>
     </nav>
     <div class="side-foot" id="sideUsage"></div>
@@ -731,7 +818,8 @@
     <section class="page" id="page-inbox" hidden>
       <section class="inbox" id="inboxMain">
         <div class="card ib-list">
-          <div class="ib-head-t">Conversations <span class="count" id="ibCount"></span></div>
+          <div class="ib-head-t">Conversations <span class="count" id="ibCount"></span><span class="sp"></span><div id="ibTools" style="display:flex;gap:8px;align-items:center"></div></div>
+          <div class="ib-tabs" id="ibTabs"></div>
           <div id="ibList"></div>
         </div>
         <div class="card ib-thread" id="ibThread">
@@ -746,6 +834,7 @@
   </div>
 </div>
 
+<div class="stmenu" id="stMenu" hidden></div>
 <div class="toast" id="toast"></div>
 <div class="overlay" id="dlg" role="dialog" aria-modal="true"></div>
 
@@ -761,7 +850,7 @@
   var key = params.get("key");
 
   var $ = function (id) { return document.getElementById(id); };
-  var state = { leads: [], contacts: [], view: "overview", page: "overview", loaded: false, dlg: null, sel: {}, selLast: null, viewKeys: [], dateFrom: "", dateTo: "", dp: { month: null, picking: false }, pop: null, fSource: "all", fContact: "all", fInterest: "all", inboxSel: null, filter: "all", q: "", selected: null, siteName: "", sig: "", anim: true,
+  var state = { leads: [], contacts: [], view: "overview", page: "overview", loaded: false, dlg: null, statuses: [], ibTab: "all", fStatus: "all", fFollow: "all", noteOpen: {}, editKey: null, stm: null, noteTimers: {}, sel: {}, selLast: null, viewKeys: [], dateFrom: "", dateTo: "", dp: { month: null, picking: false }, pop: null, fSource: "all", fContact: "all", fInterest: "all", inboxSel: null, filter: "all", q: "", selected: null, siteName: "", sig: "", anim: true,
     billing: null, payments: [], config: null, modal: { open: false, plan: null, method: null, done: false, busy: false, err: "" } };
 
   function esc(s) {
@@ -787,6 +876,12 @@
     cal: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>',
     filt: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg>',
     dl: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>',
+    caret: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>',
+    note: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>',
+    bell: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg>',
+    eye: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+    pencil: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>',
+    tag: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.5"/></svg>',
     trash: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"/></svg>',
     lock: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
     bolt: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>',
@@ -894,8 +989,13 @@
     }
     var tr = [];
     asc.forEach(function (cv) { (cv.transcript || []).forEach(function (m) { tr.push(m); }); });
+    // CRM তথ্য (status/note/follow-up/read) প্রতিটি conversation এ রাখা হয়; সবচেয়ে নতুন বদলানোটাই customer এর তথ্য
+    var best = null;
+    asc.forEach(function (cv) { if (cv.crm && (!best || String(cv.crm.updatedAt || "") > String(best.updatedAt || ""))) best = cv.crm; });
+    var crmCopy = {}; if (best) for (var ck in best) crmCopy[ck] = best[ck];
     return {
       _key: "c|" + (asc[0].sessionId || asc[0].timestamp),
+      crm: crmCopy,
       name: pick("name"), phone: pick("phone"), email: pick("email"),
       timestamp: asc[0].timestamp, updatedAt: latest.updatedAt,
       transcript: tr, convos: asc, sessionId: asc[0].sessionId
@@ -1067,7 +1167,24 @@
     if (!state.dateFrom) return true;
     return c.convos.some(function (cv) { var d = convoDay(cv); return d && inRange(d); });
   }
-  function activeFilterCount() { return (state.fSource !== "all" ? 1 : 0) + (state.fContact !== "all" ? 1 : 0) + (state.fInterest !== "all" ? 1 : 0); }
+  function activeFilterCount() {
+    return (state.fSource !== "all" ? 1 : 0) + (state.fContact !== "all" ? 1 : 0) + (state.fInterest !== "all" ? 1 : 0) + (state.fStatus !== "all" ? 1 : 0) + (state.fFollow !== "all" ? 1 : 0);
+  }
+  function addDaysKey(n) { var t = new Date(); return dk(new Date(t.getFullYear(), t.getMonth(), t.getDate() + n)); }
+  function matchCrm(c) {
+    if (state.fStatus !== "all") {
+      var u = userStatus(c), id = u ? u.id : "none";
+      if (id !== state.fStatus) return false;
+    }
+    if (state.fFollow !== "all") {
+      var f = c.crm && c.crm.followUp, fs = followState(c);
+      if (state.fFollow === "set" && !f) return false;
+      if (state.fFollow === "overdue" && fs !== "overdue") return false;
+      if (state.fFollow === "today" && fs !== "today") return false;
+      if (state.fFollow === "week" && !(f && f >= addDaysKey(0) && f <= addDaysKey(7))) return false;
+    }
+    return true;
+  }
   function matchFilters(c) {
     if (!activeFilterCount()) return true;
     if (c.locked) return false;
@@ -1078,7 +1195,7 @@
     if (state.fContact === "email" && !em) return false;
     if (state.fContact === "none" && (ph || em)) return false;
     if (state.fInterest !== "all" && summaryOf(c).level !== state.fInterest) return false;
-    return true;
+    return matchCrm(c);
   }
   function baseList() {
     return state.contacts.filter(function (c) { return matchQ(c) && matchDate(c) && matchFilters(c); });
@@ -1139,9 +1256,9 @@
         (state.anim ? 'style="animation: rise .45s ease both; animation-delay:' + Math.min(i, 12) * 45 + 'ms"' : '') + '>' +
         '<div class="c-sel">' + (locked ? "" : '<input type="checkbox" class="cbx" data-sel="1" aria-label="Select lead">') + '</div>' +
         '<div class="who"><div class="avatar" style="background:' + grad(l) + '">' + esc(initials(l)) + '</div>' +
-          '<div class="who-t"><b>' + esc(displayName(l)) + xn + '</b><span>' + esc(subLine(l)) + '</span></div></div>' +
+          '<div class="who-t"><b>' + esc(displayName(l)) + xn + noteMark(l) + '</b><span>' + esc(subLine(l)) + '</span></div></div>' +
         '<div class="src c-src ' + (social ? "social" : "") + '">' + srcCell + '</div>' +
-        '<div class="c-st"><span class="pill ' + st + '">' + STATUS_LABEL[st] + '</span></div>' +
+        '<div class="c-st">' + pillOf(l) + followChip(l) + '</div>' +
         '<div class="score c-score">' + scoreCell + '</div>' +
         '<div class="c-date">' + dateCell(l) + '</div>' +
         '<div class="c-act">' + (locked ? "" : '<button class="trash" data-del="' + esc(id) + '" title="Delete" type="button">' + ICON.trash + '</button>') + '</div></div>';
@@ -1243,17 +1360,37 @@
     }
     onViewChange();
   }
+  function fgroup(title, field, opts) {
+    return '<div class="fg"><h5>' + title + '</h5><div class="fch">' + opts.map(function (o) {
+      return '<button type="button" class="fchip' + (state[field] === o[0] ? " on" : "") + '" data-fs="' + field + ":" + o[0] + '">' + o[1] + '</button>';
+    }).join("") + '</div></div>';
+  }
+  function statusOpts() {
+    return [["all", "Any"], ["none", "No status"]].concat(state.statuses.map(function (st) { return [st.id, esc(st.name)]; }));
+  }
+  var FOLLOW_OPTS = [["all", "Any"], ["overdue", "Overdue"], ["today", "Due today"], ["week", "Next 7 days"], ["set", "Has follow-up"]];
   function filterPop() {
-    var grp = function (title, field, opts) {
-      return '<div class="fg"><h5>' + title + '</h5><div class="fch">' + opts.map(function (o) {
-        return '<button type="button" class="fchip' + (state[field] === o[0] ? " on" : "") + '" data-fs="' + field + ":" + o[0] + '">' + o[1] + '</button>';
-      }).join("") + '</div></div>';
-    };
     return '<div class="pop filterp">' +
-      grp("Source", "fSource", [["all", "Any"], ["voice", "Voice call"], ["social", "Messenger / IG"]]) +
-      grp("Contact info", "fContact", [["all", "Any"], ["phone", "Has phone"], ["email", "Has email"], ["none", "No contact"]]) +
-      grp("Interest level", "fInterest", [["all", "Any"], ["high", "High"], ["medium", "Medium"], ["low", "Low"]]) +
+      fgroup("Source", "fSource", [["all", "Any"], ["voice", "Voice call"], ["social", "Messenger / IG"]]) +
+      fgroup("Status", "fStatus", statusOpts()) +
+      fgroup("Follow-up", "fFollow", FOLLOW_OPTS) +
+      fgroup("Contact info", "fContact", [["all", "Any"], ["phone", "Has phone"], ["email", "Has email"], ["none", "No contact"]]) +
+      fgroup("Interest level", "fInterest", [["all", "Any"], ["high", "High"], ["medium", "Medium"], ["low", "Low"]]) +
       '<div class="cal-f" style="margin-top:14px"><button type="button" class="btn sm" data-fclear="1">Clear all</button><button type="button" class="btn primary sm" data-popclose="1">Done</button></div></div>';
+  }
+  function ibFilterCount() { return (state.fSource !== "all" ? 1 : 0) + (state.fStatus !== "all" ? 1 : 0) + (state.fFollow !== "all" ? 1 : 0); }
+  function ibFilterPop() {
+    return '<div class="pop filterp">' +
+      fgroup("Status", "fStatus", statusOpts()) +
+      fgroup("Follow-up", "fFollow", FOLLOW_OPTS) +
+      fgroup("Source", "fSource", [["all", "Any"], ["voice", "Voice call"], ["social", "Messenger / IG"]]) +
+      '<div class="cal-f" style="margin-top:14px"><button type="button" class="btn sm" data-fclear="1">Clear all</button><button type="button" class="btn primary sm" data-popclose="1">Done</button></div></div>';
+  }
+  function renderIbTools() {
+    var el = $("ibTools"); if (!el) return;
+    var f = ibFilterCount(), unread = state.contacts.filter(function (c) { return !c.locked && isUnread(c); });
+    el.innerHTML = (unread.length ? '<button type="button" class="tbtn" data-readall="1" title="Mark all conversations as read" aria-label="Mark all as read">' + ICON.eye + '</button>' : "") +
+      '<div class="tool"><button type="button" class="tbtn' + (f ? " act" : "") + '" data-pop="ibfilter">' + ICON.filt + 'Filter' + (f ? '<em class="bdg">' + f + '</em>' : "") + '</button>' + (state.pop === "ibfilter" ? ibFilterPop() : "") + '</div>';
   }
   function dlPop(n, count) {
     return '<div class="pop dlp"><h5>' + (n ? plural(n, "selected lead") : plural(count, "lead") + " in current view") + '</h5>' +
@@ -1268,10 +1405,11 @@
       '<div class="tool"><button type="button" class="tbtn' + (state.dateFrom ? " act" : "") + '" data-pop="date">' + ICON.cal + '<span>' + esc(dateLabel()) + '</span>' + (state.dateFrom ? '<i class="x" data-dclear="1" title="Clear date">\u00D7</i>' : "") + '</button>' + (state.pop === "date" ? datePop() : "") + '</div>' +
       '<div class="tool"><button type="button" class="tbtn' + (f ? " act" : "") + '" data-pop="filter">' + ICON.filt + 'Filters' + (f ? '<em class="bdg">' + f + '</em>' : "") + '</button>' + (state.pop === "filter" ? filterPop() : "") + '</div>' +
       '<div class="tool"><button type="button" class="tbtn dl" data-pop="dl">' + ICON.dl + 'Download</button>' + (state.pop === "dl" ? dlPop(n, count) : "") + '</div>';
+    renderIbTools();
     placePop();
   }
   function placePop() {
-    var pop = document.querySelector("#leadTools .pop"); if (!pop) return;
+    var pop = document.querySelector(".tool .pop"); if (!pop) return;
     if (window.matchMedia("(max-width: 900px)").matches) return;
     var btn = pop.parentNode.querySelector(".tbtn"), r = btn.getBoundingClientRect();
     var w = pop.offsetWidth, h = pop.offsetHeight;
@@ -1283,7 +1421,7 @@
   }
   function clearAllFilters() {
     state.dateFrom = state.dateTo = ""; state.dp.picking = false;
-    state.fSource = state.fContact = state.fInterest = "all";
+    state.fSource = state.fContact = state.fInterest = state.fStatus = state.fFollow = "all";
     onViewChange();
   }
   function renderLeadBar() {
@@ -1297,10 +1435,13 @@
       if (state.fSource !== "all") bits.push(state.fSource === "voice" ? "Voice call" : "Messenger / IG");
       if (state.fContact !== "all") bits.push({ phone: "Has phone", email: "Has email", none: "No contact info" }[state.fContact]);
       if (state.fInterest !== "all") bits.push(cap(state.fInterest) + " interest");
+      if (state.fStatus !== "all") { var fsu = state.statuses.filter(function (x) { return x.id === state.fStatus; })[0]; bits.push("Status: " + (fsu ? esc(fsu.name) : "No status")); }
+      if (state.fFollow !== "all") bits.push("Follow-up: " + ({ overdue: "overdue", today: "due today", week: "next 7 days", set: "has follow-up" }[state.fFollow]));
       html += '<div class="fnote"><span>Showing <b>' + shown + '</b> of ' + tot + ' customers</span><span style="color:var(--ink-3)">\u00B7</span><span>' + bits.join(" \u00B7 ") + '</span><button type="button" class="lnk" data-fclear="1">Clear all</button></div>';
     }
     if (n) {
       html += '<div class="bulk"><span class="bk-n">' + ICON.check.replace('width="17" height="17"', 'width="18" height="18"') + ' ' + n + ' selected</span>' +
+        '<button type="button" data-stmenu-bulk="1">' + ICON.tag + 'Status</button>' +
         '<button type="button" data-dl="csv">' + ICON.dl + 'CSV</button><button type="button" data-dl="xlsx">' + ICON.dl + 'Excel</button>' +
         '<button type="button" class="bd" data-bdel="1">' + ICON.trash + 'Delete</button><button type="button" class="bc" data-bclear="1">Clear</button></div>';
     }
@@ -1308,7 +1449,7 @@
   }
 
   /* ---------- export (CSV / real .xlsx, no libraries) ---------- */
-  var HEAD = ["First contact", "Last active", "Name", "Phone", "Email", "Messenger ID", "Source", "Status", "Conversations", "Customer messages", "Score", "Interest", "Topics", "Key questions", "Summary", "Suggested next step", "Chat transcript"];
+  var HEAD = ["First contact", "Last active", "Name", "Phone", "Email", "Messenger ID", "Source", "Customer type", "Conversations", "Customer messages", "Score", "Interest", "Topics", "Key questions", "Summary", "Suggested next step", "Status", "Follow-up date", "Note", "Chat transcript"];
   var NUMCOLS = { 8: 1, 9: 1, 10: 1 };
   function tsText(iso) { var d = new Date(iso); return isNaN(d) ? "" : dk(d) + " " + pad2(d.getHours()) + ":" + pad2(d.getMinutes()); }
   function transcriptText(c) {
@@ -1322,7 +1463,8 @@
     var sm = summaryOf(c), social = isSocial(c);
     return [tsText(c.convos[0].timestamp), tsText(lastActive(c)), social ? "" : (c.name || ""), social ? "" : (c.phone || ""), social ? "" : (c.email || ""), social ? (c.email || "") : "",
       social ? "Messenger / Instagram" : "Voice call", STATUS_LABEL[status(c)], c.convos.length, userMsgs(c).length, score(c), cap(sm.level),
-      sm.topics.join(", "), sm.questions.join(" | "), sm.text, sm.nextStep, transcriptText(c)];
+      sm.topics.join(", "), sm.questions.join(" | "), sm.text, sm.nextStep,
+      (userStatus(c) || {}).name || "", (c.crm && c.crm.followUp) || "", (c.crm && c.crm.note) || "", transcriptText(c)];
   }
   function csvCell(v, isNum) {
     var t = String(v == null ? "" : v);
@@ -1358,7 +1500,7 @@
   function xe(t) { return String(t == null ? "" : t).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
   function colName(i) { var n = "", x = i; do { n = String.fromCharCode(65 + (x % 26)) + n; x = Math.floor(x / 26) - 1; } while (x >= 0); return n; }
   function xlsxBlob(rows) {
-    var widths = [17, 17, 22, 18, 26, 16, 20, 11, 14, 17, 8, 10, 28, 42, 62, 40, 90];
+    var widths = [17, 17, 22, 18, 26, 16, 20, 13, 14, 17, 8, 10, 28, 42, 62, 40, 20, 15, 50, 90];
     var sheet = rows.map(function (r, ri) {
       var cells = r.map(function (v, ci) {
         var ref = colName(ci) + (ri + 1);
@@ -1419,6 +1561,209 @@
     }).join("");
   }
 
+  /* ---------- CRM: status, note, follow-up, read/unread ---------- */
+  var SWATCHES = ["green", "blue", "amber", "rose", "violet", "teal", "orange", "gray"];
+  function userStatus(c) {
+    var id = c.crm && c.crm.status; if (!id) return null;
+    return state.statuses.filter(function (x) { return x.id === id; })[0] || null;
+  }
+  function pillOf(c) {
+    var u = userStatus(c);
+    if (u) return '<span class="pill us stc-' + esc(u.color) + '" title="' + esc(u.name) + '">' + esc(u.name) + '</span>';
+    var st = status(c);
+    return '<span class="pill ' + st + '">' + STATUS_LABEL[st] + '</span>';
+  }
+  function stBtn(c) { return '<button type="button" class="stbtn" data-stmenu="' + esc(c._key) + '" title="Change status">' + pillOf(c) + ICON.caret + '</button>'; }
+  function followState(c) {
+    var f = c.crm && c.crm.followUp; if (!f) return "";
+    var t = dk(new Date());
+    return f < t ? "overdue" : f === t ? "today" : "upcoming";
+  }
+  function followChip(c) {
+    var f = c.crm && c.crm.followUp; if (!f) return "";
+    var fs = followState(c), d = fmtD(parseDk(f));
+    var label = fs === "today" ? "Follow up today" : fs === "overdue" ? "Overdue \u00B7 " + d : "Follow up " + d;
+    return '<span class="fu ' + fs + '">' + ICON.bell + label + '</span>';
+  }
+  function hasNote(c) { return !!(c.crm && String(c.crm.note || "").trim()); }
+  function noteMark(c) { return hasNote(c) ? '<span class="nmark" title="Has a note">' + ICON.note + '</span>' : ""; }
+  function isUnread(c) {
+    if (c.locked || !(c.transcript || []).length) return false;
+    var last = lastActive(c), ra = c.crm && c.crm.readAt;
+    return !!last && (!ra || new Date(last) > new Date(ra));
+  }
+  function typingIn(el) { var a = document.activeElement; return !!(a && a.matches && a.matches("[data-note-ta],[data-ce]") && el.contains(a)); }
+
+  function postJSON(path, body) {
+    var b = { key: key }; for (var k in body) b[k] = body[k];
+    return fetch("/api/agent/" + encodeURIComponent(agentId) + path, {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b), keepalive: true
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (j) { if (!res.ok) throw new Error(j.error || "Could not save"); return j; });
+    });
+  }
+  function convoIds(cs) {
+    var ids = []; cs.forEach(function (c) { c.convos.forEach(function (cv) { if (cv.id) ids.push(cv.id); }); }); return ids;
+  }
+  function sendPatch(ids, patch) {
+    var chunks = []; for (var i = 0; i < ids.length; i += 300) chunks.push(ids.slice(i, i + 300));
+    return chunks.reduce(function (p, ch) { return p.then(function () { return postJSON("/leads/update", { ids: ch, patch: patch }); }); }, Promise.resolve());
+  }
+  // সঙ্গে সঙ্গে screen এ বদলায় (optimistic), পিছনে server এ save হয়
+  function applyMeta(keys, patch) {
+    var cs = keys.map(contactByKey).filter(function (c) { return c && !c.locked; });
+    if (!cs.length) return Promise.resolve();
+    var now = new Date().toISOString();
+    cs.forEach(function (c) {
+      c.convos.forEach(function (cv) {
+        if (patch.name !== undefined) cv.name = patch.name;
+        if (patch.phone !== undefined) cv.phone = patch.phone;
+        if (patch.email !== undefined) cv.email = patch.email;
+        var m = {}; for (var k in (cv.crm || {})) m[k] = cv.crm[k];
+        ["status", "note", "followUp"].forEach(function (f) { if (patch[f] !== undefined) m[f] = patch[f]; });
+        if (patch.read === "read") m.readAt = now; else if (patch.read === "unread") m.readAt = "1970-01-01T00:00:00.000Z";
+        m.updatedAt = now; cv.crm = m;
+      });
+    });
+    var ids = convoIds(cs);
+    state.contacts = buildContacts(state.leads); fixSelection();
+    renderAll();
+    return sendPatch(ids, patch).catch(function (e) { toast(e.message || "Could not save"); state.sig = ""; load(false); });
+  }
+  function markRead(k) { var c = contactByKey(k); if (c && isUnread(c)) applyMeta([k], { read: "read" }); }
+
+  /* note: লেখার সাথে সাথে auto-save */
+  function setSavedLabel(k, html) {
+    document.querySelectorAll('[data-saved="' + k.replace(/"/g, "") + '"]').forEach(function (el) { el.innerHTML = html; });
+  }
+  function onNoteInput(ta) {
+    var k = ta.getAttribute("data-note-ta"), c = contactByKey(k); if (!c) return;
+    var val = ta.value, now = new Date().toISOString();
+    c.convos.forEach(function (cv) { var m = {}; for (var x in (cv.crm || {})) m[x] = cv.crm[x]; m.note = val; m.updatedAt = now; cv.crm = m; });
+    c.crm = c.crm || {}; c.crm.note = val; c.crm.updatedAt = now;
+    setSavedLabel(k, "Saving\u2026");
+    clearTimeout(state.noteTimers[k]);
+    state.noteTimers[k] = setTimeout(function () { saveNote(k); }, 700);
+  }
+  function saveNote(k) {
+    clearTimeout(state.noteTimers[k]); delete state.noteTimers[k];
+    var c = contactByKey(k); if (!c) return Promise.resolve();
+    var note = (c.crm && c.crm.note) || "";
+    return sendPatch(convoIds([c]), { note: note }).then(function () {
+      setSavedLabel(k, '<span class="ok">' + "\u2713 Saved</span>");
+      renderRows(); renderIbList(); renderSide();
+      if (state.page === "overview") renderOverview();
+    }).catch(function (e) { setSavedLabel(k, "Could not save \u2014 " + esc(e.message)); });
+  }
+  function flushNotes() { Object.keys(state.noteTimers).forEach(function (k) { saveNote(k); }); }
+
+  function followRow(c) {
+    var f = (c.crm && c.crm.followUp) || "", k = esc(c._key);
+    return '<div class="fu-row"><label>' + ICON.bell + ' Follow up on</label><input type="date" class="fld" data-fu-date="' + k + '" value="' + esc(f) + '"><div class="fu-chips">' +
+      [["1", "Tomorrow"], ["2", "In 2 days"], ["7", "Next week"]].map(function (x) { return '<button type="button" data-fu="' + x[0] + '" data-fukey="' + k + '">' + x[1] + '</button>'; }).join("") +
+      (f ? '<button type="button" class="clr" data-fu="0" data-fukey="' + k + '">Clear</button>' : "") + '</div></div>';
+  }
+  function noteEditor(c) {
+    return '<div class="note-ed">' + followRow(c) +
+      '<textarea class="note-ta" data-note-ta="' + esc(c._key) + '" maxlength="5000" placeholder="Write what you talked about, key points, what to do next\u2026">' + esc((c.crm && c.crm.note) || "") + '</textarea>' +
+      '<div class="note-foot" data-saved="' + esc(c._key) + '">Private \u2014 only you can see notes. Saved automatically.</div></div>';
+  }
+  function noteSection(c) {
+    var k = esc(c._key);
+    if (state.noteOpen[c._key]) {
+      return '<div class="note-card open"><div class="note-h">' + ICON.note + '<b>Note &amp; follow-up</b><button type="button" class="lnk" data-noteopen="' + k + '">Close</button></div>' + noteEditor(c) + '</div>';
+    }
+    if (hasNote(c) || (c.crm && c.crm.followUp)) {
+      return '<div class="note-card prev" data-noteopen="' + k + '"><div class="note-h">' + ICON.note + '<b>Note</b>' + followChip(c) + '<span class="lnk">Edit</span></div>' +
+        (hasNote(c) ? '<p>' + esc(c.crm.note) + '</p>' : "") + '</div>';
+    }
+    return "";
+  }
+  function noteBtn(c) {
+    var on = state.noteOpen[c._key];
+    return '<button type="button" class="btn sm nbtn' + (on ? " on" : "") + '" data-noteopen="' + esc(c._key) + '">' + ICON.note + 'Note' + ((hasNote(c) || (c.crm && c.crm.followUp)) && !on ? '<i class="ndot"></i>' : "") + '</button>';
+  }
+
+  /* contact info edit */
+  function contactBlock(l, social) {
+    var k = esc(l._key);
+    if (state.editKey === l._key && !social) {
+      return '<div class="d-contact editing"><div class="ce-form">' +
+        '<div><label>Name</label><input class="fld" data-ce="name" maxlength="120" value="' + esc(l.name || "") + '" placeholder="Customer name"></div>' +
+        '<div><label>Phone</label><input class="fld" data-ce="phone" maxlength="40" value="' + esc(l.phone || "") + '" placeholder="e.g. 01712345678"></div>' +
+        '<div><label>Email</label><input class="fld" data-ce="email" maxlength="160" value="' + esc(l.email || "") + '" placeholder="name@example.com"></div>' +
+        '<div class="ce-act"><button type="button" class="btn sm" data-ce-cancel="1">Cancel</button><button type="button" class="btn primary sm" data-ce-save="' + k + '">Save</button></div></div></div>';
+    }
+    return '<div class="d-contact">' + contactLines(l, social) +
+      (social ? '<div class="ce-note">Messenger / Instagram contact details can\u2019t be edited.</div>'
+        : '<button type="button" class="pencil" data-editc="' + k + '" title="Edit contact info">' + ICON.pencil + '</button>') + '</div>';
+  }
+  function saveContactEdit(k) {
+    var g = function (n) { var el = document.querySelector('[data-ce="' + n + '"]'); return el ? el.value.trim() : ""; };
+    var name = g("name"), phone = g("phone"), email = g("email");
+    if (!/^[0-9+\-\s().]{0,40}$/.test(phone)) { toast("Phone can only have digits, +, -, spaces and ( )"); return; }
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { toast("Please enter a valid email"); return; }
+    if (/(facebook|instagram|manychat)/i.test(name)) { toast("Please use a different name"); return; }
+    state.editKey = null;
+    applyMeta([k], { name: name, phone: phone, email: email });
+    toast("Contact info saved");
+  }
+
+  /* status menu (set / add custom / delete) */
+  function closeStatusMenu() { state.stm = null; var m = $("stMenu"); m.hidden = true; m.innerHTML = ""; }
+  function openStatusMenu(anchor, keys) {
+    if (!keys.length) { toast("Select at least one lead"); return; }
+    var r = anchor.getBoundingClientRect();
+    state.stm = { keys: keys, color: "green", at: Date.now(), rect: { left: r.left, right: r.right, top: r.top, bottom: r.bottom } };
+    paintStatusMenu();
+  }
+  function paintStatusMenu() {
+    var st = state.stm; if (!st) return;
+    var m = $("stMenu"), old = $("stmName") ? $("stmName").value : "";
+    var cs = st.keys.map(contactByKey).filter(Boolean);
+    var ids = cs.map(function (c) { var u = userStatus(c); return u ? u.id : ""; });
+    var same = ids.every(function (x) { return x === ids[0]; }) ? ids[0] : null;
+    m.innerHTML = '<div class="stm-h">' + (cs.length > 1 ? "Set status for " + cs.length + " leads" : "Set status") + '</div>' +
+      '<div class="stm-row"><button type="button" class="stm-i" data-stset=""><i class="dotc dot-gray"></i><span>No status (auto)</span>' + (same === "" ? "<em>\u2713</em>" : "") + '</button></div>' +
+      state.statuses.map(function (x) {
+        return '<div class="stm-row"><button type="button" class="stm-i" data-stset="' + esc(x.id) + '"><i class="dotc dot-' + esc(x.color) + '"></i><span>' + esc(x.name) + '</span>' + (same === x.id ? "<em>\u2713</em>" : "") +
+          '</button><button type="button" class="stm-x" data-stdel="' + esc(x.id) + '" title="Delete this status">\u00D7</button></div>';
+      }).join("") +
+      '<div class="stm-add"><input class="fld" id="stmName" maxlength="30" placeholder="New status, e.g. Call in 2 days" autocomplete="off">' +
+      '<div class="swatches">' + SWATCHES.map(function (c2) { return '<button type="button" class="sw dot-' + c2 + (st.color === c2 ? " on" : "") + '" data-stcol="' + c2 + '" aria-label="' + c2 + '"></button>'; }).join("") + '</div>' +
+      '<button type="button" class="btn primary sm" data-stadd="1">Add &amp; apply</button></div>';
+    m.hidden = false;
+    if ($("stmName")) $("stmName").value = old;
+    var w = m.offsetWidth, h = m.offsetHeight, r = st.rect;
+    var left = Math.max(12, Math.min(r.left, window.innerWidth - w - 12));
+    var top = r.bottom + 6;
+    if (top + h > window.innerHeight - 12 && r.top - 6 - h > 12) top = r.top - 6 - h;
+    m.style.left = left + "px"; m.style.top = Math.max(12, top) + "px";
+  }
+  function addStatusFlow() {
+    var st = state.stm; if (!st) return;
+    var name = ($("stmName").value || "").trim();
+    if (!name) { toast("Type a status name first"); return; }
+    if (state.statuses.some(function (x) { return x.name.toLowerCase() === name.toLowerCase(); })) { toast("That status already exists"); return; }
+    var list = state.statuses.concat([{ name: name, color: st.color }]), keys = st.keys;
+    postJSON("/crm/statuses", { statuses: list }).then(function (r) {
+      state.statuses = r.statuses;
+      var made = r.statuses.filter(function (x) { return x.name.toLowerCase() === name.toLowerCase(); })[0];
+      closeStatusMenu();
+      if (made) applyMeta(keys, { status: made.id }); else renderAll();
+      toast("Status added");
+    }).catch(function (e) { toast(e.message || "Could not add status"); });
+  }
+  function deleteStatusFlow(id) {
+    var s0 = state.statuses.filter(function (x) { return x.id === id; })[0]; if (!s0) return;
+    if (!window.confirm("Delete the status \u201C" + s0.name + "\u201D?\n\nLeads using it will go back to their automatic status.")) return;
+    postJSON("/crm/statuses", { statuses: state.statuses.filter(function (x) { return x.id !== id; }) }).then(function (r) {
+      state.statuses = r.statuses;
+      if (state.fStatus === id) state.fStatus = "all";
+      renderAll(); paintStatusMenu(); toast("Status deleted");
+    }).catch(function (e) { toast(e.message || "Could not delete"); });
+  }
+
   /* ---------- detail ---------- */
   function renderDetail() {
     var l = state.contacts.filter(function (x) { return x._key === state.selected; })[0];
@@ -1434,6 +1779,7 @@
         '<div class="saved" style="margin-top:18px">Captured \u00B7 ' + esc(fdt(l.timestamp)) + '</div></div>';
       return;
     }
+    if (typingIn(el)) return; // লিখতে লিখতে panel যেন নতুন করে না আঁকে
 
     var st = status(l), social = isSocial(l), engaged = st === "engaged";
 
@@ -1452,8 +1798,10 @@
     el.innerHTML =
       '<div class="d-head"><div class="avatar" style="background:' + grad(l) + '">' + esc(initials(l)) + '</div>' +
         '<div style="min-width:0"><h2>' + esc(displayName(l)) + '</h2><p>via ' + (social ? "Messenger / Instagram" : "AI Voice") + (engaged ? " \u00B7 " + l.convos.length + " conversations" : "") + '</p></div>' +
-        '<span class="pill ' + st + '">' + STATUS_LABEL[st] + '</span></div>' +
-      '<div class="d-contact">' + contactLines(l, social) + '</div>' +
+        '</div>' +
+      '<div class="d-statrow">' + stBtn(l) + noteBtn(l) + '</div>' +
+      contactBlock(l, social) +
+      noteSection(l) +
       summaryBlock(l) +
       box +
       '<div class="link-row" style="display:flex;gap:8px"><button class="btn ghost" style="flex:1" data-inbox="' + esc(l._key) + '" type="button">' + ICON.msg + (engaged ? "Open full chat in Inbox" : "Open in Inbox") + '</button>' +
@@ -1466,41 +1814,66 @@
   }
 
   /* ---------- inbox ---------- */
-  function inboxList() {
-    return state.contacts.filter(function (c) { return !c.locked && matchQ(c); });
+  function inboxBase() {
+    return state.contacts.filter(function (c) {
+      if (c.locked || !matchQ(c)) return false;
+      var social = isSocial(c);
+      if (state.fSource === "voice" && social) return false;
+      if (state.fSource === "social" && !social) return false;
+      return matchCrm(c);
+    });
   }
-  function renderInbox() {
+  function inboxList() {
+    return inboxBase().filter(function (c) {
+      if (c._key === state.inboxSel) return true; // খোলা conversation টা list এ থাকে (পড়া হয়ে গেলেও), নইলে thread লাফিয়ে যায়
+      if (state.ibTab === "unread") return isUnread(c);
+      if (state.ibTab === "follow") return !!followState(c);
+      return true;
+    });
+  }
+  function renderIbTabs() {
+    var base = inboxBase(), unread = base.filter(isUnread).length, follow = base.filter(function (c) { return !!followState(c); }).length;
+    var t = function (id, label, n) { return '<button type="button" data-ibtab="' + id + '" class="' + (state.ibTab === id ? "on" : "") + '">' + label + '<span class="n">' + n + '</span></button>'; };
+    $("ibTabs").innerHTML = t("all", "All", base.length) + t("unread", "Unread", unread) + t("follow", "Follow-ups", follow);
+  }
+  function renderIbList() {
     var list = inboxList();
     var lockedN = state.contacts.filter(function (c) { return c.locked; }).length;
     $("ibCount").textContent = list.length;
+    renderIbTabs(); renderIbTools();
 
     if (!list.some(function (c) { return c._key === state.inboxSel; })) state.inboxSel = list[0] ? list[0]._key : null;
 
     var items = list.map(function (c) {
       var tr = c.transcript || [], last = tr[tr.length - 1];
       var prev = last ? (last.role === "user" ? "" : "<i>Agent: </i>") + esc(String(last.text || "").slice(0, 80)) : "<i>No messages</i>";
-      var st = status(c);
-      return '<div class="ib-item' + (state.inboxSel === c._key ? " sel" : "") + '" data-ib="' + esc(c._key) + '" tabindex="0" role="button">' +
+      var st = status(c), un = isUnread(c);
+      return '<div class="ib-item' + (state.inboxSel === c._key ? " sel" : "") + (un ? " unread" : "") + '" data-ib="' + esc(c._key) + '" tabindex="0" role="button">' +
         '<div class="avatar" style="background:' + grad(c) + '">' + esc(initials(c)) + '</div>' +
-        '<div class="ib-main"><div class="ib-row"><b>' + esc(displayName(c)) + (st === "engaged" ? '<span class="xn">\u00D7' + c.convos.length + '</span>' : "") + '</b><span>' + rel(lastActive(c)) + '</span></div>' +
-        '<div class="ib-prev">' + prev + '</div></div></div>';
+        '<div class="ib-main"><div class="ib-row"><b>' + esc(displayName(c)) + (st === "engaged" ? '<span class="xn">\u00D7' + c.convos.length + '</span>' : "") + noteMark(c) + '</b><span>' + rel(lastActive(c)) + '</span></div>' +
+        '<div class="ib-prev">' + prev + '</div>' +
+        '<div class="ib-meta">' + pillOf(c) + followChip(c) + '</div></div>' + (un ? '<i class="udot" title="Unread"></i>' : "") + '</div>';
     }).join("");
 
     var foot = lockedN ? '<div class="ib-lock"><span>' + ICON.lock.replace('width="26" height="26"', 'width="15" height="15"') + ' ' + lockedN + ' locked chat' + (lockedN === 1 ? "" : "s") + '</span><button class="btn primary sm" data-buy="1" type="button">Unlock</button></div>' : "";
-    $("ibList").innerHTML = (items || '<div class="state" style="padding:40px 20px">' + (state.q ? "No chats match." : "No chats yet.") + '</div>') + foot;
-    renderThread();
+    var filt = state.q || ibFilterCount() || state.ibTab !== "all";
+    $("ibList").innerHTML = (items || '<div class="state" style="padding:40px 20px">' + (filt ? "No chats match." : "No chats yet.") + '</div>') + foot;
   }
+  function renderInbox() { renderIbList(); renderThread(); }
   function renderThread() {
     var c = state.contacts.filter(function (x) { return x._key === state.inboxSel && !x.locked; })[0];
     var el = $("ibThread");
     if (!c) { el.innerHTML = '<div class="state">Select a chat to read it</div>'; return; }
-    var st = status(c), social = isSocial(c);
+    if (typingIn(el)) return;
+    var social = isSocial(c), un = isUnread(c);
     el.innerHTML =
       '<div class="ib-head"><div class="avatar" style="background:' + grad(c) + '">' + esc(initials(c)) + '</div>' +
-        '<div style="min-width:0"><h3>' + esc(displayName(c)) + '</h3><p>via ' + (social ? "Messenger / Instagram" : "AI Voice") + ' \u00B7 ' + c.convos.length + ' conversation' + (c.convos.length === 1 ? "" : "s") + '</p></div>' +
-        '<span class="pill ' + st + '">' + STATUS_LABEL[st] + '</span><div class="sp"></div>' +
-        '<div class="row2" style="display:flex;gap:8px;flex-wrap:wrap">' + actionBtns(c, social) +
-        '<button class="btn del" data-del="' + esc(c._key) + '" type="button" title="Delete">' + ICON.trash + '</button></div></div>' +
+        '<div style="min-width:0;flex:1"><h3>' + esc(displayName(c)) + '</h3><p>via ' + (social ? "Messenger / Instagram" : "AI Voice") + ' \u00B7 ' + c.convos.length + ' conversation' + (c.convos.length === 1 ? "" : "s") + '</p></div>' +
+        stBtn(c) + '</div>' +
+      '<div class="ib-acts">' + actionBtns(c, social) + noteBtn(c) +
+        '<button type="button" class="btn" data-readtoggle="' + esc(c._key) + '">' + ICON.eye + (un ? "Mark as read" : "Mark unread") + '</button>' +
+        '<button class="btn del" data-del="' + esc(c._key) + '" type="button" title="Delete">' + ICON.trash + '</button></div>' +
+      noteSection(c) +
       summaryStrip(c) +
       '<div class="ib-body" id="ibBody">' + c.convos.map(function (cv, i) {
         var tr = cv.transcript || [];
@@ -1674,6 +2047,8 @@
     $("sideName").textContent = state.siteName || "Voice Agent";
     var open = state.contacts.filter(function (c) { return !c.locked; }).length;
     $("navLeads").textContent = open || "";
+    var unreadN = state.contacts.filter(function (c) { return !c.locked && isUnread(c); }).length;
+    $("navInbox").textContent = unreadN; $("navInbox").hidden = !unreadN;
     var dot = $("navBill");
     dot.hidden = !b || b.alert === "ok";
     if (b) dot.className = "nav-dot" + (b.alert === "low" ? " low" : "");
@@ -1721,7 +2096,7 @@
       '<text x="' + (W / 2) + '" y="' + (H - 4) + '" font-size="11" fill="#8b9aa6" font-weight="600" text-anchor="middle">' + esc(fmt(days[14].d)) + '</text>' +
       '<text x="' + (W - pad) + '" y="' + (H - 4) + '" font-size="11" fill="#8b9aa6" font-weight="600" text-anchor="end">' + esc(fmt(days[29].d)) + '</text></svg>' };
   }
-  function renderOverview() {
+  function renderOverviewBase() {
     var el = $("ovBody");
     var open = state.contacts.filter(function (c) { return !c.locked; });
     var newN = open.filter(function (c) { return status(c) === "new"; }).length;
@@ -1760,6 +2135,20 @@
           '<button class="btn primary sm" style="width:100%" data-buy="1" type="button">' + ICON.bolt + 'Buy more leads</button>' : '') +
         '</div></div>' +
       '</div>';
+  }
+
+  function renderOverview() {
+    renderOverviewBase();
+    var el = $("ovBody");
+    var items = state.contacts.filter(function (c) { return !c.locked && c.crm && c.crm.followUp; })
+      .sort(function (a, b) { return a.crm.followUp < b.crm.followUp ? -1 : a.crm.followUp > b.crm.followUp ? 1 : 0; });
+    var rows = items.slice(0, 6).map(function (c) {
+      return '<div class="rc" data-goto="' + esc(c._key) + '"><div class="avatar" style="background:' + grad(c) + '">' + esc(initials(c)) + '</div>' +
+        '<div class="m"><b>' + esc(displayName(c)) + '</b><span>' + (hasNote(c) ? esc(String(c.crm.note).replace(/\s+/g, " ").slice(0, 80)) : "No note yet") + '</span></div>' +
+        pillOf(c) + followChip(c) + '</div>';
+    }).join("");
+    el.insertAdjacentHTML("beforeend", '<div class="card fu-card"><div class="card-h">Follow-ups' + (items.length ? '<span class="count">' + items.length + '</span>' : "") + '<span class="sp"></span><button class="lnk" data-page="leads" type="button">Open leads \u2192</button></div>' +
+      (rows || '<div class="empty-s">No follow-ups scheduled. Open a lead, click <b>Note</b> and pick a follow-up date.</div>') + '</div>');
   }
 
   /* ---------- billing page ---------- */
@@ -1987,6 +2376,32 @@
   document.addEventListener("click", function (e) {
     var t = e.target;
     if (state.pop && !t.closest(".tool")) { state.pop = null; renderTools(); }
+    if (state.stm && !t.closest("#stMenu") && !t.closest("[data-stmenu]") && !t.closest("[data-stmenu-bulk]")) closeStatusMenu();
+    // --- status menu ---
+    var smb = t.closest("[data-stmenu]");
+    if (smb) { if (state.stm) { closeStatusMenu(); return; } openStatusMenu(smb, [smb.getAttribute("data-stmenu")]); return; }
+    var smk = t.closest("[data-stmenu-bulk]");
+    if (smk) { if (state.stm) { closeStatusMenu(); return; } openStatusMenu(smk, selKeys()); return; }
+    var sst = t.closest("[data-stset]");
+    if (sst && state.stm) { var ks = state.stm.keys; closeStatusMenu(); applyMeta(ks, { status: sst.getAttribute("data-stset") }); return; }
+    var sdl = t.closest("[data-stdel]"); if (sdl) { deleteStatusFlow(sdl.getAttribute("data-stdel")); return; }
+    var scl = t.closest("[data-stcol]"); if (scl && state.stm) { state.stm.color = scl.getAttribute("data-stcol"); paintStatusMenu(); return; }
+    if (t.closest("[data-stadd]")) { addStatusFlow(); return; }
+    // --- note / follow-up / contact edit / read ---
+    var nop = t.closest("[data-noteopen]");
+    if (nop) { var nk = nop.getAttribute("data-noteopen"); state.noteOpen[nk] = !state.noteOpen[nk]; renderDetail(); renderThread(); var nta = document.querySelector('[data-note-ta="' + nk + '"]'); if (nta && state.noteOpen[nk]) nta.focus(); return; }
+    var fub = t.closest("[data-fu]");
+    if (fub) { var fd = +fub.getAttribute("data-fu"); applyMeta([fub.getAttribute("data-fukey")], { followUp: fd ? addDaysKey(fd) : "" }); return; }
+    var edc = t.closest("[data-editc]"); if (edc) { state.editKey = edc.getAttribute("data-editc"); renderDetail(); var f1 = document.querySelector('[data-ce="name"]'); if (f1) f1.focus(); return; }
+    if (t.closest("[data-ce-cancel]")) { state.editKey = null; renderDetail(); return; }
+    var ces = t.closest("[data-ce-save]"); if (ces) { saveContactEdit(ces.getAttribute("data-ce-save")); return; }
+    var rt = t.closest("[data-readtoggle]");
+    if (rt) { var rk = rt.getAttribute("data-readtoggle"), rc = contactByKey(rk); applyMeta([rk], { read: rc && isUnread(rc) ? "read" : "unread" }); return; }
+    if (t.closest("[data-readall]")) {
+      var uk = state.contacts.filter(function (c) { return !c.locked && isUnread(c); }).map(function (c) { return c._key; });
+      applyMeta(uk, { read: "read" }); toast("All conversations marked as read"); return;
+    }
+    var ibt = t.closest("[data-ibtab]"); if (ibt) { state.ibTab = ibt.getAttribute("data-ibtab"); renderIbList(); renderThread(); return; }
     if (t.closest("[data-dclear]")) { state.dateFrom = state.dateTo = ""; state.dp.picking = false; onViewChange(); return; }
     var pp = t.closest("[data-pop]");
     if (pp) { var pv = pp.getAttribute("data-pop"); state.pop = state.pop === pv ? null : pv; state.popAt = Date.now(); renderTools(); return; }
@@ -1996,7 +2411,7 @@
     if (mb) { var cm = state.dp.month; state.dp.month = new Date(cm.getFullYear(), cm.getMonth() + (+mb.getAttribute("data-month")), 1); renderTools(); return; }
     var pr = t.closest("[data-preset]"); if (pr) { applyPreset(pr.getAttribute("data-preset")); return; }
     var fsb = t.closest("[data-fs]");
-    if (fsb) { var kv = fsb.getAttribute("data-fs").split(":"); state[kv[0]] = kv[1]; onViewChange(); return; }
+    if (fsb) { var kv = fsb.getAttribute("data-fs").split(":"); state[kv[0]] = kv[1]; onViewChange(); if (state.page === "inbox") renderIbList(); return; }
     if (t.closest("[data-fclear]")) { clearAllFilters(); return; }
     var dlb = t.closest("[data-dl]"); if (dlb) { doExport(dlb.getAttribute("data-dl")); return; }
     if (t.closest("[data-bdel]")) { askDeleteKeys(selKeys()); return; }
@@ -2018,9 +2433,9 @@
     if (t.closest("#burger")) { $("side").classList.add("open"); $("scrim").classList.add("open"); return; }
     if (t.id === "scrim") { closeSide(); return; }
     var ob = t.closest("[data-inbox]");
-    if (ob) { state.inboxSel = ob.getAttribute("data-inbox"); setPage("inbox"); return; }
+    if (ob) { state.inboxSel = ob.getAttribute("data-inbox"); setPage("inbox"); markRead(state.inboxSel); return; }
     var ib = t.closest("[data-ib]");
-    if (ib) { state.inboxSel = ib.getAttribute("data-ib"); renderInbox(); return; }
+    if (ib) { state.inboxSel = ib.getAttribute("data-ib"); var ibc = contactByKey(state.inboxSel); if (ibc && isUnread(ibc)) markRead(state.inboxSel); else renderInbox(); return; }
     var bb = t.closest("[data-buy]");
     if (bb) { openModal(bb.getAttribute("data-buy")); return; }
     if (t.id === "modal") { closeModal(); return; }           // click on dim background
@@ -2037,6 +2452,21 @@
     }
     if (t.closest("[data-submit]")) { submitPayment(); }
   });
+  document.addEventListener("input", function (e) {
+    var ta = e.target.closest && e.target.closest("[data-note-ta]"); if (ta) onNoteInput(ta);
+  });
+  document.addEventListener("change", function (e) {
+    var fd = e.target.closest && e.target.closest("[data-fu-date]");
+    if (fd) applyMeta([fd.getAttribute("data-fu-date")], { followUp: fd.value });
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && e.target.closest && e.target.closest("[data-ce]")) { e.preventDefault(); if (state.editKey) saveContactEdit(state.editKey); }
+    if (e.key === "Enter" && e.target.id === "stmName") { e.preventDefault(); addStatusFlow(); }
+    if (e.key === "Escape" && state.stm) closeStatusMenu();
+  });
+  window.addEventListener("pagehide", flushNotes);
+  document.addEventListener("visibilitychange", function () { if (document.hidden) flushNotes(); });
+  window.addEventListener("scroll", function () { if (state.stm && Date.now() - (state.stm.at || 0) > 500) closeStatusMenu(); });
   window.addEventListener("scroll", function () { if (state.pop && Date.now() - (state.popAt || 0) > 500) { state.pop = null; renderTools(); } });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") { if (state.pop) { state.pop = null; renderTools(); } else if (state.dlg) closeDlg(); else if (state.modal.open) closeModal(); else closeSide(); }
@@ -2062,6 +2492,10 @@
     $("ibList").innerHTML = '<div class="state error" style="padding:40px 20px">' + esc(msg) + '</div>';
     setLive(false);
   }
+  function crmStamp() {
+    var m = ""; state.leads.forEach(function (l) { var u = l.crm && l.crm.updatedAt; if (u && u > m) m = u; });
+    return m + ":" + state.statuses.length;
+  }
   function load(first) {
     if (!agentId || !key) return fatal("This link is incomplete — agentId or key is missing.");
     fetch("/api/agent/" + encodeURIComponent(agentId) + "/leads?key=" + encodeURIComponent(key))
@@ -2080,6 +2514,7 @@
         state.billing = data.billing || null;
         state.payments = data.payments || [];
         state.config = data.config || null;
+        state.statuses = (data.crm && data.crm.statuses) || [];
         state.leads = (data.leads || []).map(function (l, i) {
           l._key = (l.sessionId || "") + "|" + l.timestamp + "|" + i;
           return l;
@@ -2088,7 +2523,7 @@
         // এক customer এর সব কথা একসাথে: selection এখন customer key দিয়ে ঠিক থাকে
         fixSelection();
         var sig = state.leads.length + "|" + (state.leads[0] ? state.leads[0].timestamp : "") + "|" +
-          (state.billing ? state.billing.quota + ":" + state.billing.locked : "") + "|" +
+          (state.billing ? state.billing.quota + ":" + state.billing.locked : "") + "|" + crmStamp() + "|" +
           state.payments.map(function (p) { return p.id + p.status; }).join(",") + "|" +
           state.leads.reduce(function (n, l) { return n + (l.transcript || []).length; }, 0);
         if (sig !== state.sig) {

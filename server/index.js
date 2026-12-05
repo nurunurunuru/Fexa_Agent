@@ -13,6 +13,7 @@ const vectorStore = require("./vectorStore");
 const { startBridge } = require("./liveSession");
 const leads = require("./leads");
 const billing = require("./billing");
+const crm = require("./crm");
 const crypto = require("crypto");
 const messagingReply = require("./messagingReply");
 
@@ -280,6 +281,7 @@ app.get("/api/agent/:agentId/leads", async (req, res) => {
       billing: info,
       payments: await billing.listPayments(store.agentId),
       config: billing.publicConfig(),
+      crm: { statuses: await crm.getStatuses(store.agentId) },
     });
   } catch (error) {
     console.error("Leads fetch error:", error);
@@ -321,6 +323,50 @@ app.post("/api/agent/:agentId/leads/delete", async (req, res) => {
   } catch (error) {
     console.error("Lead delete error:", error);
     res.status(500).json({ error: "Could not delete" });
+  }
+});
+
+/**
+ * POST /api/agent/:agentId/leads/update   body: { key, ids: [leadId...], patch: { name, phone, email, status, note, followUp, read } }
+ */
+app.post("/api/agent/:agentId/leads/update", async (req, res) => {
+  try {
+    const store = vectorStore.loadStore(req.params.agentId);
+    if (!store) return res.status(404).json({ error: "agent পাওয়া যায়নি" });
+
+    const body = req.body || {};
+    if (!body.key || body.key !== store.adminKey) {
+      return res.status(401).json({ error: "ভুল বা মিসিং admin key" });
+    }
+
+    const modified = await leads.updateLeads(store.agentId, body.ids, body.patch);
+    res.json({ ok: true, modified });
+  } catch (error) {
+    if (error.status) return res.status(error.status).json({ error: error.message });
+    console.error("Lead update error:", error);
+    res.status(500).json({ error: "Could not save" });
+  }
+});
+
+/**
+ * POST /api/agent/:agentId/crm/statuses   body: { key, statuses: [{id?, name, color}] }
+ */
+app.post("/api/agent/:agentId/crm/statuses", async (req, res) => {
+  try {
+    const store = vectorStore.loadStore(req.params.agentId);
+    if (!store) return res.status(404).json({ error: "agent পাওয়া যায়নি" });
+
+    const body = req.body || {};
+    if (!body.key || body.key !== store.adminKey) {
+      return res.status(401).json({ error: "ভুল বা মিসিং admin key" });
+    }
+
+    const statuses = await crm.saveStatuses(store.agentId, body.statuses);
+    res.json({ ok: true, statuses });
+  } catch (error) {
+    if (error.status) return res.status(error.status).json({ error: error.message });
+    console.error("Status save error:", error);
+    res.status(500).json({ error: "Could not save statuses" });
   }
 });
 
@@ -555,6 +601,7 @@ async function startServer() {
     await vectorStore.initVectorStore();
     await leads.initLeads();
     await billing.initBilling();
+    await crm.initCrm();
 
     server.listen(PORT, "0.0.0.0", () => {
       console.log(`🚀 Server চলছে: http://localhost:${PORT}`);
